@@ -1,38 +1,81 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUpRight, Check, Download, Menu, MoveRight, X } from 'lucide-react';
-import { ErrorBoundary } from '@/components/error-boundary';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import NotFound from '@/pages/not-found';
-import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  Download,
+  Menu,
+  Mail,
+  Phone,
+  MoveRight,
+  X,
+} from "lucide-react";
+import { ErrorBoundary } from "@/components/error-boundary";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/not-found";
+import { Route, Switch, useLocation, Router as WouterRouter } from "wouter";
 
-const resumeUrl = 'https://drive.google.com/file/d/1SIcmGRutPrtS4i3eZ2BPVs7L88vNsoFz/view?usp=sharing';
+const resumeUrl =
+  "https://drive.google.com/file/d/1SIcmGRutPrtS4i3eZ2BPVs7L88vNsoZf/view?usp=sharing";
 const asset = (id: string) =>
-  `/assets/${id.startsWith('1-') ? `embedded-${id}` : `embedded-1-${id}`}.jpeg`;
+  `/assets/${id.startsWith("1-") ? `embedded-${id}` : `embedded-1-${id}`}.jpeg`;
 
-function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.1 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 },
+    );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-  return <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''} ${delay ? `delay-${delay}` : ''} ${className}`}>{children}</div>;
+  return (
+    <div
+      ref={ref}
+      className={`reveal ${visible ? "is-visible" : ""} ${delay ? `delay-${delay}` : ""} ${className}`}
+    >
+      {children}
+    </div>
+  );
 }
 
-function SectionLabel({ number, children, light = false }: { number: string; children: ReactNode; light?: boolean }) {
+function SectionLabel({
+  number,
+  children,
+  light = false,
+}: {
+  number: string;
+  children: ReactNode;
+  light?: boolean;
+}) {
   return (
-    <div className={`mono flex items-center gap-3 ${light ? 'text-white/75' : 'text-[hsl(var(--muted-foreground))]'}`}>
-      <span className={light ? 'text-white' : 'text-[hsl(var(--foreground))]'}>{number}</span>
-      <span className={`h-px w-8 ${light ? 'bg-white/40' : 'bg-[hsl(var(--border))]'}`} />
+    <div
+      className={`mono flex items-center gap-3 ${light ? "text-white/75" : "text-[hsl(var(--muted-foreground))]"}`}
+    >
+      <span className={light ? "text-white" : "text-[hsl(var(--foreground))]"}>
+        {number}
+      </span>
+      <span
+        className={`h-px w-8 ${light ? "bg-white/40" : "bg-[hsl(var(--border))]"}`}
+      />
       <span>{children}</span>
     </div>
   );
@@ -40,210 +83,2172 @@ function SectionLabel({ number, children, light = false }: { number: string; chi
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const links = [['Work', '#work'], ['About', '#about'], ['Contact', '#contact']];
+  const links = [
+    ["Work", "#work"],
+    ["About", "#about"],
+    ["Contact", "#contact"],
+  ];
   return (
     <header className="fixed left-0 right-0 top-0 z-20 border-b border-black/10 bg-[hsl(var(--background))]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-5 md:px-10">
-        <a href="#top" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="flex h-8 w-8 items-center justify-center bg-[#171716] text-[11px] font-bold tracking-[-.08em] text-[#e9e7df]">DR</span>
-          <span className="mono hidden text-[11px] md:block">Dixita Rana / Visual designer</span>
-        </a>
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Main navigation">
-          {links.map(([label, href], i) => <a key={href} href={href} className="mono relative text-[11px] transition-colors hover:text-[#a2754a]">{`0${i + 1}`} <span className="ml-1">{label}</span></a>)}
-          <a href={resumeUrl} target="_blank" rel="noreferrer" className="mono flex items-center gap-2 border border-black/20 px-4 py-2 text-[11px] transition-colors hover:bg-[#171716] hover:text-[#e9e7df]">View resume <Download size={12} strokeWidth={1.5} /></a>
+      <div className="relative mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-5 md:px-10">
+        {" "}
+        <a
+          href="#top"
+          className="group flex items-center gap-3"
+          onClick={() => setOpen(false)}
+        >
+          {" "}
+          {/* <span className="flex h-8 w-8 items-center justify-center bg-[#171716] text-[11px] font-bold tracking-[-.08em] text-[#e9e7df]">DR</span> */}{" "}
+          <span className="hidden md:block font-display text-xl !font-black transition-all duration-300 group-hover:text-[#a2754a]">
+            {" "}
+            DIXITA RANA{" "}
+          </span>{" "}
+        </a>{" "}
+        {/* Center navigation */}
+        <nav
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 md:flex"
+          aria-label="Main navigation"
+        >
+          {" "}
+          {links.map(([label, href], i) => (
+            <a
+              key={href}
+              href={href}
+              className="mono relative !text-[12 px] transition-colors duration-300 text-[#171716] hover:!text-[#a2754a]"
+            >
+              <span className="ml-1">{label}</span>{" "}
+            </a>
+          ))}
+        </nav>{" "}
+        {/* Resume button */}{" "}
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="mono ml-auto hidden items-center gap-2 border border-black/20 px-4 py-2 text-[11px] text-[#171716] transition-colors duration-300 hover:!border-[#171716] hover:!bg-[#171716] hover:!text-[#e9e7df] md:flex"
+        >
+          {" "}
+          View resume <Download size={12} strokeWidth={1.5} />{" "}
+        </a>{" "}
+        {/* Mobile menu */}{" "}
+        <button
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+          className="flex h-9 w-9 items-center justify-center border border-black/20 md:hidden"
+        >
+          {" "}
+          {open ? <X size={17} /> : <Menu size={17} />}{" "}
+        </button>{" "}
+      </div>{" "}
+      {/* Mobile navigation */}{" "}
+      {open && (
+        <nav className="border-t border-black/10 bg-[hsl(var(--background))] px-5 py-6 md:hidden">
+          {" "}
+          {links.map(([label, href], i) => (
+            <a
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              className="mono flex items-center justify-between border-b border-black/10 py-4"
+            >
+              {label} <ArrowUpRight size={14} />{" "}
+            </a>
+          ))}{" "}
+          <a
+            href={resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mono flex items-center justify-between py-4"
+          >
+            {" "}
+            View resume <Download size={14} />{" "}
+          </a>{" "}
         </nav>
-        <button aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)} className="flex h-9 w-9 items-center justify-center border border-black/20 md:hidden">
-          {open ? <X size={17} /> : <Menu size={17} />}
-        </button>
-      </div>
-      {open && <nav className="border-t border-black/10 bg-[hsl(var(--background))] px-5 py-6 md:hidden">
-        {links.map(([label, href], i) => <a key={href} href={href} onClick={() => setOpen(false)} className="mono flex items-center justify-between border-b border-black/10 py-4">{`0${i + 1}`} {label} <ArrowUpRight size={14} /></a>)}
-        <a href={resumeUrl} target="_blank" rel="noreferrer" className="mono flex items-center justify-between py-4">View resume <Download size={14} /></a>
-      </nav>}
+      )}{" "}
     </header>
   );
 }
 
-function HeroVisual() {
-  return <Reveal className="hero-visual-wrap relative mx-auto w-full max-w-[480px] lg:mx-0">
-    <div className="hero-stage group relative aspect-[.92] w-full overflow-hidden border border-black/15 bg-[#d6d0c4]">
-      <div className="hero-stage-grid absolute inset-0" />
-      <div className="hero-orbit absolute -right-8 -top-8 z-0 h-32 w-32 rounded-full border border-[#a2754a]/60 md:-right-12 md:-top-12 md:h-44 md:w-44" />
-      <div className="hero-stage-panel absolute left-[9%] top-[12%] z-10 h-[68%] w-[78%] border border-black/20 bg-[#171716] p-6 text-[#e9e7df] transition-transform duration-700 group-hover:rotate-[-2deg] group-hover:scale-[1.015] md:p-8">
-        <div className="flex items-center justify-between">
-          <span className="mono text-[11px] text-white/65">DR / 2025</span>
-          <ArrowUpRight size={17} className="text-[#b9986e] transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
-        </div>
-        <div className="absolute inset-x-6 top-[31%] md:inset-x-8">
-          <span className="mono text-[11px] text-white/55">A visual practice for</span>
-          <p className="display mt-3 text-5xl leading-[.88] tracking-[-.06em] md:text-7xl">the <em>in-between.</em></p>
-        </div>
-        <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4 md:inset-x-8 md:bottom-8">
-          <div>
-            <div className="hero-spectrum mb-3 h-1.5 w-28 md:w-40" />
-          <span className="mono text-[11px] text-white/60">UI/UX · WEB · GRAPHICS</span>
-          </div>
-          <span className="mono text-[11px] text-white/60">01—11</span>
-        </div>
-      </div>
-      <div className="hero-float-card absolute -bottom-5 -left-3 z-20 w-36 rotate-[-6deg] border border-black/15 bg-[#e9e7df] p-4 transition-transform duration-500 group-hover:rotate-[-2deg] md:-bottom-6 md:-left-7">
-        <span className="mono block text-[11px] text-black/55">Selected archive</span>
-        <span className="display mt-1 block text-4xl text-[#a2754a]">11</span>
-        <span className="mono text-[11px]">directions</span>
-      </div>
-      <div className="absolute bottom-5 right-5 z-20 border border-black/20 bg-[#d6d0c4]/90 px-3 py-2 backdrop-blur-sm transition-colors group-hover:bg-[#a2754a] group-hover:text-[#f1eee7]">
-        <span className="mono text-[11px]">Move your cursor</span>
-      </div>
-    </div>
-  </Reveal>;
-}
+// function HeroVisual() {
+//   return (
+//     <Reveal className="hero-visual-wrap relative mx-auto w-full max-w-[480px] lg:mx-0">
+//       <div className="hero-stage group relative aspect-[.92] w-full overflow-hidden border border-black/15 bg-[#d6d0c4]">
+//         <div className="hero-stage-grid absolute inset-0" />
+//         <div className="hero-orbit absolute -right-8 -top-8 z-0 h-32 w-32 rounded-full border border-[#a2754a]/60 md:-right-12 md:-top-12 md:h-44 md:w-44" />
+//         <div className="hero-stage-panel absolute left-[9%] top-[12%] z-10 h-[68%] w-[78%] border border-black/20 bg-[#171716] p-6 text-[#e9e7df] transition-transform duration-700 group-hover:rotate-[-2deg] group-hover:scale-[1.015] md:p-8">
+//           <div className="flex items-center justify-between">
+//             {/* <span className="mono text-[11px] text-white/65">DR / 2025</span> */}
+//             <ArrowUpRight
+//               size={17}
+//               className="text-[#b9986e] transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+//             />
+//           </div>
+//           <div className="absolute inset-x-6 top-[31%] md:inset-x-8">
+//             <span className="mono text-[11px] text-white/55">
+//               A visual practice for
+//             </span>
+//             <p className="display mt-3 text-5xl leading-[.88] tracking-[-.06em] md:text-7xl">
+//               the <em>in-between.</em>
+//             </p>
+//           </div>
+//           <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4 md:inset-x-8 md:bottom-8">
+//             <div>
+//               <div className="hero-spectrum mb-3 h-1.5 w-28 md:w-40" />
+//               <span className="mono text-[11px] text-white/60">
+//                 UI/UX · WEB · GRAPHICS
+//               </span>
+//             </div>
+//             <span className="mono text-[11px] text-white/60">01—11</span>
+//           </div>
+//         </div>
+//         <div className="hero-float-card absolute -bottom-5 -left-3 z-20 w-36 rotate-[-6deg] border border-black/15 bg-[#e9e7df] p-4 transition-transform duration-500 group-hover:rotate-[-2deg] md:-bottom-6 md:-left-7">
+//           <span className="mono block text-[11px] text-black/55">
+//             Selected archive
+//           </span>
+//           <span className="display mt-1 block text-4xl text-[#a2754a]">11</span>
+//           <span className="mono text-[11px]">directions</span>
+//         </div>
+//         <div className="absolute bottom-5 right-5 z-20 border border-black/20 bg-[#d6d0c4]/90 px-3 py-2 backdrop-blur-sm transition-colors group-hover:bg-[#a2754a] group-hover:text-[#f1eee7]">
+//           <span className="mono text-[11px]">Move your cursor</span>
+//         </div>
+//       </div>
+//     </Reveal>
+//   );
+// }
 
 function Hero() {
   useEffect(() => {
     const onMove = (event: PointerEvent) => {
       const x = (event.clientX / window.innerWidth - 0.5).toFixed(3);
       const y = (event.clientY / window.innerHeight - 0.5).toFixed(3);
-      document.documentElement.style.setProperty('--pointer-x', x);
-      document.documentElement.style.setProperty('--pointer-y', y);
+
+      document.documentElement.style.setProperty("--pointer-x", x);
+      document.documentElement.style.setProperty("--pointer-y", y);
     };
-    window.addEventListener('pointermove', onMove);
-    return () => window.removeEventListener('pointermove', onMove);
+
+    window.addEventListener("pointermove", onMove);
+
+    return () => window.removeEventListener("pointermove", onMove);
   }, []);
+
   return (
-    <section id="top" className="relative mx-auto max-w-[1440px] px-5 pb-20 pt-[124px] md:px-10 md:pb-32 md:pt-[164px]">
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_480px] lg:items-end">
-        <div>
-          <Reveal><p className="mono mb-8 text-[hsl(var(--muted-foreground))]">Independent designer / India / 2024—25</p></Reveal>
-          <Reveal delay={1}><h1 className="display max-w-[980px] text-[clamp(5rem,16vw,14.5rem)] leading-[.72] tracking-[-.075em]">Dixita<br /><em className="ml-[12vw]">Rana</em><span className="text-[#a2754a]">.</span></h1></Reveal>
-          <Reveal delay={2} className="mt-12 max-w-[560px]">
-            <p className="text-lg font-medium leading-[1.45] text-[hsl(var(--muted-foreground))] md:text-[1.35rem]">A UI/UX and graphics designer shaping clear, tactile identities for the web, the screen, and everything that lives between.</p>
+    <section
+      id="top"
+      className="relative mx-auto min-h-screen max-w-[1440px] overflow-hidden px-5 pb-8 pt-[100px] md:px-10 md:pt-[120px]"
+    >
+      {/* ───────────────── TOP BAR ───────────────── */}
+
+      <div className="flex items-center justify-between border-b border-black/15 pb-5">
+        <span className="mono text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))]">
+          Portfolio — Selected Work
+        </span>
+
+        <span className="mono hidden text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))] md:block">
+          Graphics · UI/UX · Web · AI
+        </span>
+      </div>
+
+      {/* ───────────────── HERO CONTENT ───────────────── */}
+
+      <div className="relative grid min-h-[620px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-20">
+        {/* LEFT SIDE */}
+
+        <div className="relative">
+          {/* SMALL NUMBER */}
+
+          <Reveal>
+            <div className="absolute left-0 top-[-40px] hidden md:block">
+              <div className="flex items-center gap-3">
+                <span className="mono text-[12px] font-bold">01</span>
+
+                <span className="h-px w-10 bg-black/30" />
+
+                <span className="mono text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))]">
+                  Independent Designer
+                </span>
+              </div>
+            </div>
           </Reveal>
-          <Reveal delay={3} className="mt-8 flex flex-wrap items-center gap-4">
-            <a href="#work" style={{ color: '#e9e7df' }} className="group inline-flex items-center gap-4 bg-[#171716] px-5 py-3 text-[11px] uppercase tracking-[.12em] transition-transform hover:-translate-y-1">Explore selected work <MoveRight size={15} className="transition-transform group-hover:translate-x-1" /></a>
-            <a href="#contact" className="mono inline-flex items-center gap-2 border-b border-black/30 pb-1 text-[11px] hover:border-black">Start a conversation <ArrowUpRight size={13} /></a>
+
+          {/* NAME */}
+
+          <div className="relative mt-10 md:ml-[8%] md:mt-0">
+            {/* ORBIT */}
+
+            <div
+              className="
+                pointer-events-none
+                absolute
+                -right-4
+                -top-12
+                z-0
+                h-[170px]
+                w-[340px]
+                rotate-[-22deg]
+                rounded-[50%]
+                border
+                border-[#a2754a]/60
+                md:-right-2
+                md:-top-16
+                md:h-[210px]
+                md:w-[470px]
+              "
+            />
+
+            {/* SPARK */}
+
+            <div className="absolute right-[3%] top-[12%] z-10 text-2xl text-[#a2754a] md:text-3xl">
+              ✦
+            </div>
+
+            <Reveal delay={1}>
+              <h1
+                className="
+                  display
+                  relative
+                  z-10
+                  text-[clamp(4.5rem,13vw,12rem)]
+                  font-bold
+                  uppercase
+                  leading-[.72]
+                  tracking-[-.075em]
+                "
+              >
+                <span className="block text-[#171716]">Dixita</span>
+
+                <span className="ml-[10vw] block text-[#a2754a]">
+                  Rana<span className="text-[#a2754a]">.</span>
+                </span>
+              </h1>
+            </Reveal>
+
+            {/* ORBIT LOWER ARC */}
+
+            <div
+              className="
+                pointer-events-none
+                absolute
+                -bottom-10
+                left-[5%]
+                z-0
+                h-[90px]
+                w-[340px]
+                rotate-[-10deg]
+                rounded-[50%]
+                border-t
+                border-[#a2754a]/50
+                md:-bottom-14
+                md:h-[130px]
+                md:w-[500px]
+              "
+            />
+          </div>
+
+          {/* MOBILE DESCRIPTION */}
+
+          <Reveal delay={2} className="mt-16 md:hidden">
+            <p className="max-w-[500px] text-xl font-medium leading-[1.3]">
+              I create bold digital experiences, visual identities, and
+              thoughtful interfaces built to be remembered.
+            </p>
           </Reveal>
         </div>
-        <HeroVisual />
+
+        {/* ───────────────── RIGHT SIDE ───────────────── */}
+
+        <Reveal delay={2} className="relative z-10 lg:pt-20">
+          <div className="max-w-[400px]">
+            {/* DESCRIPTION */}
+
+            <p className="text-xl font-medium leading-[1.35] tracking-[-.02em] md:text-2xl">
+              I create bold digital experiences, visual identities, and
+              thoughtful interfaces built to be remembered.
+            </p>
+
+            {/* SMALL RULE */}
+
+            <div className="my-9 h-px w-12 bg-[#a2754a]" />
+
+            {/* SERVICES */}
+
+            <p className="mono text-[10px] leading-[2] tracking-[.15em] text-[hsl(var(--muted-foreground))]">
+              UI/UX · BRANDING · WEB
+              <br />
+              GRAPHICS · AI · CREATIVE DIRECTION
+            </p>
+
+            {/* CTA */}
+
+            <a
+              href="#work"
+              className="
+                mono
+                mt-9
+                inline-flex
+                items-center
+                gap-3
+                border-b
+                border-[#a2754a]
+                pb-2
+                text-[11px]
+                font-bold
+                tracking-[.16em]
+                transition-all
+                duration-300
+                hover:gap-5
+                hover:text-[#a2754a]
+              "
+            >
+              EXPLORE WORK
+              <ArrowUpRight size={15} strokeWidth={1.5} />
+            </a>
+          </div>
+        </Reveal>
       </div>
-      <div className="mt-24 flex items-center justify-between border-t border-black/15 pt-4">
-        <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">Scroll to wander</span>
-        <a href="#about" aria-label="Scroll to about" className="flex h-9 w-9 items-center justify-center rounded-full border border-black/25 transition-transform hover:translate-y-1"><ArrowDown size={15} /></a>
-       <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">01 / 12</span>
+      <div className="mt-1 Ś0 flex items-center justify-between border-t border-black/15 pt-4">
+        <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
+          Scroll to wander
+        </span>
+        <a
+          href="#about"
+          aria-label="Scroll to about"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-black/25 transition-transform hover:translate-y-1"
+        >
+          <ArrowDown size={15} />
+        </a>
+        <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
+          01 / 12
+        </span>
       </div>
     </section>
   );
 }
 
 function Marquee() {
-  return <div className="overflow-hidden border-y border-black/15 bg-[#d9d5ca] py-4"><div className="marquee-track flex w-max"><p className="mono whitespace-nowrap px-4 text-[11px]">UI / UX DESIGN&nbsp;&nbsp; · &nbsp;&nbsp;GRAPHIC SYSTEMS&nbsp;&nbsp; · &nbsp;&nbsp;AI-ASSISTED CREATIVE&nbsp;&nbsp; · &nbsp;&nbsp;WEB EXPERIENCES&nbsp;&nbsp; · &nbsp;&nbsp;LIVE PROJECTS&nbsp;&nbsp; · &nbsp;&nbsp;CREATIVE MANAGEMENT&nbsp;&nbsp; · &nbsp;&nbsp;</p><p aria-hidden className="mono whitespace-nowrap px-4 text-[11px]">UI / UX DESIGN&nbsp;&nbsp; · &nbsp;&nbsp;GRAPHIC SYSTEMS&nbsp;&nbsp; · &nbsp;&nbsp;AI-ASSISTED CREATIVE&nbsp;&nbsp; · &nbsp;&nbsp;WEB EXPERIENCES&nbsp;&nbsp; · &nbsp;&nbsp;LIVE PROJECTS&nbsp;&nbsp; · &nbsp;&nbsp;CREATIVE MANAGEMENT&nbsp;&nbsp; · &nbsp;&nbsp;</p></div></div>;
+  return (
+    <div className="overflow-hidden border-y border-black/15 bg-[#d9d5ca] py-4">
+      <div className="marquee-track flex w-max">
+        <p className="mono whitespace-nowrap px-4 text-[11px]">
+          UI / UX DESIGN&nbsp;&nbsp; · &nbsp;&nbsp;GRAPHIC SYSTEMS&nbsp;&nbsp; ·
+          &nbsp;&nbsp;AI-ASSISTED CREATIVE&nbsp;&nbsp; · &nbsp;&nbsp;WEB
+          EXPERIENCES&nbsp;&nbsp; · &nbsp;&nbsp;LIVE PROJECTS&nbsp;&nbsp; ·
+          &nbsp;&nbsp;CREATIVE MANAGEMENT&nbsp;&nbsp; · &nbsp;&nbsp;
+        </p>
+        <p aria-hidden className="mono whitespace-nowrap px-4 text-[11px]">
+          UI / UX DESIGN&nbsp;&nbsp; · &nbsp;&nbsp;GRAPHIC SYSTEMS&nbsp;&nbsp; ·
+          &nbsp;&nbsp;AI-ASSISTED CREATIVE&nbsp;&nbsp; · &nbsp;&nbsp;WEB
+          EXPERIENCES&nbsp;&nbsp; · &nbsp;&nbsp;LIVE PROJECTS&nbsp;&nbsp; ·
+          &nbsp;&nbsp;CREATIVE MANAGEMENT&nbsp;&nbsp; · &nbsp;&nbsp;
+        </p>
+      </div>
+    </div>
+  );
 }
 
 const featured = [
-  { id: '38', title: 'Veloré', type: 'Website design', note: 'Editorial commerce / a softer way to shop', className: 'md:col-span-7', frame: 'bg-[#d6d2ce]' },
-  { id: '30', title: 'Travel diary', type: 'Mobile app design', note: 'An interface for places that stay with you', className: 'md:col-span-5 md:mt-28', frame: 'bg-[#aca89f]' },
-  { id: '43', title: 'Gallery of Cookies', type: 'Catalog design', note: 'A product story built for the scroll', className: 'md:col-span-8 md:ml-[8%]', frame: 'bg-[#d3d1cc]' },
-  { id: '44', title: 'Milk & Co.', type: 'Website design', note: 'A warm digital shelf for a small-batch bakery', className: 'md:col-span-4 md:mt-20', frame: 'bg-[#b4c5dc]' },
+  {
+    id: "38",
+    title: "Veloré",
+    type: "Website design",
+    note: "Editorial commerce / a softer way to shop",
+    className: "md:col-span-7",
+    frame: "bg-[#d6d2ce]",
+  },
+  {
+    id: "30",
+    title: "Travel diary",
+    type: "Mobile app design",
+    note: "An interface for places that stay with you",
+    className: "md:col-span-5 md:mt-28",
+    frame: "bg-[#aca89f]",
+  },
+  {
+    id: "43",
+    title: "Gallery of Cookies",
+    type: "Catalog design",
+    note: "A product story built for the scroll",
+    className: "md:col-span-8 md:ml-[8%]",
+    frame: "bg-[#d3d1cc]",
+  },
+  {
+    id: "44",
+    title: "Milk & Co.",
+    type: "Website design",
+    note: "A warm digital shelf for a small-batch bakery",
+    className: "md:col-span-4 md:mt-20",
+    frame: "bg-[#b4c5dc]",
+  },
 ];
 
 function FeaturedWork() {
-  return <section id="work" className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
-    <Reveal><div className="flex flex-col justify-between gap-7 md:flex-row md:items-end"><div><SectionLabel number="03">Selected work</SectionLabel><h2 className="display mt-7 max-w-[720px] text-5xl leading-[.92] tracking-[-.045em] md:text-8xl">Work with <em>intent.</em></h2></div><p className="max-w-[280px] text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">A quick edit of live-project thinking before the complete category archive.</p></div></Reveal>
-    <Reveal delay={1}><div className="mt-10 flex flex-wrap gap-2 border-y border-black/15 py-4"><span className="mono mr-2 py-2 text-[11px] text-[hsl(var(--muted-foreground))]">Browse archive</span>{[['Websites', '#websites'], ['Cookie website', '#cookie-site'], ['Mobile', '#mobile'], ['Posters', '#posters'], ['Thumbnails', '#thumbnails'], ['Illustration', '#illustration'], ['Logos', '#logos'], ['Catalog', '#catalog']].map(([label, href]) => <a key={href} href={href} className="border border-black/20 px-3 py-2 text-[12px] transition-colors hover:-translate-y-0.5 hover:bg-[#171716] hover:text-[#e9e7df]">{label}</a>)}</div></Reveal>
-    <div className="mt-16 grid grid-cols-1 gap-x-7 gap-y-16 md:grid-cols-12 md:gap-y-24">
-      {featured.map((item, i) => <Reveal key={item.id} delay={(i % 3) + 1} className={item.className}>
-          <a href={`#${item.id === '30' ? 'mobile' : item.id === '43' ? 'catalog' : item.id === '38' || item.id === '44' ? 'websites' : 'work'}`} className="work-card group block">
-          <div className={`relative overflow-hidden p-3 md:p-5 ${item.frame}`}><img src={asset(item.id)} alt={`${item.title} ${item.type} project`} className="aspect-[1.52] w-full object-contain transition-transform duration-700" /><span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#171716] text-[#e9e7df] opacity-0 transition-opacity group-hover:opacity-100"><ArrowUpRight size={15} /></span></div>
-           <div className="work-meta mt-4 flex items-start justify-between gap-4"><div><h3 className="display text-3xl leading-none">{item.title}</h3><p className="mt-2 text-sm font-medium text-[hsl(var(--muted-foreground))]">{item.note}</p></div><span className="mono pt-1 text-[11px] text-[hsl(var(--muted-foreground))]">{item.type}</span></div>
-        </a>
-      </Reveal>)}
-    </div>
-  </section>;
+  return (
+    <section
+      id="work"
+      className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36"
+    >
+      <Reveal>
+        <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
+          <div>
+            <SectionLabel number="03">Selected work</SectionLabel>
+            <h2 className="display mt-7 max-w-[720px] text-5xl leading-[.92] tracking-[-.045em] md:text-8xl">
+              Work with <em>intent.</em>
+            </h2>
+          </div>
+          <p className="max-w-[280px] text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
+            A quick edit of live-project thinking before the complete category
+            archive.
+          </p>
+        </div>
+      </Reveal>
+      <Reveal delay={1}>
+        <div className="mt-10 flex flex-wrap gap-2 border-y border-black/15 py-4">
+          <span className="mono mr-2 py-2 text-[11px] text-[hsl(var(--muted-foreground))]">
+            Browse archive
+          </span>
+          {[
+            ["Websites", "#websites"],
+            ["Mobile", "#mobile"],
+            ["Posters", "#posters"],
+            ["Thumbnails", "#thumbnails"],
+            ["Illustration", "#illustration"],
+            ["Logos", "#logos"],
+            ["Catalog", "#catalog"],
+          ].map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              className="border border-black/20 px-3 py-2 text-[12px] transition-colors hover:-translate-y-0.5 hover:bg-[#171716] hover:!text-[#e9e7df]"
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      </Reveal>
+      <div className="mt-16 grid grid-cols-1 gap-x-7 gap-y-16 md:grid-cols-12 md:gap-y-24">
+        {featured.map((item, i) => (
+          <Reveal key={item.id} delay={(i % 3) + 1} className={item.className}>
+            <a
+              href={`#${item.id === "30" ? "mobile" : item.id === "43" ? "catalog" : item.id === "38" || item.id === "44" ? "websites" : "work"}`}
+              className="work-card group block"
+            >
+              <div
+                className={`relative overflow-hidden p-3 md:p-5 ${item.frame}`}
+              >
+                <img
+                  src={asset(item.id)}
+                  alt={`${item.title} ${item.type} project`}
+                  className="aspect-[1.52] w-full object-contain transition-transform duration-700"
+                />
+                <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#171716] text-[#e9e7df] opacity-0 transition-opacity group-hover:opacity-100">
+                  <ArrowUpRight size={15} />
+                </span>
+              </div>
+              <div className="work-meta mt-4 flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="display text-3xl leading-none">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-[hsl(var(--muted-foreground))]">
+                    {item.note}
+                  </p>
+                </div>
+                <span className="mono pt-1 text-[11px] text-[hsl(var(--muted-foreground))]">
+                  {item.type}
+                </span>
+              </div>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
 }
 
-const posterIds = ['1-5', '1-20', '1-21', '1-22', '1-27', '1-28', '1-29', '1-26'];
-const illustrationIds = ['1-10', '1-12', '1-13', '1-14', '1-15', '1-16', '1-17', '1-18', '1-19', '1-24', '1-36', '1-49', '1-50'];
-const logoIds = ['1-6', '1-7', '1-8', '1-9'];
-const thumbnailIds = ['1-26', '1-27', '1-28', '1-29'];
-const mobileIds = ['1-30', '1-31', '1-32', '1-33', '1-34', '1-35'];
-const websiteIds = ['1-38', '1-39', '1-40', '1-41'];
-const cookieWebsiteIds = ['1-43', '1-44', '1-45', '1-46', '1-47', '1-48'];
-const catalogIds = ['1-37', '1-40', '1-41'];
+const posterIds = [
+  "1-5",
+  "1-20",
+  "1-21",
+  "1-22",
+  "1-27",
+  "1-28",
+  "1-29",
+  "1-26",
+];
+const illustrationIds = [
+  "1-10",
+  "1-12",
+  "1-13",
+  "1-14",
+  "1-15",
+  "1-16",
+  "1-17",
+  "1-18",
+  "1-19",
+  "1-24",
+  "1-36",
+  "1-49",
+  "1-50",
+];
+const taskManagementIds = ["1-51", "1-52", "1-53", "1-54", "1-55"];
+const logoIds = ["1-6", "1-7", "1-8", "1-9"];
+const thumbnailIds = ["1-26", "1-27", "1-28", "1-29"];
+const mobileIds = ["1-30", "1-35", "1-31", "1-32", "1-33", "1-34"];
+const websiteIds = ["1-38", "1-39", "1-40", "1-41"];
+const catalogIds = ["1-37", "1-40", "1-41"];
 
-function ArchiveGallery({ id, number, title, description, items, dark = false, wide = false }: { id: string; number: string; title: string; description: ReactNode; items: string[]; dark?: boolean; wide?: boolean }) {
-  return <section id={id} className={`${dark ? 'ink-panel' : ''} px-5 py-24 md:px-10 md:py-32`}>
-    <div className="mx-auto max-w-[1440px]">
-       <Reveal><div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between"><div><SectionLabel number={number} light={dark}>{title}</SectionLabel><h2 className="display mt-6 max-w-[720px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">{description}</h2></div><span className={`mono text-[11px] ${dark ? 'text-white/70' : 'text-[hsl(var(--muted-foreground))]'}`}>{items.length.toString().padStart(2, '0')} pieces / visual archive</span></div></Reveal>
-      <div className={`mt-14 grid grid-cols-2 gap-3 md:gap-5 ${wide ? 'md:grid-cols-3' : 'md:grid-cols-4'}`}>
-        {items.map((item, i) => <Reveal key={item} delay={(i % 3) + 1}><div className="work-card group">
-           <div className={`relative overflow-hidden ${dark ? 'bg-[#262522]' : 'bg-[#d7d4cc]'} ${i === 0 || i === 5 ? 'md:translate-y-8' : ''}`}><img src={asset(item)} alt={`${title} visual ${i + 1}`} loading="lazy" className={`${wide ? 'aspect-[1.22]' : 'aspect-[.76]'} w-full object-contain`} /><span className={`absolute bottom-2 left-2 text-[11px] ${dark ? 'text-white/70' : 'text-black/60'}`}>0{(i + 1).toString()}</span></div>
-           <div className={`work-meta mt-3 flex justify-between ${dark ? 'text-white/75' : ''}`}><span className="mono text-[11px]">{title}</span><ArrowUpRight size={14} className="opacity-50 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div>
-        </div></Reveal>)}
+const websiteProjects = [
+  {
+    id: "velore",
+    number: "01",
+    name: "VELORÉ",
+    category: "Elegant Women’s Fashion",
+    cover: "1-58",
+    description:
+      "A refined fashion e-commerce experience created for women’s fashion, combining an editorial visual style with a clean and intuitive shopping journey.",
+
+    short:
+      "Elegant layouts, confident typography, and a premium visual direction designed to make the products feel aspirational and effortless.",
+
+    screens: ["1-60", "1-61", "1-62", "1-63"],
+  },
+  {
+    id: "cookiss",
+    name: "COOKISS",
+    category: "Cookies & Bakery",
+    cover: "1-57",
+    description:
+      "A playful bakery website designed to make handcrafted cookies feel warm, delicious, and visually irresistible while keeping the experience simple to explore.",
+
+    short:
+      "A fun mix of expressive visuals, friendly typography, and product-focused layouts built around the personality of the brand.",
+
+    screens: ["1-67", "1-64", "1-66", "1-65"],
+  },
+  {
+    id: "ixa",
+    name: "IXA",
+    category: "Premium Skincare",
+    cover: "1-56",
+    description:
+      "A premium skincare experience built around simplicity, trust, and a calm visual language that lets the products and ingredients take center stage.",
+
+    short:
+      "Minimal layouts, soft visual hierarchy, and clean product storytelling create a modern and elevated skincare experience.",
+
+    screens: ["1-68", "1-69","1-71", "1-70"],
+  },
+  {
+    id: "bella-rose",
+    name: "BELLA ROSÉ",
+    category: "Women’s Bags & Heels",
+    cover: "1-59",
+    description:
+      "A sophisticated fashion storefront focused on women’s bags and heels, bringing together luxury-inspired visuals with a polished shopping experience.",
+
+    short:
+      "A feminine and editorial direction using refined spacing, strong imagery, and elegant product presentation to create a premium feel.",
+
+    screens: ["1-72", "1-73", "1-74", "1-75"],
+  },
+];
+
+function WebsitePreview({
+  project,
+}: {
+  project: (typeof websiteProjects)[number];
+}) {
+  const previewScreens = [project.cover, ...project.screens.slice(0, 4)];
+
+  const [activeScreen, setActiveScreen] = useState(project.cover);
+
+  return (
+    <div className="group relative">
+      {/* =================================================
+          LARGE LAPTOP
+      ================================================= */}
+
+      <div className="relative mx-auto max-w-[900px]">
+        <div className="relative overflow-hidden rounded-[10px] border-[5px] border-[#242422] bg-[#111] shadow-[0_30px_80px_rgba(0,0,0,0.22)]">
+          <img
+            key={activeScreen}
+            src={asset(activeScreen)}
+            alt={`${project.name} website preview`}
+            className="block w-full transition-opacity duration-300"
+          />
+
+          {/* Reflection */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-40" />
+        </div>
+
+        {/* Laptop base */}
+        <div className="relative mx-auto h-3 w-[104%] -translate-x-[2%] rounded-b-[8px] bg-gradient-to-b from-[#777] via-[#aaa] to-[#666] shadow-[0_15px_25px_rgba(0,0,0,0.18)]">
+          <div className="absolute left-1/2 top-0 h-1 w-24 -translate-x-1/2 rounded-b-full bg-black/20" />
+        </div>
+
+        {/* Shadow */}
+        <div className="mx-auto h-4 w-[75%] rounded-[50%] bg-black/15 blur-xl" />
+      </div>
+
+      {/* =================================================
+          SMALL SCREEN SLIDES
+      ================================================= */}
+
+      <div className="mt-7">
+        <div className="grid grid-cols-4 gap-3 md:grid-cols-5">
+          {previewScreens.map((screen, i) => {
+            const isActive = activeScreen === screen;
+
+            return (
+              <button
+                key={`${screen}-${i}`}
+                type="button"
+                onClick={() => setActiveScreen(screen)}
+                className="group/thumbnail text-left focus:outline-none"
+              >
+                <div
+                  className={[
+                    "relative overflow-hidden rounded-[5px] border transition-all duration-300",
+                    isActive
+                      ? "border-[#a2754a] opacity-100"
+                      : "border-black/10 opacity-50 hover:border-black/30 hover:opacity-100",
+                  ].join(" ")}
+                >
+                  <img
+                    src={asset(screen)}
+                    alt={`${project.name} preview ${i + 1}`}
+                    loading="lazy"
+                    className="block aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out group-hover/thumbnail:scale-[1.04]"
+                  />
+
+                  {/* Active overlay */}
+                  {isActive && (
+                    <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#a2754a]" />
+                  )}
+                </div>
+
+                <span
+                  className={[
+                    "mono mt-2 block text-[8px] uppercase tracking-[.12em] transition-colors duration-300",
+                    isActive ? "text-[#a2754a]" : "text-black/30",
+                  ].join(" ")}
+                >
+                  {i === 0 ? "Cover" : `Screen / ${String(i).padStart(2, "0")}`}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
-  </section>;
+  );
 }
+
+function ArchiveGallery({
+  id,
+  number,
+  title,
+  description,
+  items,
+  dark = false,
+  wide = false,
+}: {
+  id: string;
+  number: string;
+  title: string;
+  description: ReactNode;
+  items: string[];
+  dark?: boolean;
+  wide?: boolean;
+}) {
+  return (
+    <section
+      id={id}
+      className={`${dark ? "ink-panel" : ""} px-5 py-24 md:px-10 md:py-32`}
+    >
+      <div className="mx-auto max-w-[1440px]">
+        <Reveal>
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div>
+              <SectionLabel number={number} light={dark}>
+                {title}
+              </SectionLabel>
+              <h2 className="display mt-6 max-w-[720px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">
+                {description}
+              </h2>
+            </div>
+            <span
+              className={`mono text-[11px] ${dark ? "text-white/70" : "text-[hsl(var(--muted-foreground))]"}`}
+            >
+              {items.length.toString().padStart(2, "0")} pieces / visual archive
+            </span>
+          </div>
+        </Reveal>
+        <div
+          className={`mt-14 grid grid-cols-2 gap-3 md:gap-5 ${wide ? "md:grid-cols-3" : "md:grid-cols-4"}`}
+        >
+          {items.map((item, i) => (
+            <Reveal key={item} delay={(i % 3) + 1}>
+              <div className="work-card group">
+                <div
+                  className={`relative overflow-hidden ${dark ? "bg-[#262522]" : "bg-[#d7d4cc]"} ${i === 0 || i === 5 ? "md:translate-y-8" : ""}`}
+                >
+                  <img
+                    src={asset(item)}
+                    alt={`${title} visual ${i + 1}`}
+                    loading="lazy"
+                    className={`${wide ? "aspect-[1.22]" : "aspect-[.76]"} w-full object-contain`}
+                  />
+                  <span
+                    className={`absolute bottom-2 left-2 text-[11px] ${dark ? "text-white/70" : "text-black/60"}`}
+                  >
+                    0{(i + 1).toString()}
+                  </span>
+                </div>
+                <div
+                  className={`work-meta mt-3 flex justify-between ${dark ? "text-white/75" : ""}`}
+                >
+                  <span className="mono text-[11px]">{title}</span>
+                  <ArrowUpRight
+                    size={14}
+                    className="opacity-50 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// function MobileDesign() {
+//   return (
+//     <section
+//       id="mobile"
+//       className="bg-[#171716] px-5 py-24 md:px-10 md:py-36"
+//     >
+//       <div className="mx-auto max-w-[1440px]">
+//         {/* Section Header */}
+//         <Reveal>
+//           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+//             <div>
+//               <SectionLabel number="06">Mobile app design</SectionLabel>
+
+//               <h2 className="display mt-6 max-w-[680px] text-5xl leading-[.9] tracking-[-.045em] text-[#e9e7df] md:text-7xl">
+//                 Small <em>screens.</em>
+//                 <br />
+//                 Clear journeys.
+//               </h2>
+//             </div>
+
+//             <p className="max-w-[340px] pb-1 text-sm leading-relaxed text-white/45">
+//               Mobile experiences designed around clarity, intuitive navigation,
+//               and purposeful interactions.
+//             </p>
+//           </div>
+//         </Reveal>
+
+//         {/* Travel App */}
+//         <Reveal delay={1}>
+//           <div className="mt-20">
+//             <div className="mb-10 flex items-end justify-between border-b border-white/10 pb-4">
+//               <div>
+//                 <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+//                   01 / Travel
+//                 </span>
+
+//                 <h3 className="display mt-2 text-3xl tracking-[-.035em] text-[#e9e7df] md:text-4xl">
+//                   Travel app
+//                 </h3>
+//               </div>
+
+//               <span className="mono hidden text-[10px] uppercase tracking-[.14em] text-white/25 md:block">
+//                 UI / UX
+//               </span>
+//             </div>
+
+//             <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-6 md:gap-x-6 md:gap-y-0">
+//               {mobileIds.map((item, i) => (
+//                 <Reveal key={item} delay={(i % 3) + 1}>
+//                   <div
+//                     className={`${
+//                       i === 1
+//                         ? "md:translate-y-8"
+//                         : i === 2
+//                           ? "md:translate-y-16"
+//                           : i === 4
+//                             ? "md:-translate-y-6"
+//                             : i === 5
+//                               ? "md:translate-y-6"
+//                               : ""
+//                     }`}
+//                   >
+//                     <img
+//                       src={asset(item)}
+//                       alt={`Travel app screen ${i + 1}`}
+//                       loading="lazy"
+//                       className="block w-full"
+//                     />
+//                   </div>
+//                 </Reveal>
+//               ))}
+//             </div>
+//           </div>
+//         </Reveal>
+
+//         {/* Task Management App */}
+//         <Reveal delay={2}>
+//           <div className="mt-36">
+//             <div className="mb-10 flex items-end justify-between border-b border-white/10 pb-4">
+//               <div>
+//                 <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+//                   02 / Productivity
+//                 </span>
+
+//                 <h3 className="display mt-2 text-3xl tracking-[-.035em] text-[#e9e7df] md:text-4xl">
+//                   Task management
+//                 </h3>
+//               </div>
+
+//               <span className="mono hidden text-[10px] uppercase tracking-[.14em] text-white/25 md:block">
+//                 UI / UX
+//               </span>
+//             </div>
+
+//             <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-5 md:gap-x-8 md:gap-y-0">
+//               {taskManagementIds.map((item, i) => (
+//                 <Reveal key={item} delay={(i % 3) + 1}>
+//                   <div
+//                     className={`${
+//                       i === 1
+//                         ? "md:translate-y-10"
+//                         : i === 2
+//                           ? "md:-translate-y-4"
+//                           : i === 3
+//                             ? "md:translate-y-16"
+//                             : i === 4
+//                               ? "md:translate-y-4"
+//                               : ""
+//                     }`}
+//                   >
+//                     <img
+//                       src={asset(item)}
+//                       alt={`Task management app screen ${i + 1}`}
+//                       loading="lazy"
+//                       className="block w-full"
+//                     />
+//                   </div>
+//                 </Reveal>
+//               ))}
+//             </div>
+//           </div>
+//         </Reveal>
+
+//         {/* Closing Line */}
+//         <Reveal delay={3}>
+//           <div className="mt-28 flex justify-end">
+//             <p className="max-w-[420px] text-right text-sm leading-relaxed text-white/30">
+//               Designed to make everyday interactions feel simple, intentional,
+//               and easy to navigate.
+//             </p>
+//           </div>
+//         </Reveal>
+//       </div>
+//     </section>
+//   );
+// }
 
 function MobileDesign() {
-  return <section id="mobile" className="bg-[#c6c1b6] px-5 py-24 md:px-10 md:py-36">
-    <div className="mx-auto max-w-[1440px]">
-      <Reveal><div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between"><div><SectionLabel number="06">Mobile app design</SectionLabel><h2 className="display mt-6 max-w-[680px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">Small <em>screens.</em><br />Clear journeys.</h2></div><p className="max-w-[340px] text-base font-medium leading-relaxed text-black/75">A complete screen set for a travel app that treats discovery like collecting memories.</p></div></Reveal>
-      <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-5">{mobileIds.map((item, i) => <Reveal key={item} delay={(i % 3) + 1}><div className={`mobile-screen overflow-hidden border border-black/15 bg-[#aba79d] p-1 ${i % 2 ? 'md:translate-y-10' : ''}`}><img src={asset(item)} alt={`Mobile app screen ${i + 1}`} loading="lazy" className="w-full" /></div></Reveal>)}</div>
-    </div>
-  </section>;
+  return (
+    <section id="mobile" className="bg-[#171716] px-5 py-24 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1440px]">
+        {/* Section Header */}
+        <Reveal>
+          <div className="mb-20">
+            <SectionLabel number="06">Mobile app design</SectionLabel>
+
+            <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <h2 className="display max-w-[760px] text-5xl leading-[.9] tracking-[-.045em] text-[#e9e7df] md:text-7xl">
+                Small <em>screens.</em>
+                <br />
+                Clear journeys.
+              </h2>
+
+              <p className="max-w-[340px] text-sm leading-relaxed text-white/45">
+                Mobile experiences designed around clarity, intuitive
+                navigation, and purposeful interactions.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* ========================================================= */}
+        {/* TRAVEL APP */}
+        {/* ========================================================= */}
+
+        <Reveal delay={1}>
+          <div>
+            {/* Project Number */}
+            <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4">
+              <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+                01 / Mobile App
+              </span>
+
+              <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                UI / UX · Travel
+              </span>
+            </div>
+
+            {/* Intro + Mockups */}
+            <div className="grid items-center gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
+              {/* LEFT — Project Information */}
+              <div className="max-w-[520px]">
+                <h3 className="display text-5xl leading-[.9] tracking-[-.045em] text-[#e9e7df] md:text-7xl">
+                  Travel
+                  <br />
+                  <em>app.</em>
+                </h3>
+
+                <p className="mt-8 text-base font-medium leading-[1.7] text-white/60">
+                  A mobile travel experience designed to make discovering
+                  destinations, planning trips, and saving memorable places feel
+                  simple and engaging.
+                </p>
+
+                {/* Project Details */}
+                <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-7 border-t border-white/10 pt-6">
+                  <div>
+                    <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                      Project
+                    </span>
+                    <p className="mt-2 text-sm text-white/75">
+                      Travel Experience
+                    </p>
+                  </div>
+
+                  <div>
+                    <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                      Role
+                    </span>
+                    <p className="mt-2 text-sm text-white/75">UI/UX Designer</p>
+                  </div>
+
+                  <div>
+                    <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                      Platform
+                    </span>
+                    <p className="mt-2 text-sm text-white/75">Mobile App</p>
+                  </div>
+
+                  <div>
+                    <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                      Focus
+                    </span>
+                    <p className="mt-2 text-sm text-white/75">
+                      Discovery · Planning
+                    </p>
+                  </div>
+                </div>
+
+                {/* Key Features */}
+                <div className="mt-10">
+                  <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
+                    Key features
+                  </span>
+
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-white/55">
+                    <li>• Destination discovery and exploration</li>
+                    <li>• Search and category-based browsing</li>
+                    <li>• Trip planning and itinerary management</li>
+                    <li>• Save and organize favourite places</li>
+                    <li>• Clean, visual-first travel experience</li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* RIGHT — Phone Mockups */}
+              <div className="relative flex min-h-[520px] items-center justify-center overflow-hidden md:min-h-[620px]">
+                {/* Back Phone */}
+                <div className="absolute right-[4%] top-[4%] w-[27%] max-w-[210px] rotate-[7deg] opacity-70">
+                  <div className="overflow-hidden rounded-[28px] border-[6px] border-[#292929] bg-black shadow-2xl">
+                    <img
+                      src={asset(mobileIds[4])}
+                      alt="Travel app screen"
+                      className="block w-full"
+                    />
+                  </div>
+                </div>
+
+                {/* Main Phone */}
+                <div className="relative z-10 w-[38%] max-w-[290px] -rotate-[2deg]">
+                  <div className="overflow-hidden rounded-[34px] border-[7px] border-[#292929] bg-black shadow-[0_30px_80px_rgba(0,0,0,.5)]">
+                    <img
+                      src={asset(mobileIds[0])}
+                      alt="Travel app main screen"
+                      className="block w-full"
+                    />
+                  </div>
+                </div>
+
+                {/* Front Phone */}
+                <div className="absolute bottom-[2%] left-[7%] z-20 w-[30%] max-w-[230px] rotate-[-7deg]">
+                  <div className="overflow-hidden rounded-[30px] border-[6px] border-[#292929] bg-black shadow-2xl">
+                    <img
+                      src={asset(mobileIds[2])}
+                      alt="Travel app screen"
+                      className="block w-full"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* All Travel Screens */}
+            <div className="mt-24 border-t border-white/10 pt-6">
+              <div className="mb-10 flex items-end justify-between">
+                <div>
+                  <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
+                    Interface
+                  </span>
+
+                  <h4 className="display mt-2 text-3xl tracking-[-.035em] text-[#e9e7df] md:text-4xl">
+                    App screens
+                  </h4>
+                </div>
+
+                <span className="mono hidden text-[10px] uppercase tracking-[.14em] text-white/25 md:block">
+                  06 screens
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 lg:gap-6">
+                {mobileIds.map((item, i) => (
+                  <Reveal key={item} delay={(i % 3) + 1}>
+                    <div className="group transition-all duration-500 ease-out hover:-translate-y-1 hover:scale-[1.012] hover:shadow-[0_18px_40px_rgba(0,0,0,0.22)]">
+                      <div className="overflow-hidden">
+                        <img
+                          src={asset(item)}
+                          alt={`Travel app screen ${i + 1}`}
+                          loading="lazy"
+                          className="block w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                        />
+                      </div>
+
+                      <span className="mono mt-3 block text-[9px] text-white/20">
+                        0{i + 1}
+                      </span>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* ========================================================= */}
+        {/* TASK MANAGEMENT APP */}
+        {/* ========================================================= */}
+
+        <Reveal delay={2}>
+          <div className="mt-40">
+            {/* Project Number */}
+            <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4">
+              <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+                02 / Mobile App
+              </span>
+
+              <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                UI / UX · Productivity
+              </span>
+            </div>
+
+            {/* Intro + Mockups */}
+            <div className="grid items-center gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
+              {/* LEFT — Project Information */}
+              <div className="max-w-[520px]">
+                <h3 className="display text-5xl leading-[.9] tracking-[-.045em] text-[#e9e7df] md:text-7xl">
+                  Task
+                  <br />
+                  <em>management.</em>
+                </h3>
+
+                <p className="mt-8 text-base font-medium leading-[1.7] text-white/60">
+                  A focused productivity app designed to help users organize
+                  tasks, manage priorities, and keep everyday work moving
+                  without unnecessary friction.
+                </p>
+
+                {/* Project Details */}
+                <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-7 border-t border-white/10 pt-6">
+                  <div>
+                    <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                      Project
+                    </span>
+                    <p className="mt-2 text-sm text-white/75">
+                      Productivity App
+                    </p>
+                  </div>
+
+                  <div>
+                    <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                      Role
+                    </span>
+                    <p className="mt-2 text-sm text-white/75">UI/UX Designer</p>
+                  </div>
+
+                  <div>
+                    <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                      Platform
+                    </span>
+                    <p className="mt-2 text-sm text-white/75">Mobile App</p>
+                  </div>
+
+                  <div>
+                    <span className="mono text-[10px] uppercase tracking-[.14em] text-white/30">
+                      Focus
+                    </span>
+                    <p className="mt-2 text-sm text-white/75">
+                      Tasks · Productivity
+                    </p>
+                  </div>
+                </div>
+
+                {/* Key Features */}
+                <div className="mt-10">
+                  <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
+                    Key features
+                  </span>
+
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-white/55">
+                    <li>• Quick task creation and organization</li>
+                    <li>• Priority and category management</li>
+                    <li>• Daily task overview and progress</li>
+                    <li>• Simple navigation between work areas</li>
+                    <li>• Focused interface for everyday productivity</li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* RIGHT — Phone Mockups */}
+              <div className="relative flex min-h-[520px] items-center justify-center overflow-hidden md:min-h-[620px]">
+                {/* Back Phone */}
+                <div className="absolute right-[4%] top-[4%] w-[27%] max-w-[210px] rotate-[7deg] opacity-70">
+                  <div className="overflow-hidden rounded-[28px] border-[6px] border-[#292929] bg-black shadow-2xl">
+                    <img
+                      src={asset(taskManagementIds[3])}
+                      alt="Task management app screen"
+                      className="block w-full"
+                    />
+                  </div>
+                </div>
+
+                {/* Main Phone */}
+                <div className="relative z-10 w-[38%] max-w-[290px] rotate-[2deg]">
+                  <div className="overflow-hidden rounded-[34px] border-[7px] border-[#292929] bg-black shadow-[0_30px_80px_rgba(0,0,0,.5)]">
+                    <img
+                      src={asset(taskManagementIds[0])}
+                      alt="Task management app main screen"
+                      className="block w-full"
+                    />
+                  </div>
+                </div>
+
+                {/* Front Phone */}
+                <div className="absolute bottom-[2%] left-[7%] z-20 w-[30%] max-w-[230px] rotate-[-7deg]">
+                  <div className="overflow-hidden rounded-[30px] border-[6px] border-[#292929] bg-black shadow-2xl">
+                    <img
+                      src={asset(taskManagementIds[2])}
+                      alt="Task management app screen"
+                      className="block w-full"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* All Task Screens */}
+            <div className="mt-24 border-t border-white/10 pt-6">
+              <div className="mb-10 flex items-end justify-between">
+                <div>
+                  <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
+                    Interface
+                  </span>
+
+                  <h4 className="display mt-2 text-3xl tracking-[-.035em] text-[#e9e7df] md:text-4xl">
+                    App screens
+                  </h4>
+                </div>
+
+                <span className="mono hidden text-[10px] uppercase tracking-[.14em] text-white/25 md:block">
+                  05 screens
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-7">
+                {taskManagementIds.map((item, i) => (
+                  <Reveal key={item} delay={(i % 3) + 1}>
+                    <div className="group transition-all duration-500 ease-out hover:-translate-y-1 hover:scale-[1.012] hover:shadow-[0_18px_40px_rgba(0,0,0,0.22)]">
+                      <div className="overflow-hidden">
+                        <img
+                          src={asset(item)}
+                          alt={`Task management app screen ${i + 1}`}
+                          loading="lazy"
+                          className="block w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                        />
+                      </div>
+
+                      <span className="mono mt-3 block text-[9px] text-white/20">
+                        0{i + 1}
+                      </span>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Closing Line */}
+        <Reveal delay={3}>
+          <div className="mt-28 border-t border-white/10 pt-5">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <span className="mono text-[10px] uppercase tracking-[.14em] text-white/25">
+                Mobile experiences
+              </span>
+
+              <p className="max-w-[500px] text-sm leading-relaxed text-white/35 md:text-right">
+                Designed to make everyday interactions feel simple, intentional,
+                and easy to navigate.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
 }
+
+// function WebsiteDesign() {
+//   return (
+//     <section
+//       id="websites"
+//       className="bg-[#d7d4cc] px-5 py-24 md:px-10 md:py-36"
+//     >
+//       <div className="mx-auto max-w-[1440px]">
+//         {/* Section heading */}
+//         <Reveal>
+//           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+//             <div>
+//               <SectionLabel number="04">Website design</SectionLabel>
+
+//               <h2 className="display mt-6 max-w-[760px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">
+//                 Digital spaces with <em>direction.</em>
+//               </h2>
+//             </div>
+
+//             <p className="max-w-[360px] text-base font-medium leading-relaxed text-black/70">
+//               Four digital experiences exploring fashion, food, beauty,
+//               skincare, and different visual directions.
+//             </p>
+//           </div>
+//         </Reveal>
+
+//         {/* =========================================================
+//                 WEBSITE OVERVIEW GRID
+//             ========================================================= */}
+//         {/* Website overview */}
+//         <div className="mx-auto mt-20 max-w-[1120px] grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 md:gap-x-12 md:gap-y-20">
+//           {websiteProjects.map((project, i) => (
+//             <Reveal key={project.id} delay={(i % 2) + 1}>
+//               <a href={`#website-${project.id}`} className="group block">
+//                 {/* Cover */}
+//                 <div className="group/cover relative overflow-hidden rounded-[18px] bg-[#ebe8e1]">
+//                   <img
+//                     src={asset(project.cover)}
+//                     alt={`${project.name} website`}
+//                     loading="lazy"
+//                     className="block aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover/cover:scale-[1.025]"
+//                   />
+
+//                   {/* Black transparent hover overlay */}
+//                   <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-500 ease-out group-hover/cover:bg-black/45">
+//                     <div className="translate-y-3 opacity-0 transition-all duration-500 ease-out group-hover/cover:translate-y-0 group-hover/cover:opacity-100">
+//                       <span className="mono flex items-center gap-3 text-[10px] uppercase tracking-[.18em] text-white">
+//                         View project
+//                         <ArrowUpRight
+//                           size={14}
+//                           strokeWidth={1.5}
+//                           className="transition-transform duration-300 group-hover/cover:translate-x-1 group-hover/cover:-translate-y-1"
+//                         />
+//                       </span>
+//                     </div>
+//                   </div>
+//                 </div>
+
+//                 {/* Info */}
+//                 <div className="mt-2 rounded-[14px] bg-[#e9e6de] px-4 py-3.5">
+//                   <div className="flex items-center justify-between">
+//                     <div className="flex items-baseline gap-3">
+//                       <span className="mono text-[9px] text-[#a2754a]">
+//                         {String(i + 1).padStart(2, "0")}
+//                       </span>
+
+//                       <h3 className="display text-xl tracking-[-.025em]">
+//                         {project.name}
+//                       </h3>
+//                     </div>
+
+//                     <div className="flex h-7 w-7 items-center justify-center rounded-full border border-black/10 transition-all duration-300 group-hover:border-black/25 group-hover:bg-[#d7d4cc]">
+//                       <ArrowUpRight
+//                         size={13}
+//                         strokeWidth={1.5}
+//                         className="text-black/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-black"
+//                       />
+//                     </div>
+//                   </div>
+
+//                   <p className="mono mt-1.5 text-[9px] uppercase tracking-[.12em] text-black/40">
+//                     {project.category}
+//                   </p>
+//                 </div>
+//               </a>
+//             </Reveal>
+//           ))}
+//         </div>
+
+//         {/* =========================================================
+//             DETAILED WEBSITE CASE STUDIES
+//         ========================================================= */}
+
+//         <div className="mt-32 md:mt-48">
+//           {websiteProjects.map((project, projectIndex) => (
+//             <article
+//               key={project.id}
+//               id={`website-${project.id}`}
+//               className="scroll-mt-20 border-t border-black/15 py-20 md:py-32"
+//             >
+//               {/* Project heading */}
+//               <Reveal>
+//                 <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+//                   <div>
+//                     <div className="mb-4 flex items-center gap-3">
+//                       <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
+//                         {project.number}
+//                       </span>
+
+//                       <span className="h-px w-8 bg-black/20" />
+
+//                       <span className="mono text-[10px] uppercase tracking-[.14em] text-black/45">
+//                         {project.category}
+//                       </span>
+//                     </div>
+
+//                     <h3 className="display text-5xl tracking-[-.04em] md:text-8xl">
+//                       {project.name}
+//                     </h3>
+//                   </div>
+
+//                   <span className="mono text-[10px] uppercase tracking-[.14em] text-black/35">
+//                     Website case study
+//                   </span>
+//                 </div>
+//               </Reveal>
+
+//               {/* =====================================================
+//                   INTRO + LAPTOP COVER
+//               ===================================================== */}
+
+//               <div className="grid grid-cols-1 gap-10 lg:grid-cols-[.75fr_1.65fr] lg:items-center lg:gap-16">
+//                 {/* LEFT — INTRO */}
+//                 <Reveal>
+//                   <div className="max-w-[420px]">
+//                     <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
+//                       About the project
+//                     </span>
+
+//                     <p className="mt-5 text-base font-medium leading-[1.7] text-black/75">
+//                       {project.description}
+//                     </p>
+
+//                     <div className="mt-10 border-t border-black/15 pt-5">
+//                       <span className="mono text-[9px] uppercase tracking-[.14em] text-black/40">
+//                         Focus
+//                       </span>
+
+//                       <div className="mt-4 flex flex-wrap gap-2">
+//                         <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
+//                           UI/UX Design
+//                         </span>
+
+//                         <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
+//                           Web Design
+//                         </span>
+
+//                         <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
+//                           Visual Direction
+//                         </span>
+
+//                         <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
+//                           E-commerce
+//                         </span>
+//                       </div>
+//                     </div>
+
+//                     <div className="mt-10">
+//                       <span className="mono text-[9px] uppercase tracking-[.14em] text-black/40">
+//                         Concept
+//                       </span>
+
+//                       <p className="mt-3 text-sm font-medium leading-relaxed text-black/60">
+//                         {project.short}
+//                       </p>
+//                     </div>
+//                   </div>
+//                 </Reveal>
+
+//                 {/* RIGHT — DESKTOP / LAPTOP MOCKUP */}
+//                 <Reveal delay={2}>
+//                   <div className="group relative">
+//                     {/* Laptop */}
+//                     <div className="relative mx-auto max-w-[900px]">
+//                       {/* Screen */}
+//                       <div className="relative overflow-hidden rounded-[10px] border-[5px] border-[#242422] bg-[#111] shadow-[0_30px_80px_rgba(0,0,0,0.22)]">
+//                         <img
+//                           src={asset(project.cover)}
+//                           alt={`${project.name} desktop website cover`}
+//                           loading="lazy"
+//                           className="block w-full transition-transform duration-1000 ease-out group-hover:scale-[1.015]"
+//                         />
+
+//                         {/* Screen reflection */}
+//                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-40" />
+//                       </div>
+
+//                       {/* Laptop base */}
+//                       <div className="relative mx-auto h-3 w-[104%] -translate-x-[2%] rounded-b-[8px] bg-gradient-to-b from-[#777] via-[#aaa] to-[#666] shadow-[0_15px_25px_rgba(0,0,0,0.18)]">
+//                         <div className="absolute left-1/2 top-0 h-1 w-24 -translate-x-1/2 rounded-b-full bg-black/20" />
+//                       </div>
+
+//                       {/* Laptop shadow */}
+//                       <div className="mx-auto h-4 w-[75%] rounded-[50%] bg-black/15 blur-xl" />
+//                     </div>
+//                   </div>
+//                 </Reveal>
+//               </div>
+
+//               {/* =====================================================
+//                  ALL WEBSITE SCREENS — 2 × 3 LAPTOP GRID
+//               ===================================================== */}
+
+//               <Reveal>
+//                 <div className="mt-24 border-t border-black/10 pt-6 md:mt-32">
+//                   {/* Section heading */}
+//                   <div className="mb-10 flex items-end justify-between">
+//                     <div>
+//                       <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
+//                         Interface
+//                       </span>
+
+//                       <h4 className="display mt-2 text-3xl tracking-[-.035em] md:text-5xl">
+//                         Website screens
+//                       </h4>
+//                     </div>
+
+//                     <span className="mono hidden text-[10px] uppercase tracking-[.14em] text-black/30 md:block">
+//                       06 screens
+//                     </span>
+//                   </div>
+
+//                   {/* 2 × 3 laptop grid */}
+//                   <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 md:gap-x-12 md:gap-y-16">
+//                     {project.screens.slice(0, 6).map((screen, i) => (
+//                       <Reveal key={screen} delay={(i % 2) + 1}>
+//                         <div className="group">
+//                           {/* Laptop */}
+//                           <div className="relative transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.01]">
+//                             {/* Laptop screen */}
+//                             <div className="relative overflow-hidden rounded-[7px] border-[4px] border-[#20201e] bg-[#111] shadow-[0_20px_45px_rgba(0,0,0,0.16)]">
+//                               {/* Camera */}
+//                               <div className="absolute left-1/2 top-0 z-20 h-[3px] w-7 -translate-x-1/2 rounded-b-full bg-[#20201e]" />
+
+//                               {/* Website screenshot */}
+//                               <div className="overflow-hidden">
+//                                 <img
+//                                   src={asset(screen)}
+//                                   alt={`${project.name} website screen ${i + 1}`}
+//                                   loading="lazy"
+//                                   className="block aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+//                                 />
+//                               </div>
+
+//                               {/* Screen reflection */}
+//                               <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-30" />
+//                             </div>
+
+//                             {/* Laptop base */}
+//                             <div className="relative mx-auto h-[7px] w-[104%] -translate-x-[2%] rounded-b-[7px] bg-gradient-to-b from-[#b5b3ae] via-[#8d8b87] to-[#6d6b67] shadow-[0_10px_18px_rgba(0,0,0,0.12)]">
+//                               <div className="absolute left-1/2 top-0 h-[2px] w-[18%] -translate-x-1/2 rounded-b-full bg-black/20" />
+//                             </div>
+
+//                             {/* Laptop shadow */}
+//                             <div className="mx-auto h-3 w-[75%] rounded-[50%] bg-black/10 blur-lg" />
+//                           </div>
+
+//                           {/* Screen number */}
+//                           <div className="mt-3 flex items-center justify-between px-1">
+//                             <span className="mono text-[9px] uppercase tracking-[.12em] text-black/35">
+//                               {project.name} / {String(i + 1).padStart(2, "0")}
+//                             </span>
+
+//                             <ArrowUpRight
+//                               size={13}
+//                               strokeWidth={1.5}
+//                               className="text-black/25 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-black/60"
+//                             />
+//                           </div>
+//                         </div>
+//                       </Reveal>
+//                     ))}
+//                   </div>
+//                 </div>
+//               </Reveal>
+
+//               {/* Back to overview */}
+//               <div className="mt-10 flex justify-end">
+//                 <a
+//                   href="#websites"
+//                   className="mono group flex items-center gap-2 text-[9px] uppercase tracking-[.14em] text-black/40 transition-colors duration-300 hover:text-black"
+//                 >
+//                   Back to websites
+//                   <ArrowUpRight
+//                     size={12}
+//                     className="rotate-[-45deg] transition-transform duration-300 group-hover:-translate-y-0.5"
+//                   />
+//                 </a>
+//               </div>
+//             </article>
+//           ))}
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 
 function WebsiteDesign() {
-  return <section id="websites" className="bg-[#d7d4cc] px-5 py-24 md:px-10 md:py-36">
-    <div className="mx-auto max-w-[1440px]">
-      <Reveal><div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between"><div><SectionLabel number="04">Website design</SectionLabel><h2 className="display mt-6 max-w-[760px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">Digital spaces with <em>direction.</em></h2></div><p className="max-w-[340px] text-base font-medium leading-relaxed text-black/75">A focused screen set for Veloré, built around an editorial rhythm and a softer way to shop.</p></div></Reveal>
-      <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">{websiteIds.map((item, i) => <Reveal key={item} delay={(i % 3) + 1}><div className="website-screen work-card group overflow-hidden border border-black/10 bg-[#ebe8e1] p-3 md:p-5"><img src={asset(item)} alt={`Veloré website screen ${i + 1}`} loading="lazy" className="w-full object-contain" /><div className="mt-3 flex items-center justify-between"><span className="mono text-[11px]">Veloré website / {String(i + 1).padStart(2, '0')}</span><ArrowUpRight size={14} className="opacity-50 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div></div></Reveal>)}</div>
-    </div>
-  </section>;
-}
+  return (
+    <section
+      id="websites"
+      className="bg-[#d7d4cc] px-5 py-24 md:px-10 md:py-36"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        {/* =========================================================
+            SECTION HEADING
+        ========================================================= */}
 
-function CookieWebsite() {
-  return <section id="cookie-site" className="ink-panel px-5 py-24 md:px-10 md:py-36">
-    <div className="mx-auto max-w-[1440px]">
-      <Reveal><div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between"><div><SectionLabel number="05" light><span>Website case study</span></SectionLabel><h2 className="display mt-6 max-w-[800px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">Gallery of <em>Cookies.</em></h2></div><p className="max-w-[360px] text-base font-medium leading-relaxed text-white/75">One complete cookie brand experience, shown together as a single website system from landing page to product story.</p></div></Reveal>
-      <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">{cookieWebsiteIds.map((item, i) => <Reveal key={item} delay={(i % 3) + 1}><div className="website-screen group overflow-hidden border border-white/15 bg-[#262522] p-3 md:p-5"><img src={asset(item)} alt={`Gallery of Cookies website screen ${i + 1}`} loading="lazy" className="w-full object-contain transition-transform duration-700" /><div className="mt-3 flex items-center justify-between text-white/75"><span className="mono text-[11px]">Cookie website / {String(i + 1).padStart(2, '0')}</span><ArrowUpRight size={14} className="opacity-60 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div></div></Reveal>)}</div>
-    </div>
-  </section>;
+        <Reveal>
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div>
+              <SectionLabel number="04">Website design</SectionLabel>
+
+              <h2 className="display mt-6 max-w-[760px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">
+                Digital spaces with <em>direction.</em>
+              </h2>
+            </div>
+
+            <p className="max-w-[360px] text-base font-medium leading-relaxed text-black/70">
+              Four digital experiences exploring fashion, food, beauty,
+              skincare, and different visual directions.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* =========================================================
+            WEBSITE OVERVIEW — 2 × 2
+        ========================================================= */}
+
+        <div className="mx-auto mt-20 grid max-w-[1120px] grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 md:gap-x-12 md:gap-y-20">
+          {websiteProjects.map((project, i) => (
+            <Reveal key={project.id} delay={(i % 2) + 1}>
+              <a href={`#website-${project.id}`} className="group block">
+                {/* Cover */}
+                <div className="group/cover relative overflow-hidden rounded-[18px] bg-[#ebe8e1]">
+                  <img
+                    src={asset(project.cover)}
+                    alt={`${project.name} website`}
+                    loading="lazy"
+                    className="block aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover/cover:scale-[1.025]"
+                  />
+
+                  {/* Black transparent hover */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-500 ease-out group-hover/cover:bg-black/45">
+                    <div className="translate-y-3 opacity-0 transition-all duration-500 ease-out group-hover/cover:translate-y-0 group-hover/cover:opacity-100">
+                      <span className="mono flex items-center gap-3 text-[10px] uppercase tracking-[.18em] text-white">
+                        View project
+                        <ArrowUpRight
+                          size={14}
+                          strokeWidth={1.5}
+                          className="transition-transform duration-300 group-hover/cover:translate-x-1 group-hover/cover:-translate-y-1"
+                        />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Info */}
+                <div className="mt-2 rounded-[14px] bg-[#e9e6de] px-4 py-3.5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-baseline gap-3">
+                      <span className="mono text-[9px] text-[#a2754a]">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+
+                      <h3 className="display text-xl tracking-[-.025em]">
+                        {project.name}
+                      </h3>
+                    </div>
+
+                    <div className="flex h-7 w-7 items-center justify-center rounded-full border border-black/10 transition-all duration-300 group-hover:border-black/25 group-hover:bg-[#d7d4cc]">
+                      <ArrowUpRight
+                        size={13}
+                        strokeWidth={1.5}
+                        className="text-black/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-black"
+                      />
+                    </div>
+                  </div>
+
+                  <p className="mono mt-1.5 text-[9px] uppercase tracking-[.12em] text-black/40">
+                    {project.category}
+                  </p>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* =========================================================
+            DETAILED WEBSITE CASE STUDIES
+        ========================================================= */}
+
+        <div className="mt-32 md:mt-48">
+          {websiteProjects.map((project, projectIndex) => (
+            <article
+              key={project.id}
+              id={`website-${project.id}`}
+              className="scroll-mt-20 border-t border-black/15 py-20 md:py-32"
+            >
+              {/* =====================================================
+                  PROJECT HEADING
+              ===================================================== */}
+
+              <Reveal>
+                <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+                  <div>
+                    <div className="mb-4 flex items-center gap-3">
+                      <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
+                        {String(projectIndex + 1).padStart(2, "0")}
+                      </span>
+
+                      <span className="h-px w-8 bg-black/20" />
+
+                      <span className="mono text-[10px] uppercase tracking-[.14em] text-black/45">
+                        {project.category}
+                      </span>
+                    </div>
+
+                    <h3 className="display text-5xl tracking-[-.04em] md:text-8xl">
+                      {project.name}
+                    </h3>
+                  </div>
+
+                  <span className="mono text-[10px] uppercase tracking-[.14em] text-black/35">
+                    Website case study
+                  </span>
+                </div>
+              </Reveal>
+
+              {/* =====================================================
+                  ABOUT + INTERACTIVE WEBSITE PREVIEW
+                ===================================================== */}
+
+              <div className="grid grid-cols-1 gap-10 lg:grid-cols-[.75fr_1.65fr] lg:items-center lg:gap-16">
+                {/* LEFT — PROJECT INFORMATION */}
+                <Reveal>
+                  <div className="max-w-[420px]">
+                    {/* About */}
+                    <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
+                      About the project
+                    </span>
+
+                    <p className="mt-5 text-base font-medium leading-[1.7] text-black/75">
+                      {project.description}
+                    </p>
+
+                    {/* Focus */}
+                    <div className="mt-10 border-t border-black/15 pt-5">
+                      <span className="mono text-[9px] uppercase tracking-[.14em] text-black/40">
+                        Focus
+                      </span>
+
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
+                          UI/UX Design
+                        </span>
+
+                        <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
+                          Web Design
+                        </span>
+
+                        <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
+                          Visual Direction
+                        </span>
+
+                        <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
+                          E-commerce
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Concept */}
+                    <div className="mt-10">
+                      <span className="mono text-[9px] uppercase tracking-[.14em] text-black/40">
+                        Concept
+                      </span>
+
+                      <p className="mt-3 text-sm font-medium leading-relaxed text-black/60">
+                        {project.short}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+
+                {/* RIGHT — INTERACTIVE WEBSITE PREVIEW */}
+                <Reveal delay={2}>
+                  <WebsitePreview project={project} />
+                </Reveal>
+              </div>
+
+              {/* =====================================================
+                  BACK TO OVERVIEW
+              ===================================================== */}
+
+              <div className="mt-10 flex justify-end">
+                <a
+                  href="#websites"
+                  className="mono group flex items-center gap-2 text-[9px] uppercase tracking-[.14em] text-black/40 transition-colors duration-300 hover:text-black"
+                >
+                  Back to websites
+                  <ArrowUpRight
+                    size={12}
+                    className="rotate-[-45deg] transition-transform duration-300 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function About() {
-  const tools = ['Figma', 'Adobe Photoshop', 'Illustrator', 'Canva', 'Framer', 'AI-assisted creative workflows'];
-  const skills = ['UI/UX design', 'Graphic design', 'Web design', 'Illustration', 'Branding', 'Creative management', 'Live project delivery'];
-  return <section id="about" className="bg-[#ebe8e1] px-5 py-24 md:px-10 md:py-36">
-    <div className="mx-auto max-w-[1440px]">
-     <Reveal><SectionLabel number="02">About me</SectionLabel></Reveal>
-    <div className="mt-12 grid grid-cols-1 gap-14 md:grid-cols-[.8fr_1.2fr] md:gap-24">
-      <Reveal><div className="relative max-w-[380px]"><img src={asset('1-25')} alt="Dixita Rana in black and white" loading="lazy" className="w-full grayscale" /><div className="absolute -bottom-8 -right-8 bg-[#a2754a] px-4 py-5 text-[#f1eee7]"><span className="display text-4xl">Hi.</span><span className="mono ml-3 text-[11px]">Nice to meet you</span></div></div></Reveal>
-       <Reveal delay={1}><div><h2 className="display max-w-[800px] text-5xl leading-[.95] tracking-[-.045em] md:text-8xl">Design that feels clear, useful, and <em>remembered.</em></h2><p className="mt-10 max-w-[600px] text-base font-medium leading-[1.65] text-[hsl(var(--muted-foreground))]">I am a UI/UX and Graphic Designer focused on creating visually compelling, user-centered experiences. I work across UI/UX, graphic design, web design, AI-driven creative work, live projects, and creative management — balancing a sharp visual point of view with practical delivery.</p><div className="mt-12 grid gap-8 border-t border-black/15 pt-5 sm:grid-cols-2"><div><span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">Education</span><p className="mt-4 text-lg font-semibold">Master in Computer Application</p><p className="mt-1 text-sm font-medium text-[hsl(var(--muted-foreground))]">2025 · 9 SGPA</p></div><div><span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">Key skills</span><div className="mt-4 flex flex-wrap gap-2">{skills.map(skill => <span key={skill} className="border border-black/20 px-3 py-2 text-sm font-medium transition-all hover:-translate-y-0.5 hover:bg-[#171716] hover:text-[#e9e7df]">{skill}</span>)}</div></div></div><div className="mt-8 border-t border-black/15 pt-5"><span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">Design tools</span><div className="mt-4 flex max-w-[700px] flex-wrap gap-2">{tools.map(tool => <span key={tool} className="border border-black/20 px-3 py-2 text-sm font-medium transition-all hover:-translate-y-0.5 hover:bg-[#171716] hover:text-[#e9e7df]">{tool}</span>)}</div></div></div></Reveal>
-    </div>
-    </div>
-  </section>;
+  const tools = [
+    "Figma",
+    "Adobe Photoshop",
+    "Illustrator",
+    "Canva",
+    "AI-assisted creative workflows",
+  ];
+
+  const skills = [
+    "UI/UX design",
+    "Graphic design",
+    "Web design",
+    "Illustration",
+    "Branding",
+    "Social Media Creatives",
+    "Live project delivery",
+  ];
+
+  return (
+    <section id="about" className="bg-[#ebe8e1] px-5 py-24 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1440px]">
+        {/* Section Label */}
+        <Reveal>
+          <SectionLabel number="02">About me</SectionLabel>
+        </Reveal>
+
+        <div className="mt-12 grid grid-cols-1 gap-14 md:grid-cols-[.85fr_1.15fr] md:gap-20">
+          {/* LEFT COLUMN */}
+          <Reveal>
+            <div className="max-w-[420px]">
+              {/* Photo */}
+              <div className="relative">
+                <img
+                  src={asset("1-25")}
+                  alt="Dixita Rana in black and white"
+                  loading="lazy"
+                  className="w-full grayscale"
+                />
+
+                <div className="absolute -bottom-8 -right-6 bg-[#a2754a] px-4 py-5 text-[#f1eee7]">
+                  <span className="display text-4xl">Hi.</span>
+                  <span className="mono ml-3 text-[11px]">
+                    Nice to meet you
+                  </span>
+                </div>
+              </div>
+
+              {/* Education */}
+              <div className="mt-14 border-t border-black/15 pt-5">
+                <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
+                  Education
+                </span>
+
+                <div className="mt-4">
+                  <p className="text-lg font-semibold">
+                    Master in Computer Application
+                  </p>
+
+                  <p className="mt-1 text-sm font-medium text-[hsl(var(--muted-foreground))]">
+                    MCA · 2025 · 9 SGPA
+                  </p>
+                </div>
+              </div>
+
+              {/* Work Experience */}
+              <div className="mt-8 border-t border-black/15 pt-5">
+                <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
+                  Work Experience
+                </span>
+
+                <div className="mt-5 space-y-6">
+                  {/* Previous Role */}
+                  <div className="border-l border-black/20 pl-4">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <p className="text-lg font-semibold">Web Designer</p>
+
+                      <span className="mono whitespace-nowrap text-[10px] text-[hsl(var(--muted-foreground))]">
+                        1 Year
+                      </span>
+                    </div>
+
+                    <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
+                      Web Design · UI Development
+                    </p>
+                  </div>
+
+                  {/* Current Role */}
+                  <div className="border-l-2 border-[#a2754a] pl-4">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <p className="text-lg font-semibold">
+                        UI/UX & Graphic Designer
+                      </p>
+
+                      <span className="mono whitespace-nowrap text-[10px] text-[#a2754a]">
+                        Present
+                      </span>
+                    </div>
+
+                    <p className="mt-1 text-sm leading-5 text-[hsl(var(--muted-foreground))]">
+                      UI/UX · Website/App Design · Branding ·
+                      <br />
+                      Graphic Design · Social Creatives
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* RIGHT COLUMN */}
+          <Reveal delay={1}>
+            <div>
+              {/* Main Heading */}
+              <h2 className="display max-w-[800px] text-5xl leading-[.95] tracking-[-.045em] md:text-8xl">
+                Design that feels clear, useful, and <em>remembered.</em>
+              </h2>
+
+              {/* About Text */}
+              <p className="mt-10 max-w-[600px] text-base font-medium leading-[1.65] text-[hsl(var(--muted-foreground))]">
+                I turn ideas into meaningful interfaces, compelling visuals, and
+                distinctive identities. Working across UI/UX, graphic design,
+                branding, social creatives, <br />
+                and creative strategy, I bring a multidisciplinary approach to
+                every project—combining design thinking, visual storytelling,
+                and strategic direction to <></>create work that is purposeful,
+                engaging, and built to leave an impression.
+              </p>
+
+              {/* Key Skills + Design Tools */}
+              <div className="mt-12 grid gap-8 border-t border-black/15 pt-5 sm:grid-cols-2">
+                {/* Key Skills */}
+                <div>
+                  <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
+                    Key Skills
+                  </span>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="border border-black/20 px-3 py-2 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#171716] hover:text-[#e9e7df]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Design Tools */}
+                <div>
+                  <span className="mono text-[11px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+                    Design Tools
+                  </span>
+
+                  <div className="mt-5 flex flex-wrap gap-2.5">
+                    {tools.map((tool, index) => {
+                      const colors = [
+                        "border-[#9ebdce] bg-[#dfeef3] text-[#416b7d]",
+                        "border-[#b8a8d8] bg-[#e9e2f3] text-[#66518b]",
+                        "border-[#d9a18b] bg-[#f3dfd6] text-[#9b4f32]",
+                        "border-[#d8b77d] bg-[#f2e7d2] text-[#8a642d]",
+                        "border-[#9fc4b1] bg-[#dfede4] text-[#47745b]",
+                      ];
+
+                      return (
+                        <span
+                          key={tool}
+                          className={`rounded-md border px-3.5 py-2 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm ${
+                            colors[index % colors.length]
+                          }`}
+                        >
+                          {tool}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Contact() {
-  const [sent, setSent] = useState(false);
-  return <section id="contact" className="ink-panel relative px-5 py-24 md:px-10 md:py-36">
-    <div className="mx-auto max-w-[1440px]">
-      <Reveal><SectionLabel number="12" light><span>Open for a good brief</span></SectionLabel></Reveal>
-      <div className="mt-12 grid grid-cols-1 gap-16 md:grid-cols-[1.15fr_.85fr] md:gap-24">
-        <Reveal><div><h2 className="display max-w-[830px] text-6xl leading-[.84] tracking-[-.05em] md:text-[9rem]">Have a<br /><em>point of view?</em></h2><p className="mt-10 max-w-[420px] text-base leading-relaxed text-white/55">Tell me what you are building, changing, or trying to make people feel. A thoughtful note is a good place to begin.</p><div className="mt-10 flex flex-wrap gap-3"><a href={resumeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-[#e9e7df] px-5 py-3 text-[11px] uppercase tracking-[.12em] text-[#171716] transition-transform hover:-translate-y-1">View resume <Download size={15} /></a><a href="#top" className="inline-flex items-center gap-3 border border-white/30 px-5 py-3 text-[11px] uppercase tracking-[.12em] text-white transition-colors hover:bg-white/10">Back to top <ArrowUpRight size={15} /></a></div></div></Reveal>
-        <Reveal delay={1}><form onSubmit={(event) => { event.preventDefault(); setSent(true); }} className="border-t border-white/20 pt-5"><span className="mono text-[11px] text-white/70">Project note</span>{sent ? <div className="mt-10 border border-white/20 p-6"><Check size={21} className="mb-5 text-[#b9986e]" /><p className="display text-3xl">Thanks for the note.</p><p className="mt-3 text-base leading-relaxed text-white/75">The brief is saved here. Please use the resume link above to continue the conversation directly.</p><button type="button" onClick={() => setSent(false)} className="mono mt-7 border-b border-white/30 pb-1 text-[11px]">Write another note</button></div> : <><label className="mt-8 block text-sm font-medium text-white/75">Your name<input required name="name" className="mt-2 w-full border-b border-white/35 bg-transparent py-3 text-base text-white outline-none transition-colors focus:border-[#b9986e]" /></label><label className="mt-6 block text-sm font-medium text-white/75">What are we making?<textarea required name="brief" rows={4} className="mt-2 w-full resize-none border-b border-white/35 bg-transparent py-3 text-base text-white outline-none transition-colors focus:border-[#b9986e]" /></label><button type="submit" className="group mt-8 inline-flex items-center gap-4 border-b border-white/50 pb-2 text-[12px] uppercase tracking-[.12em] text-white">Save your note <MoveRight size={16} className="transition-transform group-hover:translate-x-1" /></button></>}</form></Reveal>
+  return (
+    <section
+      id="contact"
+      className="ink-panel relative px-5 py-24 md:px-10 md:py-36"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        {/* Section Label */}
+        <Reveal>
+          <SectionLabel number="12" light>
+            <span>Open for a good brief</span>
+          </SectionLabel>
+        </Reveal>
+
+        {/* Main Contact CTA */}
+        <Reveal delay={1}>
+          <div className="mt-16 max-w-[1100px]">
+            <h2 className="display text-6xl leading-[.84] tracking-[-.05em] md:text-[9rem]">
+              Have a
+              <br />
+              <em>point of view?</em>
+            </h2>
+
+            <div className="mt-12 max-w-[620px]">
+              <p className="max-w-[520px] text-base leading-relaxed text-white/55">
+                Tell me what you are building, changing, or trying to make
+                people feel. A thoughtful note is a good place to begin.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <a
+                  href="#top"
+                  className="inline-flex items-center gap-3 border border-white/30 px-5 py-3 text-[11px] uppercase tracking-[.12em] text-white transition-colors hover:bg-white/10"
+                >
+                  Back to top <ArrowUpRight size={15} />
+                </a>
+
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mono inline-flex items-center gap-2 text-[11px] uppercase tracking-[.12em] text-white/60 transition-colors duration-300 hover:text-white"
+                >
+                  View resume
+                  <Download size={14} strokeWidth={1.5} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Contact Information */}
+
+        <Reveal delay={2}>
+          <div className="mt-24 grid gap-8 border-t border-white/15 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Email */}
+            <div>
+              <span className="mono text-[10px] uppercase tracking-wider text-white/40">
+                Email
+              </span>
+
+              <a
+                href="mailto:ranadixita08@gmail.com"
+                className="mt-3 flex items-center gap-2 text-sm text-white/80 transition-colors duration-300 hover:text-[#b9986e]"
+              >
+                <Mail size={15} strokeWidth={1.5} />
+                <span className="break-all">ranadixita08@gmail.com</span>
+              </a>
+            </div>
+
+            {/* Phone */}
+            <div>
+              <span className="mono text-[10px] uppercase tracking-wider text-white/40">
+                Phone
+              </span>
+
+              <a
+                href="tel:+919313133802"
+                className="mt-3 flex items-center gap-2 text-sm text-white/80 transition-colors duration-300 hover:text-[#b9986e]"
+              >
+                <Phone size={15} strokeWidth={1.5} />
+                <span>+91 93131 33802</span>
+              </a>
+            </div>
+
+            {/* Availability */}
+            <div>
+              <span className="mono text-[10px] uppercase tracking-wider text-white/40">
+                Availability
+              </span>
+
+              <p className="mt-3 text-sm text-white/80">
+                Open for projects and collaborations.
+              </p>
+            </div>
+
+            {/* Focus */}
+            <div>
+              <span className="mono text-[10px] uppercase tracking-wider text-white/40">
+                Focus
+              </span>
+
+              <p className="mt-3 text-sm leading-6 text-white/80">
+                UI/UX · Graphic Design · Branding
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Footer */}
+        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-white/15 pt-5 md:flex-row">
+          <span className="mono text-[11px] text-white/65">
+            Dixita Rana / UI·UX + graphics
+          </span>
+
+          <span className="mono text-[11px] text-white/65">
+            Made with attention · 2025
+          </span>
+        </div>
       </div>
-      <div className="mt-24 flex flex-col justify-between gap-3 border-t border-white/15 pt-5 md:flex-row"><span className="mono text-[11px] text-white/65">Dixita Rana / UI·UX + graphics</span><span className="mono text-[11px] text-white/65">Made with attention · 2024—25</span></div>
-    </div>
-  </section>;
+    </section>
+  );
 }
 
 function Home() {
-  return <main className="portfolio-shell grain"><Header /><Hero /><Marquee /><About /><FeaturedWork /><WebsiteDesign /><CookieWebsite /><MobileDesign /><ArchiveGallery id="posters" number="07" title="Poster design" description={<>Posters built to stop the <em>scroll.</em></>} items={posterIds} /><ArchiveGallery id="thumbnails" number="08" title="Thumbnail design" description={<>Small formats, strong <em>signals.</em></>} items={thumbnailIds} wide /><ArchiveGallery id="illustration" number="09" title="Illustration" description={<>Character, gesture, a little <em>play.</em></>} items={illustrationIds} dark /><ArchiveGallery id="logos" number="10" title="Logo design" description={<>Marks with a point of <em>view.</em></>} items={logoIds} dark wide /><ArchiveGallery id="catalog" number="11" title="Catalog design" description={<>Good things, <em>well placed.</em></>} items={catalogIds} wide /><Contact /></main>;
+  return (
+    <main className="portfolio-shell grain">
+      <Header />
+      <Hero />
+      <Marquee />
+      <About />
+      <FeaturedWork />
+      <WebsiteDesign />
+      {/* <CookieWebsite /> */}
+      <MobileDesign />
+      <ArchiveGallery
+        id="posters"
+        number="07"
+        title="Poster design"
+        description={
+          <>
+            Posters built to stop the <em>scroll.</em>
+          </>
+        }
+        items={posterIds}
+      />
+      <ArchiveGallery
+        id="thumbnails"
+        number="08"
+        title="Thumbnail design"
+        description={
+          <>
+            Small formats, strong <em>signals.</em>
+          </>
+        }
+        items={thumbnailIds}
+        wide
+      />
+      <ArchiveGallery
+        id="illustration"
+        number="09"
+        title="Illustration"
+        description={
+          <>
+            Character, gesture, a little <em>play.</em>
+          </>
+        }
+        items={illustrationIds}
+        dark
+      />
+      <ArchiveGallery
+        id="logos"
+        number="10"
+        title="Logo design"
+        description={
+          <>
+            Marks with a point of <em>view.</em>
+          </>
+        }
+        items={logoIds}
+        dark
+        wide
+      />
+      <ArchiveGallery
+        id="catalog"
+        number="11"
+        title="Catalog design"
+        description={
+          <>
+            Good things, <em>well placed.</em>
+          </>
+        }
+        items={catalogIds}
+        wide
+      />
+      <Contact />
+    </main>
+  );
 }
 
 function Router() {
-  return <RoutedErrorBoundary><Switch><Route path="/" component={Home} /><Route component={NotFound} /></Switch></RoutedErrorBoundary>;
+  return (
+    <RoutedErrorBoundary>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route component={NotFound} />
+      </Switch>
+    </RoutedErrorBoundary>
+  );
 }
 
 function RoutedErrorBoundary({ children }: { children: ReactNode }) {
@@ -252,7 +2257,14 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
 }
 
 function App() {
-  return <TooltipProvider><WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><Router /></WouterRouter><Toaster /></TooltipProvider>;
+  return (
+    <TooltipProvider>
+      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <Router />
+      </WouterRouter>
+      <Toaster />
+    </TooltipProvider>
+  );
 }
 
 export default App;
