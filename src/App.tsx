@@ -2,13 +2,19 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Instagram,
+  Package,
+  Palette,
+  Sparkles,
+  X,
   Check,
   Download,
   Menu,
   Mail,
   Phone,
   MoveRight,
-  X,
 } from "lucide-react";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { Toaster } from "@/components/ui/toaster";
@@ -20,6 +26,8 @@ const resumeUrl =
   "https://drive.google.com/file/d/1SIcmGRutPrtS4i3eZ2BPVs7L88vNsoZf/view?usp=sharing";
 const asset = (id: string) =>
   `/assets/${id.startsWith("1-") ? `embedded-${id}` : `embedded-1-${id}`}.jpeg`;
+
+const cookissAsset = (id: string) => `/assets/${id}.jpeg`;
 
 function Reveal({
   children,
@@ -168,53 +176,6 @@ function Header() {
     </header>
   );
 }
-
-// function HeroVisual() {
-//   return (
-//     <Reveal className="hero-visual-wrap relative mx-auto w-full max-w-[480px] lg:mx-0">
-//       <div className="hero-stage group relative aspect-[.92] w-full overflow-hidden border border-black/15 bg-[#d6d0c4]">
-//         <div className="hero-stage-grid absolute inset-0" />
-//         <div className="hero-orbit absolute -right-8 -top-8 z-0 h-32 w-32 rounded-full border border-[#a2754a]/60 md:-right-12 md:-top-12 md:h-44 md:w-44" />
-//         <div className="hero-stage-panel absolute left-[9%] top-[12%] z-10 h-[68%] w-[78%] border border-black/20 bg-[#171716] p-6 text-[#e9e7df] transition-transform duration-700 group-hover:rotate-[-2deg] group-hover:scale-[1.015] md:p-8">
-//           <div className="flex items-center justify-between">
-//             {/* <span className="mono text-[11px] text-white/65">DR / 2025</span> */}
-//             <ArrowUpRight
-//               size={17}
-//               className="text-[#b9986e] transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
-//             />
-//           </div>
-//           <div className="absolute inset-x-6 top-[31%] md:inset-x-8">
-//             <span className="mono text-[11px] text-white/55">
-//               A visual practice for
-//             </span>
-//             <p className="display mt-3 text-5xl leading-[.88] tracking-[-.06em] md:text-7xl">
-//               the <em>in-between.</em>
-//             </p>
-//           </div>
-//           <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4 md:inset-x-8 md:bottom-8">
-//             <div>
-//               <div className="hero-spectrum mb-3 h-1.5 w-28 md:w-40" />
-//               <span className="mono text-[11px] text-white/60">
-//                 UI/UX · WEB · GRAPHICS
-//               </span>
-//             </div>
-//             <span className="mono text-[11px] text-white/60">01—11</span>
-//           </div>
-//         </div>
-//         <div className="hero-float-card absolute -bottom-5 -left-3 z-20 w-36 rotate-[-6deg] border border-black/15 bg-[#e9e7df] p-4 transition-transform duration-500 group-hover:rotate-[-2deg] md:-bottom-6 md:-left-7">
-//           <span className="mono block text-[11px] text-black/55">
-//             Selected archive
-//           </span>
-//           <span className="display mt-1 block text-4xl text-[#a2754a]">11</span>
-//           <span className="mono text-[11px]">directions</span>
-//         </div>
-//         <div className="absolute bottom-5 right-5 z-20 border border-black/20 bg-[#d6d0c4]/90 px-3 py-2 backdrop-blur-sm transition-colors group-hover:bg-[#a2754a] group-hover:text-[#f1eee7]">
-//           <span className="mono text-[11px]">Move your cursor</span>
-//         </div>
-//       </div>
-//     </Reveal>
-//   );
-// }
 
 function Hero() {
   useEffect(() => {
@@ -506,9 +467,10 @@ function FeaturedWork() {
             Browse archive
           </span>
           {[
+            ["Branding", "#cookiss"],
+            ["Posters", "#posters"],
             ["Websites", "#websites"],
             ["Mobile", "#mobile"],
-            ["Posters", "#posters"],
             ["Thumbnails", "#thumbnails"],
             ["Illustration", "#illustration"],
             ["Logos", "#logos"],
@@ -565,14 +527,12 @@ function FeaturedWork() {
 }
 
 const posterIds = [
-  "1-5",
-  "1-20",
-  "1-21",
-  "1-22",
-  "1-27",
-  "1-28",
-  "1-29",
-  "1-26",
+  "poster-01.jpeg",
+  "poster-02.jpeg",
+  "poster-03.jpeg",
+  "poster-04.jpeg",
+  "poster-05.jpeg",
+  "poster-06.jpeg",
 ];
 const illustrationIds = [
   "1-10",
@@ -593,8 +553,264 @@ const taskManagementIds = ["1-51", "1-52", "1-53", "1-54", "1-55"];
 const logoIds = ["1-6", "1-7", "1-8", "1-9"];
 const thumbnailIds = ["1-26", "1-27", "1-28", "1-29"];
 const mobileIds = ["1-30", "1-35", "1-31", "1-32", "1-33", "1-34"];
-const websiteIds = ["1-38", "1-39", "1-40", "1-41"];
 const catalogIds = ["1-37", "1-40", "1-41"];
+
+
+function PosterShowcase() {
+  return (
+    <section
+      id="posters"
+      className="overflow-hidden bg-[#171716] px-5 py-28 text-[#e9e7df] md:px-10 md:py-40"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        {/* Header */}
+        <Reveal>
+          <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
+            <div>
+              <div className="mono flex items-center gap-3 text-[9px] uppercase tracking-[.2em] text-white/40">
+                <span className="text-[#a2754a]">07</span>
+                Poster design
+              </div>
+
+              <h2 className="display mt-6 max-w-[720px] text-5xl leading-[.9] tracking-[-.045em] md:text-7xl">
+                Designed to
+                <br />
+                <em className="font-normal text-white/45">stop the frame.</em>
+              </h2>
+            </div>
+
+            <div className="max-w-[260px]">
+              <p className="mono text-[10px] leading-[1.8] text-white/40">
+                A collection of visual studies exploring composition,
+                typography, imagery and art direction.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Cinematic Gallery */}
+        <div className="mt-28 md:mt-36 space-y-28 md:space-y-40">
+
+          {/* 01 — Monumental centered */}
+          <Reveal delay={1}>
+            <div className="group relative mx-auto max-w-[880px]">
+              <div className="mb-5 flex items-center justify-between">
+                <span className="mono text-[8px] uppercase tracking-[.2em] text-white/25">
+                  01 — Scene
+                </span>
+                <span className="mono text-[8px] text-white/20">2025</span>
+              </div>
+
+              <div className="relative overflow-hidden bg-[#1f1e1c]">
+                {/* film frame */}
+                <div className="pointer-events-none absolute inset-0 z-20 border border-white/[0.07]" />
+                <div className="pointer-events-none absolute inset-[6px] z-20 border border-white/[0.04]" />
+
+                <img
+                  src={`/assets/${posterIds[0]}`}
+                  alt="Poster design 1"
+                  loading="lazy"
+                  className="block h-auto max-h-[820px] w-full object-contain transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
+                />
+
+                {/* soft cinematic light */}
+                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/20 via-transparent to-black/10 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
+                <span className="mono text-[8px] uppercase tracking-[.16em] text-white/30">
+                  Graphic design · Art direction
+                </span>
+                <ArrowUpRight
+                  size={14}
+                  strokeWidth={1.2}
+                  className="text-white/25 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#a2754a]"
+                />
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 02 + 03 — Offset dual (cinematic tension) */}
+          <Reveal delay={2}>
+            <div className="grid grid-cols-1 gap-16 md:grid-cols-12 md:gap-8 items-start">
+              {/* Left - smaller, higher */}
+              <div className="group relative md:col-span-5 md:mt-12">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="mono text-[8px] uppercase tracking-[.2em] text-white/25">
+                    02
+                  </span>
+                  <span className="mono text-[8px] text-white/20">2025</span>
+                </div>
+
+                <div className="relative overflow-hidden bg-[#1f1e1c]">
+                  <div className="pointer-events-none absolute inset-0 z-20 border border-white/[0.07]" />
+                  <img
+                    src={`/assets/${posterIds[1]}`}
+                    alt="Poster design 2"
+                    loading="lazy"
+                    className="block h-auto max-h-[620px] w-full object-contain transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-black/0 transition-all duration-700 group-hover:bg-black/[0.12]" />
+                </div>
+
+                <div className="mt-4 border-t border-white/[0.08] pt-3">
+                  <span className="mono text-[8px] uppercase tracking-[.16em] text-white/25">
+                    Graphic design · Art direction
+                  </span>
+                </div>
+              </div>
+
+              {/* Right - larger, lower */}
+              <div className="group relative md:col-span-6 md:col-start-7">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="mono text-[8px] uppercase tracking-[.2em] text-white/25">
+                    03
+                  </span>
+                  <span className="mono text-[8px] text-white/20">2025</span>
+                </div>
+
+                <div className="relative overflow-hidden bg-[#1f1e1c]">
+                  <div className="pointer-events-none absolute inset-0 z-20 border border-white/[0.07]" />
+                  <img
+                    src={`/assets/${posterIds[2]}`}
+                    alt="Poster design 3"
+                    loading="lazy"
+                    className="block h-auto max-h-[720px] w-full object-contain transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-black/0 transition-all duration-700 group-hover:bg-black/[0.12]" />
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3">
+                  <span className="mono text-[8px] uppercase tracking-[.16em] text-white/25">
+                    Graphic design · Art direction
+                  </span>
+                  <ArrowUpRight
+                    size={13}
+                    strokeWidth={1}
+                    className="text-white/25 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#a2754a]"
+                  />
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 04 — Full impact, slightly off-center */}
+          <Reveal delay={1}>
+            <div className="group relative mx-auto max-w-[780px] md:ml-[6%]">
+              <div className="mb-5 flex items-center justify-between">
+                <span className="mono text-[8px] uppercase tracking-[.2em] text-white/25">
+                  04 — Feature
+                </span>
+                <span className="mono text-[8px] text-white/20">2025</span>
+              </div>
+
+              <div className="relative overflow-hidden bg-[#1f1e1c]">
+                <div className="pointer-events-none absolute inset-0 z-20 border border-white/[0.07]" />
+                <div className="pointer-events-none absolute inset-[5px] z-20 border border-white/[0.035]" />
+
+                <img
+                  src={`/assets/${posterIds[3]}`}
+                  alt="Poster design 4"
+                  loading="lazy"
+                  className="block h-auto max-h-[900px] w-full object-contain transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.022]"
+                />
+
+                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-transparent via-transparent to-black/25 opacity-60 transition-opacity duration-700 group-hover:opacity-90" />
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
+                <span className="mono text-[8px] uppercase tracking-[.16em] text-white/30">
+                  Graphic design · Art direction
+                </span>
+                <ArrowUpRight
+                  size={14}
+                  strokeWidth={1.2}
+                  className="text-white/25 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#a2754a]"
+                />
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 05 + 06 — Final dual with strong asymmetry */}
+          <Reveal delay={2}>
+            <div className="grid grid-cols-1 gap-16 md:grid-cols-12 md:gap-10 items-end">
+              {/* Left - larger */}
+              <div className="group relative md:col-span-7">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="mono text-[8px] uppercase tracking-[.2em] text-white/25">
+                    05
+                  </span>
+                  <span className="mono text-[8px] text-white/20">2025</span>
+                </div>
+
+                <div className="relative overflow-hidden bg-[#1f1e1c]">
+                  <div className="pointer-events-none absolute inset-0 z-20 border border-white/[0.07]" />
+                  <img
+                    src={`/assets/${posterIds[4]}`}
+                    alt="Poster design 5"
+                    loading="lazy"
+                    className="block h-auto max-h-[730px] w-full object-contain transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-black/0 transition-all duration-700 group-hover:bg-black/[0.1]" />
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3">
+                  <span className="mono text-[8px] uppercase tracking-[.16em] text-white/25">
+                    Graphic design · Art direction
+                  </span>
+                  <ArrowUpRight
+                    size={13}
+                    strokeWidth={1}
+                    className="text-white/25 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#a2754a]"
+                  />
+                </div>
+              </div>
+
+              {/* Right - smaller, pushed down */}
+              <div className="group relative md:col-span-4 md:col-start-9 md:mb-16">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="mono text-[8px] uppercase tracking-[.2em] text-white/25">
+                    06
+                  </span>
+                  <span className="mono text-[8px] text-white/20">2025</span>
+                </div>
+
+                <div className="relative overflow-hidden bg-[#1f1e1c]">
+                  <div className="pointer-events-none absolute inset-0 z-20 border border-white/[0.07]" />
+                  <img
+                    src={`/assets/${posterIds[5]}`}
+                    alt="Poster design 6"
+                    loading="lazy"
+                    className="block h-auto max-h-[540px] w-full object-contain transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-black/0 transition-all duration-700 group-hover:bg-black/[0.12]" />
+                </div>
+
+                <div className="mt-4 border-t border-white/[0.08] pt-3">
+                  <span className="mono text-[8px] uppercase tracking-[.16em] text-white/25">
+                    Graphic design · Art direction
+                  </span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Closing */}
+        <Reveal>
+          <div className="mt-32 border-t border-white/[0.08] pt-6 md:mt-44">
+            <div className="flex items-center justify-between">
+              <span className="mono text-[8px] uppercase tracking-[.18em] text-white/25">
+                Visual archive
+              </span>
+              <span className="mono text-[8px] text-white/20">06 pieces</span>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
 const websiteProjects = [
   {
@@ -635,7 +851,7 @@ const websiteProjects = [
     short:
       "Minimal layouts, soft visual hierarchy, and clean product storytelling create a modern and elevated skincare experience.",
 
-    screens: ["1-68", "1-69","1-71", "1-70"],
+    screens: ["1-68", "1-69", "1-71", "1-70"],
   },
   {
     id: "bella-rose",
@@ -651,6 +867,80 @@ const websiteProjects = [
     screens: ["1-72", "1-73", "1-74", "1-75"],
   },
 ];
+
+const cookissCampaign = {
+  id: "cookiss",
+  name: "COOKISS",
+  title: "Made With Love",
+  category: "Bakery Branding & Social Media Campaign",
+
+  description:
+    "A playful visual campaign created for COOKISS, translating the warmth of a bakery into a bold and recognizable social media identity. The direction combines rich red, creamy yellow, soft pistachio, expressive typography, food photography, and playful compositions.",
+
+  role: "Branding · Art Direction · Graphic Design · Social Media",
+
+  palette: [
+    {
+      name: "Bakery Red",
+      hex: "#9F272B",
+      className: "bg-[#9F272B]",
+    },
+    {
+      name: "Cream",
+      hex: "#FFF3B0",
+      className: "bg-[#FFF3B0]",
+    },
+    {
+      name: "Pistachio",
+      hex: "#D2D19A",
+      className: "bg-[#D2D19A]",
+    },
+    {
+      name: "Deep Brown",
+      hex: "#5C1719",
+      className: "bg-[#5C1719]",
+    },
+  ],
+
+  posts: [
+    {
+      id: "01",
+      title: "Cup Cake",
+      type: "Product Feature",
+      image: "cookiss-01",
+    },
+    {
+      id: "02",
+      title: "Bread Day",
+      type: "Campaign Promotion",
+      image: "cookiss-02",
+    },
+    {
+      id: "03",
+      title: "Coffee Free",
+      type: "Promotional Campaign",
+      image: "cookiss-03",
+    },
+    {
+      id: "04",
+      title: "Croissant",
+      type: "Product Feature",
+      image: "cookiss-04",
+    },
+    {
+      id: "05",
+      title: "Cinnamon",
+      type: "Product Feature",
+      image: "cookiss-05",
+    },
+    {
+      id: "06",
+      title: "Cherry Pie",
+      type: "Product Promotion",
+      image: "cookiss-06",
+    },
+  ],
+};
 
 function WebsitePreview({
   project,
@@ -821,143 +1111,6 @@ function ArchiveGallery({
     </section>
   );
 }
-
-// function MobileDesign() {
-//   return (
-//     <section
-//       id="mobile"
-//       className="bg-[#171716] px-5 py-24 md:px-10 md:py-36"
-//     >
-//       <div className="mx-auto max-w-[1440px]">
-//         {/* Section Header */}
-//         <Reveal>
-//           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-//             <div>
-//               <SectionLabel number="06">Mobile app design</SectionLabel>
-
-//               <h2 className="display mt-6 max-w-[680px] text-5xl leading-[.9] tracking-[-.045em] text-[#e9e7df] md:text-7xl">
-//                 Small <em>screens.</em>
-//                 <br />
-//                 Clear journeys.
-//               </h2>
-//             </div>
-
-//             <p className="max-w-[340px] pb-1 text-sm leading-relaxed text-white/45">
-//               Mobile experiences designed around clarity, intuitive navigation,
-//               and purposeful interactions.
-//             </p>
-//           </div>
-//         </Reveal>
-
-//         {/* Travel App */}
-//         <Reveal delay={1}>
-//           <div className="mt-20">
-//             <div className="mb-10 flex items-end justify-between border-b border-white/10 pb-4">
-//               <div>
-//                 <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
-//                   01 / Travel
-//                 </span>
-
-//                 <h3 className="display mt-2 text-3xl tracking-[-.035em] text-[#e9e7df] md:text-4xl">
-//                   Travel app
-//                 </h3>
-//               </div>
-
-//               <span className="mono hidden text-[10px] uppercase tracking-[.14em] text-white/25 md:block">
-//                 UI / UX
-//               </span>
-//             </div>
-
-//             <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-6 md:gap-x-6 md:gap-y-0">
-//               {mobileIds.map((item, i) => (
-//                 <Reveal key={item} delay={(i % 3) + 1}>
-//                   <div
-//                     className={`${
-//                       i === 1
-//                         ? "md:translate-y-8"
-//                         : i === 2
-//                           ? "md:translate-y-16"
-//                           : i === 4
-//                             ? "md:-translate-y-6"
-//                             : i === 5
-//                               ? "md:translate-y-6"
-//                               : ""
-//                     }`}
-//                   >
-//                     <img
-//                       src={asset(item)}
-//                       alt={`Travel app screen ${i + 1}`}
-//                       loading="lazy"
-//                       className="block w-full"
-//                     />
-//                   </div>
-//                 </Reveal>
-//               ))}
-//             </div>
-//           </div>
-//         </Reveal>
-
-//         {/* Task Management App */}
-//         <Reveal delay={2}>
-//           <div className="mt-36">
-//             <div className="mb-10 flex items-end justify-between border-b border-white/10 pb-4">
-//               <div>
-//                 <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
-//                   02 / Productivity
-//                 </span>
-
-//                 <h3 className="display mt-2 text-3xl tracking-[-.035em] text-[#e9e7df] md:text-4xl">
-//                   Task management
-//                 </h3>
-//               </div>
-
-//               <span className="mono hidden text-[10px] uppercase tracking-[.14em] text-white/25 md:block">
-//                 UI / UX
-//               </span>
-//             </div>
-
-//             <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-5 md:gap-x-8 md:gap-y-0">
-//               {taskManagementIds.map((item, i) => (
-//                 <Reveal key={item} delay={(i % 3) + 1}>
-//                   <div
-//                     className={`${
-//                       i === 1
-//                         ? "md:translate-y-10"
-//                         : i === 2
-//                           ? "md:-translate-y-4"
-//                           : i === 3
-//                             ? "md:translate-y-16"
-//                             : i === 4
-//                               ? "md:translate-y-4"
-//                               : ""
-//                     }`}
-//                   >
-//                     <img
-//                       src={asset(item)}
-//                       alt={`Task management app screen ${i + 1}`}
-//                       loading="lazy"
-//                       className="block w-full"
-//                     />
-//                   </div>
-//                 </Reveal>
-//               ))}
-//             </div>
-//           </div>
-//         </Reveal>
-
-//         {/* Closing Line */}
-//         <Reveal delay={3}>
-//           <div className="mt-28 flex justify-end">
-//             <p className="max-w-[420px] text-right text-sm leading-relaxed text-white/30">
-//               Designed to make everyday interactions feel simple, intentional,
-//               and easy to navigate.
-//             </p>
-//           </div>
-//         </Reveal>
-//       </div>
-//     </section>
-//   );
-// }
 
 function MobileDesign() {
   return (
@@ -1329,312 +1482,6 @@ function MobileDesign() {
   );
 }
 
-// function WebsiteDesign() {
-//   return (
-//     <section
-//       id="websites"
-//       className="bg-[#d7d4cc] px-5 py-24 md:px-10 md:py-36"
-//     >
-//       <div className="mx-auto max-w-[1440px]">
-//         {/* Section heading */}
-//         <Reveal>
-//           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-//             <div>
-//               <SectionLabel number="04">Website design</SectionLabel>
-
-//               <h2 className="display mt-6 max-w-[760px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">
-//                 Digital spaces with <em>direction.</em>
-//               </h2>
-//             </div>
-
-//             <p className="max-w-[360px] text-base font-medium leading-relaxed text-black/70">
-//               Four digital experiences exploring fashion, food, beauty,
-//               skincare, and different visual directions.
-//             </p>
-//           </div>
-//         </Reveal>
-
-//         {/* =========================================================
-//                 WEBSITE OVERVIEW GRID
-//             ========================================================= */}
-//         {/* Website overview */}
-//         <div className="mx-auto mt-20 max-w-[1120px] grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 md:gap-x-12 md:gap-y-20">
-//           {websiteProjects.map((project, i) => (
-//             <Reveal key={project.id} delay={(i % 2) + 1}>
-//               <a href={`#website-${project.id}`} className="group block">
-//                 {/* Cover */}
-//                 <div className="group/cover relative overflow-hidden rounded-[18px] bg-[#ebe8e1]">
-//                   <img
-//                     src={asset(project.cover)}
-//                     alt={`${project.name} website`}
-//                     loading="lazy"
-//                     className="block aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover/cover:scale-[1.025]"
-//                   />
-
-//                   {/* Black transparent hover overlay */}
-//                   <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-500 ease-out group-hover/cover:bg-black/45">
-//                     <div className="translate-y-3 opacity-0 transition-all duration-500 ease-out group-hover/cover:translate-y-0 group-hover/cover:opacity-100">
-//                       <span className="mono flex items-center gap-3 text-[10px] uppercase tracking-[.18em] text-white">
-//                         View project
-//                         <ArrowUpRight
-//                           size={14}
-//                           strokeWidth={1.5}
-//                           className="transition-transform duration-300 group-hover/cover:translate-x-1 group-hover/cover:-translate-y-1"
-//                         />
-//                       </span>
-//                     </div>
-//                   </div>
-//                 </div>
-
-//                 {/* Info */}
-//                 <div className="mt-2 rounded-[14px] bg-[#e9e6de] px-4 py-3.5">
-//                   <div className="flex items-center justify-between">
-//                     <div className="flex items-baseline gap-3">
-//                       <span className="mono text-[9px] text-[#a2754a]">
-//                         {String(i + 1).padStart(2, "0")}
-//                       </span>
-
-//                       <h3 className="display text-xl tracking-[-.025em]">
-//                         {project.name}
-//                       </h3>
-//                     </div>
-
-//                     <div className="flex h-7 w-7 items-center justify-center rounded-full border border-black/10 transition-all duration-300 group-hover:border-black/25 group-hover:bg-[#d7d4cc]">
-//                       <ArrowUpRight
-//                         size={13}
-//                         strokeWidth={1.5}
-//                         className="text-black/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-black"
-//                       />
-//                     </div>
-//                   </div>
-
-//                   <p className="mono mt-1.5 text-[9px] uppercase tracking-[.12em] text-black/40">
-//                     {project.category}
-//                   </p>
-//                 </div>
-//               </a>
-//             </Reveal>
-//           ))}
-//         </div>
-
-//         {/* =========================================================
-//             DETAILED WEBSITE CASE STUDIES
-//         ========================================================= */}
-
-//         <div className="mt-32 md:mt-48">
-//           {websiteProjects.map((project, projectIndex) => (
-//             <article
-//               key={project.id}
-//               id={`website-${project.id}`}
-//               className="scroll-mt-20 border-t border-black/15 py-20 md:py-32"
-//             >
-//               {/* Project heading */}
-//               <Reveal>
-//                 <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-//                   <div>
-//                     <div className="mb-4 flex items-center gap-3">
-//                       <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
-//                         {project.number}
-//                       </span>
-
-//                       <span className="h-px w-8 bg-black/20" />
-
-//                       <span className="mono text-[10px] uppercase tracking-[.14em] text-black/45">
-//                         {project.category}
-//                       </span>
-//                     </div>
-
-//                     <h3 className="display text-5xl tracking-[-.04em] md:text-8xl">
-//                       {project.name}
-//                     </h3>
-//                   </div>
-
-//                   <span className="mono text-[10px] uppercase tracking-[.14em] text-black/35">
-//                     Website case study
-//                   </span>
-//                 </div>
-//               </Reveal>
-
-//               {/* =====================================================
-//                   INTRO + LAPTOP COVER
-//               ===================================================== */}
-
-//               <div className="grid grid-cols-1 gap-10 lg:grid-cols-[.75fr_1.65fr] lg:items-center lg:gap-16">
-//                 {/* LEFT — INTRO */}
-//                 <Reveal>
-//                   <div className="max-w-[420px]">
-//                     <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
-//                       About the project
-//                     </span>
-
-//                     <p className="mt-5 text-base font-medium leading-[1.7] text-black/75">
-//                       {project.description}
-//                     </p>
-
-//                     <div className="mt-10 border-t border-black/15 pt-5">
-//                       <span className="mono text-[9px] uppercase tracking-[.14em] text-black/40">
-//                         Focus
-//                       </span>
-
-//                       <div className="mt-4 flex flex-wrap gap-2">
-//                         <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
-//                           UI/UX Design
-//                         </span>
-
-//                         <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
-//                           Web Design
-//                         </span>
-
-//                         <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
-//                           Visual Direction
-//                         </span>
-
-//                         <span className="border border-black/10 bg-[#ebe8e1] px-3 py-2 text-[10px]">
-//                           E-commerce
-//                         </span>
-//                       </div>
-//                     </div>
-
-//                     <div className="mt-10">
-//                       <span className="mono text-[9px] uppercase tracking-[.14em] text-black/40">
-//                         Concept
-//                       </span>
-
-//                       <p className="mt-3 text-sm font-medium leading-relaxed text-black/60">
-//                         {project.short}
-//                       </p>
-//                     </div>
-//                   </div>
-//                 </Reveal>
-
-//                 {/* RIGHT — DESKTOP / LAPTOP MOCKUP */}
-//                 <Reveal delay={2}>
-//                   <div className="group relative">
-//                     {/* Laptop */}
-//                     <div className="relative mx-auto max-w-[900px]">
-//                       {/* Screen */}
-//                       <div className="relative overflow-hidden rounded-[10px] border-[5px] border-[#242422] bg-[#111] shadow-[0_30px_80px_rgba(0,0,0,0.22)]">
-//                         <img
-//                           src={asset(project.cover)}
-//                           alt={`${project.name} desktop website cover`}
-//                           loading="lazy"
-//                           className="block w-full transition-transform duration-1000 ease-out group-hover:scale-[1.015]"
-//                         />
-
-//                         {/* Screen reflection */}
-//                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-40" />
-//                       </div>
-
-//                       {/* Laptop base */}
-//                       <div className="relative mx-auto h-3 w-[104%] -translate-x-[2%] rounded-b-[8px] bg-gradient-to-b from-[#777] via-[#aaa] to-[#666] shadow-[0_15px_25px_rgba(0,0,0,0.18)]">
-//                         <div className="absolute left-1/2 top-0 h-1 w-24 -translate-x-1/2 rounded-b-full bg-black/20" />
-//                       </div>
-
-//                       {/* Laptop shadow */}
-//                       <div className="mx-auto h-4 w-[75%] rounded-[50%] bg-black/15 blur-xl" />
-//                     </div>
-//                   </div>
-//                 </Reveal>
-//               </div>
-
-//               {/* =====================================================
-//                  ALL WEBSITE SCREENS — 2 × 3 LAPTOP GRID
-//               ===================================================== */}
-
-//               <Reveal>
-//                 <div className="mt-24 border-t border-black/10 pt-6 md:mt-32">
-//                   {/* Section heading */}
-//                   <div className="mb-10 flex items-end justify-between">
-//                     <div>
-//                       <span className="mono text-[10px] uppercase tracking-[.14em] text-[#a2754a]">
-//                         Interface
-//                       </span>
-
-//                       <h4 className="display mt-2 text-3xl tracking-[-.035em] md:text-5xl">
-//                         Website screens
-//                       </h4>
-//                     </div>
-
-//                     <span className="mono hidden text-[10px] uppercase tracking-[.14em] text-black/30 md:block">
-//                       06 screens
-//                     </span>
-//                   </div>
-
-//                   {/* 2 × 3 laptop grid */}
-//                   <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 md:gap-x-12 md:gap-y-16">
-//                     {project.screens.slice(0, 6).map((screen, i) => (
-//                       <Reveal key={screen} delay={(i % 2) + 1}>
-//                         <div className="group">
-//                           {/* Laptop */}
-//                           <div className="relative transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.01]">
-//                             {/* Laptop screen */}
-//                             <div className="relative overflow-hidden rounded-[7px] border-[4px] border-[#20201e] bg-[#111] shadow-[0_20px_45px_rgba(0,0,0,0.16)]">
-//                               {/* Camera */}
-//                               <div className="absolute left-1/2 top-0 z-20 h-[3px] w-7 -translate-x-1/2 rounded-b-full bg-[#20201e]" />
-
-//                               {/* Website screenshot */}
-//                               <div className="overflow-hidden">
-//                                 <img
-//                                   src={asset(screen)}
-//                                   alt={`${project.name} website screen ${i + 1}`}
-//                                   loading="lazy"
-//                                   className="block aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-//                                 />
-//                               </div>
-
-//                               {/* Screen reflection */}
-//                               <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-30" />
-//                             </div>
-
-//                             {/* Laptop base */}
-//                             <div className="relative mx-auto h-[7px] w-[104%] -translate-x-[2%] rounded-b-[7px] bg-gradient-to-b from-[#b5b3ae] via-[#8d8b87] to-[#6d6b67] shadow-[0_10px_18px_rgba(0,0,0,0.12)]">
-//                               <div className="absolute left-1/2 top-0 h-[2px] w-[18%] -translate-x-1/2 rounded-b-full bg-black/20" />
-//                             </div>
-
-//                             {/* Laptop shadow */}
-//                             <div className="mx-auto h-3 w-[75%] rounded-[50%] bg-black/10 blur-lg" />
-//                           </div>
-
-//                           {/* Screen number */}
-//                           <div className="mt-3 flex items-center justify-between px-1">
-//                             <span className="mono text-[9px] uppercase tracking-[.12em] text-black/35">
-//                               {project.name} / {String(i + 1).padStart(2, "0")}
-//                             </span>
-
-//                             <ArrowUpRight
-//                               size={13}
-//                               strokeWidth={1.5}
-//                               className="text-black/25 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-black/60"
-//                             />
-//                           </div>
-//                         </div>
-//                       </Reveal>
-//                     ))}
-//                   </div>
-//                 </div>
-//               </Reveal>
-
-//               {/* Back to overview */}
-//               <div className="mt-10 flex justify-end">
-//                 <a
-//                   href="#websites"
-//                   className="mono group flex items-center gap-2 text-[9px] uppercase tracking-[.14em] text-black/40 transition-colors duration-300 hover:text-black"
-//                 >
-//                   Back to websites
-//                   <ArrowUpRight
-//                     size={12}
-//                     className="rotate-[-45deg] transition-transform duration-300 group-hover:-translate-y-0.5"
-//                   />
-//                 </a>
-//               </div>
-//             </article>
-//           ))}
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
 function WebsiteDesign() {
   return (
     <section
@@ -1847,6 +1694,793 @@ function WebsiteDesign() {
             </article>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function CookissCampaign() {
+  const [activePost, setActivePost] = useState(0);
+
+  const active = cookissCampaign.posts[activePost];
+
+  return (
+    <section
+      id="cookiss"
+      className="overflow-hidden bg-[#ebe8e1] px-5 py-24 md:px-10 md:py-36"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        {/* =========================================================
+            HEADER
+        ========================================================= */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_.7fr] lg:items-end">
+          <Reveal>
+            <div>
+              <div className="mb-5 flex items-center gap-3">
+                <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+                  05
+                </span>
+
+                <span className="h-px w-8 bg-black/20" />
+
+                <span className="mono text-[10px] uppercase tracking-[.16em] text-black/40">
+                  Branding & Social Campaign
+                </span>
+              </div>
+
+              <h2 className="display text-6xl leading-[.88] tracking-[-.05em] md:text-8xl">
+                COOKISS
+              </h2>
+
+              <p className="display mt-4 text-3xl tracking-[-.035em] text-black/50 md:text-5xl">
+                Made With <em>Love.</em>
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={2}>
+            <p className="max-w-[420px] text-sm font-medium leading-[1.75] text-black/60 lg:ml-auto">
+              {cookissCampaign.description}
+            </p>
+          </Reveal>
+        </div>
+
+        {/* =========================================================
+            BRANDING INTRO
+        ========================================================= */}
+        <Reveal>
+          <div className="mt-20 border-y border-black/10 py-6">
+            <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+              <div>
+                <span className="mono text-[9px] uppercase tracking-[.14em] text-black/35">
+                  Project
+                </span>
+
+                <p className="mt-2 text-sm font-medium">Bakery Campaign</p>
+              </div>
+
+              <div>
+                <span className="mono text-[9px] uppercase tracking-[.14em] text-black/35">
+                  Role
+                </span>
+
+                <p className="mt-2 text-sm font-medium">Graphic Designer</p>
+              </div>
+
+              <div>
+                <span className="mono text-[9px] uppercase tracking-[.14em] text-black/35">
+                  Deliverables
+                </span>
+
+                <p className="mt-2 text-sm font-medium">Branding + Social</p>
+              </div>
+
+              <div>
+                <span className="mono text-[9px] uppercase tracking-[.14em] text-black/35">
+                  Direction
+                </span>
+
+                <p className="mt-2 text-sm font-medium">
+                  Playful · Retro · Warm
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* =========================================================
+            BRAND DIRECTION
+        ========================================================= */}
+        <div className="mt-24 grid grid-cols-1 gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
+          {/* LEFT */}
+          <Reveal>
+            <div>
+              <div className="flex items-center gap-3">
+                <Sparkles
+                  size={15}
+                  strokeWidth={1.5}
+                  className="text-[#a2754a]"
+                />
+
+                <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+                  Brand Direction
+                </span>
+              </div>
+
+              <h3 className="display mt-5 max-w-[420px] text-4xl leading-[.95] tracking-[-.04em] md:text-6xl">
+                A bakery identity with a little more <em>personality.</em>
+              </h3>
+
+              <p className="mt-6 max-w-[420px] text-sm font-medium leading-[1.75] text-black/55">
+                Instead of following a typical soft bakery aesthetic, the
+                campaign uses a stronger graphic language. Bold red fields,
+                creamy typography, food cut-outs, oversized type, and playful
+                compositions create a visual system that feels memorable and
+                instantly recognizable.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* RIGHT — PALETTE */}
+          <Reveal delay={2}>
+            <div className="border-t border-black/10 pt-5">
+              <div className="flex items-center gap-3">
+                <Palette
+                  size={15}
+                  strokeWidth={1.5}
+                  className="text-[#a2754a]"
+                />
+
+                <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+                  Colour System
+                </span>
+              </div>
+
+              <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+                {cookissCampaign.palette.map((color) => (
+                  <div key={color.hex} className="group">
+                    <div
+                      className={`h-32 rounded-[12px] border border-black/10 ${color.className} transition-transform duration-500 group-hover:-translate-y-1`}
+                    />
+
+                    <div className="mt-3 flex items-center justify-between">
+                      <span className="text-xs font-medium">{color.name}</span>
+
+                      <span className="mono text-[8px] uppercase tracking-[.08em] text-black/35">
+                        {color.hex}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* =========================================================
+              SOCIAL CAMPAIGN
+            ========================================================= */}
+
+        <div className="mt-32">
+          <Reveal>
+            <div className="border-t border-black/10 pt-6">
+              <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <Instagram
+                      size={15}
+                      strokeWidth={1.5}
+                      className="text-[#a2754a]"
+                    />
+
+                    <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+                      Social Campaign
+                    </span>
+                  </div>
+
+                  <h3 className="display mt-3 max-w-[850px] text-4xl leading-[.95] tracking-[-.045em] md:text-6xl">
+                    A feed designed to feel like a{" "}
+                    <em className="font-normal">brand.</em>
+                  </h3>
+                </div>
+
+                <span className="mono text-[9px] uppercase tracking-[.14em] text-black/30">
+                  06 Campaign Posts
+                </span>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Campaign introduction */}
+          <Reveal delay={1}>
+            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[1.2fr_.8fr] md:items-end">
+              <p className="max-w-[650px] text-sm font-medium leading-[1.8] text-black/55">
+                The COOKISS social campaign translates the personality of a
+                playful bakery into a consistent visual system. Product moments,
+                promotions, typography, photography, and graphic elements were
+                designed to work together rather than feel like isolated posts.
+              </p>
+
+              <div className="md:justify-self-end">
+                <div className="flex items-center gap-3">
+                  <span className="mono text-[8px] uppercase tracking-[.14em] text-black/30">
+                    Direction
+                  </span>
+
+                  <span className="h-px w-8 bg-black/15" />
+
+                  <span className="mono text-[8px] uppercase tracking-[.14em] text-[#9F272B]">
+                    Playful / Warm / Bold
+                  </span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Main campaign composition */}
+          <Reveal delay={2}>
+            <div className="mt-14 overflow-hidden rounded-[22px] bg-[#CDC891] p-5 md:p-8">
+              {/* HEADER */}
+              <div className="mb-8 flex items-end justify-between gap-6">
+                <div>
+                  <span className="mono text-[8px] uppercase tracking-[.16em] text-white/50">
+                    Campaign Series
+                  </span>
+
+                  <h4 className="display mt-2 text-3xl leading-[.95] tracking-[-.035em] text-white md:text-4xl">
+                    Six moments. <em className="font-normal">One identity.</em>
+                  </h4>
+                </div>
+
+                <span className="mono hidden text-[8px] uppercase tracking-[.14em] text-white/40 sm:block">
+                  01 — 06
+                </span>
+              </div>
+
+              {/* SIX POSTS */}
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5">
+                {cookissCampaign.posts.map((post, index) => (
+                  <div key={post.id} className="group">
+                    {/* POST */}
+                    <div className="relative overflow-hidden rounded-[14px] bg-[#FFF3B0]">
+                      <img
+                        src={cookissAsset(post.image)}
+                        alt={`${cookissCampaign.name} ${post.title}`}
+                        loading="lazy"
+                        className="block aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                      />
+
+                      {/* Number */}
+                      <div className="absolute left-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#171716]/80 backdrop-blur-sm">
+                        <span className="mono text-[8px] text-white">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      {/* Hover */}
+                      <div className="absolute inset-0 flex items-end bg-black/0 p-4 transition-all duration-500 group-hover:bg-black/15">
+                        <span className="translate-y-2 text-[9px] font-medium text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                          {post.title}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* META */}
+                    <div className="mt-3 flex items-start justify-between gap-3 px-0.5">
+                      <div>
+                        <p className="text-[11px] font-medium text-white">
+                          {post.title}
+                        </p>
+
+                        <span className="mono mt-1 block text-[7px] uppercase tracking-[.1em] text-white/40">
+                          {post.type}
+                        </span>
+                      </div>
+
+                      <span className="mono pt-0.5 text-[7px] text-white/30">
+                        {post.id}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* FOOTER */}
+              <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-5">
+                <span className="mono text-[7px] uppercase tracking-[.14em] text-white/40">
+                  Product · Promotion · Storytelling
+                </span>
+
+                <span className="mono text-[7px] uppercase tracking-[.14em] text-[#FFF3B0]">
+                  COOKISS
+                </span>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Campaign takeaway */}
+          <Reveal delay={1}>
+            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div className="border-t border-black/10 pt-4">
+                <span className="mono text-[8px] uppercase tracking-[.13em] text-black/30">
+                  Content
+                </span>
+
+                <p className="mt-2 text-sm font-medium">
+                  Product · Promotion · Storytelling
+                </p>
+              </div>
+
+              <div className="border-t border-black/10 pt-4">
+                <span className="mono text-[8px] uppercase tracking-[.13em] text-black/30">
+                  Visual Language
+                </span>
+
+                <p className="mt-2 text-sm font-medium">
+                  Red · Cream · Pistachio · Bold Type
+                </p>
+              </div>
+
+              <div className="border-t border-black/10 pt-4">
+                <span className="mono text-[8px] uppercase tracking-[.13em] text-black/30">
+                  Approach
+                </span>
+
+                <p className="mt-2 text-sm font-medium">
+                  Consistent system, varied compositions
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* =========================================================
+               BRAND APPLICATIONS / PACKAGING
+            ========================================================= */}
+
+        <div className="mt-32">
+          <Reveal>
+            <div className="border-t border-black/10 pt-6">
+              <div className="flex items-start justify-between gap-6">
+                <div>
+                  <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+                    Brand Applications
+                  </span>
+
+                  <h3 className="display mt-3 max-w-[850px] text-4xl leading-[.95] tracking-[-.045em] md:text-6xl">
+                    From the social feed to the{" "}
+                    <em className="font-normal">bakery.</em>
+                  </h3>
+                </div>
+
+                <span className="mono hidden pt-1 text-[9px] uppercase tracking-[.14em] text-black/30 md:block">
+                  Packaging / Identity
+                </span>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={1}>
+            <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_.32fr] lg:items-end">
+              {/* REAL PACKAGING IMAGE */}
+              <div className="group relative overflow-hidden rounded-[22px] bg-[#5C1719]">
+                <div className="relative overflow-hidden">
+                  <img
+                    src="/assets/brading.jpeg"
+                    alt="COOKISS realistic packaging and brand applications"
+                    loading="lazy"
+                    className="block h-auto w-full object-contain transition-transform duration-[1200ms] ease-out group-hover:scale-[1.012]"
+                  />
+
+                  {/* subtle image treatment */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-white/[0.04]" />
+
+                  {/* small label */}
+                  <div className="absolute left-5 top-5 md:left-7 md:top-7">
+                    <span className="mono rounded-full border border-white/20 bg-black/10 px-3 py-2 text-[7px] uppercase tracking-[.14em] text-white/75 backdrop-blur-md">
+                      COOKISS / Packaging
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* SIDE STORY */}
+              <div>
+                <span className="mono text-[9px] uppercase tracking-[.14em] text-[#a2754a]">
+                  Real-world touchpoints
+                </span>
+
+                <h4 className="display mt-4 text-4xl leading-[.95] tracking-[-.04em] md:text-5xl">
+                  The identity works beyond the <em>screen.</em>
+                </h4>
+
+                <p className="mt-6 text-sm font-medium leading-[1.8] text-black/55">
+                  The same colour palette, typography, graphic language, and
+                  playful personality extend into physical bakery packaging —
+                  making the campaign feel like part of a complete brand rather
+                  than a collection of digital assets.
+                </p>
+
+                {/* APPLICATION LIST */}
+                <div className="mt-10 border-t border-black/10">
+                  {[
+                    ["01", "Bakery Boxes"],
+                    ["02", "Takeaway Bags"],
+                    ["03", "Coffee Packaging"],
+                    ["04", "Product Wrapping"],
+                  ].map(([number, label]) => (
+                    <div
+                      key={number}
+                      className="flex items-center justify-between border-b border-black/10 py-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="mono text-[8px] text-[#a2754a]">
+                          {number}
+                        </span>
+
+                        <span className="text-sm font-medium">{label}</span>
+                      </div>
+
+                      <ArrowUpRight
+                        size={12}
+                        strokeWidth={1.5}
+                        className="text-black/25"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* BRAND APPLICATION STATEMENT */}
+          <Reveal delay={2}>
+            <div className="mt-12 grid grid-cols-1 gap-6 border-t border-black/10 pt-6 md:grid-cols-[.7fr_1.3fr]">
+              <div>
+                <span className="mono text-[9px] uppercase tracking-[.14em] text-[#a2754a]">
+                  Brand System
+                </span>
+              </div>
+
+              <p className="max-w-[720px] text-sm font-medium leading-[1.8] text-black/55">
+                COOKISS was developed as a flexible visual identity — one that
+                can shift between a social post, a promotional campaign, a
+                takeaway bag, a bakery box, or a coffee cup while still being
+                instantly recognizable as the same brand.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* =========================================================
+            INSTAGRAM IN CONTEXT
+        ========================================================= */}
+        <div className="mt-32">
+          <Reveal>
+            <div className="border-t border-black/10 pt-6">
+              <div className="flex items-center gap-3">
+                <Instagram
+                  size={15}
+                  strokeWidth={1.5}
+                  className="text-[#a2754a]"
+                />
+
+                <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
+                  In Context
+                </span>
+              </div>
+
+              <h3 className="display mt-3 text-4xl tracking-[-.04em] md:text-6xl">
+                The campaign in the feed.
+              </h3>
+            </div>
+          </Reveal>
+
+          <Reveal delay={2}>
+            <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-[1.25fr_.75fr] lg:items-center">
+              {/* =====================================================
+                      TEXT
+               ===================================================== */}
+              <div className="max-w-[500px] lg:pl-4">
+                <span className="mono text-[9px] uppercase tracking-[.15em] text-[#a2754a]">
+                  Social Presence
+                </span>
+
+                <h4 className="display mt-4 text-4xl leading-[.95] tracking-[-.04em] md:text-6xl">
+                  Designed to feel like a <em>real brand.</em>
+                </h4>
+
+                <p className="mt-6 text-sm font-medium leading-[1.8] text-black/55">
+                  The campaign was designed as a system rather than a set of
+                  unrelated posts. The same colour relationships, typography,
+                  image treatment, and graphic language can move naturally
+                  between Instagram, packaging, promotions, and physical bakery
+                  touchpoints.
+                </p>
+
+                <div className="mt-10 grid grid-cols-2 gap-3">
+                  <div className="border border-black/10 bg-white/30 p-4">
+                    <span className="mono text-[8px] uppercase tracking-[.12em] text-black/35">
+                      Content
+                    </span>
+
+                    <p className="mt-2 text-sm font-medium">
+                      06 Campaign Posts
+                    </p>
+                  </div>
+
+                  <div className="border border-black/10 bg-white/30 p-4">
+                    <span className="mono text-[8px] uppercase tracking-[.12em] text-black/35">
+                      System
+                    </span>
+
+                    <p className="mt-2 text-sm font-medium">
+                      One Visual Language
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-8 flex items-center gap-3">
+                  <span className="mono text-[8px] uppercase tracking-[.14em] text-black/30">
+                    Social Media
+                  </span>
+                  <span className="h-px w-6 bg-black/15" />
+                  <span className="mono text-[8px] uppercase tracking-[.14em] text-[#9F272B]">
+                    Branding
+                  </span>
+                  <span className="h-px w-6 bg-black/15" />
+                  <span className="mono text-[8px] uppercase tracking-[.14em] text-black/30">
+                    Art Direction
+                  </span>
+                </div>
+              </div>
+
+              {/* =====================================================
+                              THREE INSTAGRAM PHONES
+                  ===================================================== */}
+              <div className="relative flex min-h-[520px] items-center justify-center px-2 sm:min-h-[580px] lg:min-h-[620px]">
+                {/* Phone 01 */}
+                <div className="relative z-10 w-[205px] -rotate-[6deg] sm:w-[225px] lg:w-[235px]">
+                  <div className="rounded-[32px] border-[7px] border-[#171716] bg-[#171716] p-1.5 shadow-[0_30px_60px_rgba(0,0,0,0.25)] transition-transform duration-700 hover:-translate-y-3">
+                    <div className="overflow-hidden rounded-[24px] bg-white">
+                      {/* Instagram Header */}
+                      <div className="flex items-center justify-between border-b border-black/10 px-3 py-2.5">
+                        <span className="text-[10px] font-bold">Instagram</span>
+                        <span className="text-[7px] text-black/40">
+                          COOKISS
+                        </span>
+                      </div>
+
+                      {/* Profile */}
+                      <div className="flex items-center gap-1.5 px-3 py-2.5">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#9F272B] text-[7px] font-bold text-[#FFF3B0]">
+                          C
+                        </div>
+
+                        <div>
+                          <p className="text-[7px] font-semibold">
+                            cookiss.bakery
+                          </p>
+                          <p className="text-[6px] text-black/40">
+                            Made with love
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Post 01 */}
+                      <img
+                        src={cookissAsset(cookissCampaign.posts[0].image)}
+                        alt={`${cookissCampaign.name} ${cookissCampaign.posts[0].title}`}
+                        className="block aspect-square w-full object-cover"
+                      />
+
+                      {/* Actions */}
+                      <div className="px-3 py-2.5">
+                        <div className="flex gap-2 text-[11px]">
+                          <span>♡</span>
+                          <span>○</span>
+                          <span>↗</span>
+                        </div>
+
+                        <p className="mt-1 text-[6px] font-semibold">
+                          1,248 likes
+                        </p>
+
+                        <p className="mt-1 text-[6px] text-black/60">
+                          made with love ♡
+                        </p>
+                      </div>
+
+                      {/* Bottom Nav */}
+                      <div className="flex justify-between border-t border-black/10 px-4 py-2 text-[9px] text-black/60">
+                        <span>⌂</span>
+                        <span>⌕</span>
+                        <span>＋</span>
+                        <span>♡</span>
+                        <span>○</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Phone 02 — Center */}
+                <div className="relative z-20 -ml-12 w-[215px] translate-y-[-18px] sm:-ml-14 sm:w-[240px] lg:-ml-16 lg:w-[250px]">
+                  <div className="rounded-[34px] border-[7px] border-[#171716] bg-[#171716] p-1.5 shadow-[0_35px_70px_rgba(0,0,0,0.28)] transition-transform duration-700 hover:-translate-y-3">
+                    <div className="overflow-hidden rounded-[25px] bg-white">
+                      {/* Instagram Header */}
+                      <div className="flex items-center justify-between border-b border-black/10 px-3 py-2.5">
+                        <span className="text-[10px] font-bold">Instagram</span>
+                        <span className="text-[7px] text-black/40">
+                          COOKISS
+                        </span>
+                      </div>
+
+                      {/* Profile */}
+                      <div className="flex items-center gap-1.5 px-3 py-2.5">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#9F272B] text-[7px] font-bold text-[#FFF3B0]">
+                          C
+                        </div>
+
+                        <div>
+                          <p className="text-[7px] font-semibold">
+                            cookiss.bakery
+                          </p>
+                          <p className="text-[6px] text-black/40">
+                            Made with love
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Post 02 */}
+                      <img
+                        src={cookissAsset(cookissCampaign.posts[4].image)}
+                        alt={`${cookissCampaign.name} ${cookissCampaign.posts[1].title}`}
+                        className="block aspect-square w-full object-cover"
+                      />
+
+                      {/* Actions */}
+                      <div className="px-3 py-2.5">
+                        <div className="flex gap-2 text-[11px]">
+                          <span>♡</span>
+                          <span>○</span>
+                          <span>↗</span>
+                        </div>
+
+                        <p className="mt-1 text-[6px] font-semibold">
+                          1,532 likes
+                        </p>
+
+                        <p className="mt-1 text-[6px] text-black/60">
+                          fresh bread, happy mood. ♡
+                        </p>
+                      </div>
+
+                      {/* Bottom Nav */}
+                      <div className="flex justify-between border-t border-black/10 px-4 py-2 text-[9px] text-black/60">
+                        <span>⌂</span>
+                        <span>⌕</span>
+                        <span>＋</span>
+                        <span>♡</span>
+                        <span>○</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Phone 03 */}
+                <div className="relative z-10 -ml-12 w-[205px] rotate-[6deg] sm:-ml-14 sm:w-[225px] lg:-ml-16 lg:w-[235px]">
+                  <div className="rounded-[32px] border-[7px] border-[#171716] bg-[#171716] p-1.5 shadow-[0_30px_60px_rgba(0,0,0,0.25)] transition-transform duration-700 hover:-translate-y-3">
+                    <div className="overflow-hidden rounded-[24px] bg-white">
+                      {/* Instagram Header */}
+                      <div className="flex items-center justify-between border-b border-black/10 px-3 py-2.5">
+                        <span className="text-[10px] font-bold">Instagram</span>
+                        <span className="text-[7px] text-black/40">
+                          COOKISS
+                        </span>
+                      </div>
+
+                      {/* Profile */}
+                      <div className="flex items-center gap-1.5 px-3 py-2.5">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#9F272B] text-[7px] font-bold text-[#FFF3B0]">
+                          C
+                        </div>
+
+                        <div>
+                          <p className="text-[7px] font-semibold">
+                            cookiss.bakery
+                          </p>
+                          <p className="text-[6px] text-black/40">
+                            Made with love
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Post 03 */}
+                      <img
+                        src={cookissAsset(cookissCampaign.posts[2].image)}
+                        alt={`${cookissCampaign.name} ${cookissCampaign.posts[2].title}`}
+                        className="block aspect-square w-full object-cover"
+                      />
+
+                      {/* Actions */}
+                      <div className="px-3 py-2.5">
+                        <div className="flex gap-2 text-[11px]">
+                          <span>♡</span>
+                          <span>○</span>
+                          <span>↗</span>
+                        </div>
+
+                        <p className="mt-1 text-[6px] font-semibold">
+                          1,573 likes
+                        </p>
+
+                        <p className="mt-1 text-[6px] text-black/60">
+                          good vibes only ♡
+                        </p>
+                      </div>
+
+                      {/* Bottom Nav */}
+                      <div className="flex justify-between border-t border-black/10 px-4 py-2 text-[9px] text-black/60">
+                        <span>⌂</span>
+                        <span>⌕</span>
+                        <span>＋</span>
+                        <span>♡</span>
+                        <span>○</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Small editorial annotation */}
+                <div className="absolute bottom-1 left-1 hidden rotate-[-4deg] sm:block">
+                  <span className="font-['Satoshi'] text-[12px] italic text-[#9F272B]">
+                    Same colours
+                    <br />
+                    Same type
+                    <br />
+                    Same vibe
+                  </span>
+                </div>
+
+                <div className="absolute bottom-2 left-1/2 hidden -translate-x-1/2 rotate-[3deg] sm:block">
+                  <span className="font-['Satoshi'] text-[11px] italic text-[#9F272B]">
+                    Different moments
+                    <br />
+                    Same brand ♡
+                  </span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* =========================================================
+            FINAL STATEMENT
+        ========================================================= */}
+        <Reveal>
+          <div className="mt-32 border-t border-black/10 pt-10">
+            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <div>
+                <span className="mono text-[9px] uppercase tracking-[.15em] text-[#a2754a]">
+                  Outcome
+                </span>
+
+                <h3 className="display mt-4 max-w-[800px] text-4xl leading-[.95] tracking-[-.045em] md:text-7xl">
+                  A playful bakery identity built to work across
+                  <em> every touchpoint.</em>
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2 text-black/35">
+                <span className="mono text-[9px] uppercase tracking-[.12em]">
+                  COOKISS
+                </span>
+
+                <ArrowUpRight size={14} strokeWidth={1.5} />
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -2172,20 +2806,11 @@ function Home() {
       <Marquee />
       <About />
       <FeaturedWork />
+      <CookissCampaign />
+      <PosterShowcase />
       <WebsiteDesign />
-      {/* <CookieWebsite /> */}
       <MobileDesign />
-      <ArchiveGallery
-        id="posters"
-        number="07"
-        title="Poster design"
-        description={
-          <>
-            Posters built to stop the <em>scroll.</em>
-          </>
-        }
-        items={posterIds}
-      />
+
       <ArchiveGallery
         id="thumbnails"
         number="08"
