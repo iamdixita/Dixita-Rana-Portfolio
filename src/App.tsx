@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDown,
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Maximize2,
   Instagram,
   Package,
   Palette,
@@ -28,6 +31,8 @@ const asset = (id: string) =>
   `/assets/${id.startsWith("1-") ? `embedded-${id}` : `embedded-1-${id}`}.jpeg`;
 
 const cookissAsset = (id: string) => `/assets/${id}.jpeg`;
+
+const catalogAsset = (id: string) => `/assets/${id}`;
 
 function Reveal({
   children,
@@ -613,7 +618,16 @@ const taskManagementIds = ["1-51", "1-52", "1-53", "1-54", "1-55"];
 const logoIds = ["1-6", "1-7", "1-8", "1-9"];
 const thumbnailIds = ["1-26", "1-27", "1-28", "1-29"];
 const mobileIds = ["1-30", "1-35", "1-31", "1-32", "1-33", "1-34"];
-const catalogIds = ["1-37", "1-40", "1-41"];
+const catalogIds = [
+  "catalog-01.jpeg",
+  "catalog-02.jpeg",
+  "catalog-03.jpeg",
+  "catalog-04.jpeg",
+  "catalog-05.jpeg",
+  "catalog-06.jpeg",
+  "catalog-07.jpeg",
+  "catalog-08.jpeg",
+];
 
 const websiteProjects = [
   {
@@ -1097,87 +1111,299 @@ function WebsitePreview({
   );
 }
 
-function ArchiveGallery({
-  id,
-  number,
-  title,
-  description,
-  items,
+function Catalog({
+  id = "catalog",
+  number = "11",
+  title = "Catalog design",
+  description = (
+    <>
+      Good things, <em>well placed.</em>
+    </>
+  ),
+  items = catalogIds,
   dark = false,
-  wide = false,
 }: {
-  id: string;
-  number: string;
-  title: string;
-  description: ReactNode;
-  items: string[];
+  id?: string;
+  number?: string;
+  title?: string;
+  description?: ReactNode;
+  items?: string[];
   dark?: boolean;
-  wide?: boolean;
 }) {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [current, setCurrent] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Track which page is most visible while scrolling
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const onScroll = () => {
+      const scrollLeft = el.scrollLeft;
+      const width = el.clientWidth;
+      const index = Math.round(scrollLeft / (width * 0.7));
+      setCurrent(Math.min(Math.max(index, 0), items.length - 1));
+    };
+
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, [items.length]);
+
+  // Keyboard for lightbox
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveIndex(null);
+      if (e.key === "ArrowRight") {
+        setActiveIndex((i) =>
+          i !== null ? Math.min(i + 1, items.length - 1) : i,
+        );
+      }
+      if (e.key === "ArrowLeft") {
+        setActiveIndex((i) => (i !== null ? Math.max(i - 1, 0) : i));
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [activeIndex, items.length]);
+
+  const scrollTo = (index: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const cardWidth = el.clientWidth * 0.7;
+    el.scrollTo({ left: index * cardWidth, behavior: "smooth" });
+  };
+
   return (
     <section
       id={id}
-      className={`${dark ? "ink-panel" : ""} px-5 py-24 md:px-10 md:py-32`}
+      className={`${dark ? "ink-panel" : ""} relative overflow-hidden px-5 py-24 md:px-10 md:py-36`}
     >
       <div className="mx-auto max-w-[1440px]">
         <BackToFeatured dark={dark} />
 
+        {/* Header */}
         <Reveal>
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
               <SectionLabel number={number} light={dark}>
                 {title}
               </SectionLabel>
-              <h2 className="display mt-6 max-w-[720px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">
+              <h2 className="display mt-6 max-w-[720px] text-5xl leading-[.92] tracking-[-.045em] md:text-7xl lg:text-8xl">
                 {description}
               </h2>
             </div>
-            <span
-              className={`mono text-[11px] ${dark ? "text-white/70" : "text-[hsl(var(--muted-foreground))]"}`}
-            >
-              {items.length.toString().padStart(2, "0")} pieces / visual archive
-            </span>
+
+            <div className="flex flex-col items-start gap-3 md:items-end">
+              <span
+                className={`mono text-[11px] ${
+                  dark ? "text-white/60" : "text-[hsl(var(--muted-foreground))]"
+                }`}
+              >
+                {String(items.length).padStart(2, "0")} pages
+              </span>
+              <p
+                className={`max-w-[220px] text-right text-sm leading-relaxed ${
+                  dark ? "text-white/50" : "text-[hsl(var(--muted-foreground))]"
+                }`}
+              >
+                Editorial catalog exploring product story, photography & layout system.
+              </p>
+            </div>
           </div>
         </Reveal>
-        <div
-          className={`mt-14 grid grid-cols-2 gap-3 md:gap-5 ${wide ? "md:grid-cols-3" : "md:grid-cols-4"}`}
-        >
-          {items.map((item, i) => (
-            <Reveal key={item} delay={(i % 3) + 1}>
-              <div className="work-card group">
-                <div
-                  className={`relative overflow-hidden ${dark ? "bg-[#262522]" : "bg-[#d7d4cc]"} ${i === 0 || i === 5 ? "md:translate-y-8" : ""}`}
+
+        {/* Horizontal lookbook strip */}
+        <div className="relative mt-16">
+          <div
+            ref={scrollRef}
+            className="flex gap-6 overflow-x-auto pb-10 snap-x snap-mandatory scrollbar-hide"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {items.map((item, i) => (
+              <Reveal key={item} delay={(i % 4) + 1}>
+                <button
+                  onClick={() => setActiveIndex(i)}
+                  className="group relative shrink-0 snap-center"
+                  style={{ width: "min(380px, 78vw)" }}
                 >
-                  <img
-                    src={asset(item)}
-                    alt={`${title} visual ${i + 1}`}
-                    loading="lazy"
-                    className={`${wide ? "aspect-[1.22]" : "aspect-[.76]"} w-full object-contain`}
-                  />
-                  <span
-                    className={`absolute bottom-2 left-2 text-[11px] ${dark ? "text-white/70" : "text-black/60"}`}
+                  {/* Card */}
+                  <div
+                    className={`relative overflow-hidden rounded-sm transition-all duration-700 ${
+                      dark ? "bg-[#262522]" : "bg-[#e8e5dd]"
+                    } shadow-[0_15px_40px_-20px_rgba(0,0,0,0.25)] group-hover:shadow-[0_25px_50px_-15px_rgba(0,0,0,0.3)] group-hover:-translate-y-2`}
                   >
-                    0{(i + 1).toString()}
-                  </span>
-                </div>
+                    <img
+                      src={catalogAsset(item)}
+                      alt={`${title} page ${i + 1}`}
+                      loading="lazy"
+                      className="aspect-[3/4] w-full object-cover transition-transform duration-1000 group-hover:scale-[1.04]"
+                    />
+
+                    {/* Soft gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                    {/* Page number */}
+                    <span className="absolute bottom-4 left-4 mono text-[12px] text-white/90 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+
+                    {/* Expand icon */}
+                    <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#171716] opacity-0 scale-75 transition-all duration-400 group-hover:opacity-100 group-hover:scale-100">
+                      <Maximize2 size={15} />
+                    </span>
+                  </div>
+
+                  {/* Caption under card */}
+                  <div className="mt-4 flex items-center justify-between px-1">
+                    <span
+                      className={`mono text-[11px] ${
+                        dark ? "text-white/50" : "text-black/50"
+                      }`}
+                    >
+                      Page {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`text-xs ${
+                        dark ? "text-white/40" : "text-black/40"
+                      }`}
+                    >
+                      Click to open
+                    </span>
+                  </div>
+                </button>
+              </Reveal>
+            ))}
+
+            {/* Spacer so last card can center */}
+            <div className="w-[10vw] shrink-0" />
+          </div>
+
+          {/* Progress bar + navigation */}
+          <div className="mt-6 flex items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => scrollTo(Math.max(current - 1, 0))}
+                className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
+                  dark
+                    ? "border-white/20 text-white hover:bg-white/10"
+                    : "border-black/15 text-black hover:bg-black/5"
+                }`}
+              >
+                <ArrowLeft size={16} />
+              </button>
+              <button
+                onClick={() => scrollTo(Math.min(current + 1, items.length - 1))}
+                className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
+                  dark
+                    ? "border-white/20 text-white hover:bg-white/10"
+                    : "border-black/15 text-black hover:bg-black/5"
+                }`}
+              >
+                <ArrowRight size={16} />
+              </button>
+            </div>
+
+            {/* Progress */}
+            <div className="flex flex-1 items-center gap-4">
+              <div
+                className={`h-px flex-1 overflow-hidden rounded-full ${
+                  dark ? "bg-white/15" : "bg-black/10"
+                }`}
+              >
                 <div
-                  className={`work-meta mt-3 flex justify-between ${dark ? "text-white/75" : ""}`}
-                >
-                  <span className="mono text-[11px]">{title}</span>
-                  <ArrowUpRight
-                    size={14}
-                    className="opacity-50 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-                </div>
+                  className={`h-full transition-all duration-500 ${
+                    dark ? "bg-white" : "bg-[#171716]"
+                  }`}
+                  style={{
+                    width: `${((current + 1) / items.length) * 100}%`,
+                  }}
+                />
               </div>
-            </Reveal>
-          ))}
+              <span
+                className={`mono text-[12px] tabular-nums ${
+                  dark ? "text-white/60" : "text-black/50"
+                }`}
+              >
+                {String(current + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-14">
           <BackToFeatured dark={dark} />
         </div>
       </div>
+
+      {/* Cinematic Lightbox */}
+      {activeIndex !== null && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f0f0e]/95 backdrop-blur-xl">
+          {/* Close */}
+          <button
+            onClick={() => setActiveIndex(null)}
+            className="absolute right-6 top-6 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+          >
+            <X size={20} />
+          </button>
+
+          {/* Side arrows */}
+          <button
+            onClick={() =>
+              setActiveIndex((i) => (i !== null ? Math.max(i - 1, 0) : i))
+            }
+            disabled={activeIndex === 0}
+            className="absolute left-5 top-1/2 z-10 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-20 md:left-10"
+          >
+            <ArrowLeft size={24} />
+          </button>
+
+          <button
+            onClick={() =>
+              setActiveIndex((i) =>
+                i !== null ? Math.min(i + 1, items.length - 1) : i,
+              )
+            }
+            disabled={activeIndex === items.length - 1}
+            className="absolute right-5 top-1/2 z-10 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-20 md:right-10"
+          >
+            <ArrowRight size={24} />
+          </button>
+
+          {/* Main image with soft frame */}
+          <div className="relative max-h-[88vh] max-w-[90vw] overflow-hidden rounded-sm shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
+            <img
+              src={catalogAsset(items[activeIndex])}
+              alt={`Catalog page ${activeIndex + 1}`}
+              className="max-h-[88vh] w-auto object-contain"
+            />
+          </div>
+
+          {/* Bottom indicator */}
+          <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-4">
+            <span className="mono text-sm tracking-widest text-white/70">
+              {String(activeIndex + 1).padStart(2, "0")} — {String(items.length).padStart(2, "0")}
+            </span>
+
+            <div className="flex gap-2">
+              {items.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActiveIndex(i)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === activeIndex
+                      ? "w-8 bg-white"
+                      : "w-1.5 bg-white/30 hover:bg-white/60"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -2898,8 +3124,7 @@ function Home() {
       <PosterShowcase />
       <WebsiteDesign />
       <MobileDesign />
-
-      <ArchiveGallery
+      {/* <ArchiveGallery
         id="thumbnails"
         number="08"
         title="Thumbnail design"
@@ -2935,8 +3160,8 @@ function Home() {
         items={logoIds}
         dark
         wide
-      />
-      <ArchiveGallery
+      /> */}
+      <Catalog
         id="catalog"
         number="11"
         title="Catalog design"
@@ -2946,7 +3171,7 @@ function Home() {
           </>
         }
         items={catalogIds}
-        wide
+        
       />
       <Contact />
     </main>
