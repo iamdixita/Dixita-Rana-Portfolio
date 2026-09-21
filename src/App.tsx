@@ -89,6 +89,31 @@ function SectionLabel({
   );
 }
 
+function BackToFeatured({ dark = false }: { dark?: boolean }) {
+  return (
+    <div
+      className={`flex items-center justify-between border-t pt-4 ${dark ? "border-white/10" : "border-black/10"}`}
+    >
+      <span
+        className={`mono text-[10px] ${dark ? "text-white/35" : "text-[hsl(var(--muted-foreground))]"}`}
+      >
+        Selected work
+      </span>
+      <a
+        href="#work"
+        aria-label="Back to featured work"
+        className={`mono group inline-flex items-center gap-2 text-[10px] transition-colors ${dark ? "text-white/55 hover:text-white" : "text-black/45 hover:text-black"}`}
+      >
+        <ChevronLeft
+          size={13}
+          className="transition-transform duration-300 group-hover:-translate-x-1"
+        />
+        Back to featured
+      </a>
+    </div>
+  );
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
   const links = [
@@ -408,34 +433,34 @@ function Marquee() {
 
 const featured = [
   {
-    id: "38",
-    title: "Veloré",
+    id: "76",
+    title: "ixa",
     type: "Website design",
-    note: "Editorial commerce / a softer way to shop",
+    note: "A refined skincare storefront focused on intentional, minimalist beauty",
     className: "md:col-span-7",
-    frame: "bg-[#d6d2ce]",
+    frame: "bg-[#e8e6e3]",
   },
   {
-    id: "30",
+    id: "77",
     title: "Travel diary",
     type: "Mobile app design",
-    note: "An interface for places that stay with you",
+    note: "A thoughtful mobile experience for discovering and planning journeys",
     className: "md:col-span-5 md:mt-28",
     frame: "bg-[#aca89f]",
   },
   {
-    id: "43",
-    title: "Gallery of Cookies",
-    type: "Catalog design",
-    note: "A product story built for the scroll",
+    id: "78",
+    title: "COOKISS",
+    type: "Branding & social campaign",
+    note: "A playful bakery identity translated into a bold visual campaign",
     className: "md:col-span-8 md:ml-[8%]",
     frame: "bg-[#d3d1cc]",
   },
   {
-    id: "44",
-    title: "Milk & Co.",
-    type: "Website design",
-    note: "A warm digital shelf for a small-batch bakery",
+    id: "79",
+    title: "Poster Studies",
+    type: "Poster design",
+    note: "Graphic compositions exploring typography, imagery, and art direction",
     className: "md:col-span-4 md:mt-20",
     frame: "bg-[#b4c5dc]",
   },
@@ -445,25 +470,34 @@ function FeaturedWork() {
   return (
     <section
       id="work"
-      className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36"
+      className="relative mx-auto max-w-[1440px] overflow-hidden px-5 py-24 md:px-10 md:py-36"
     >
+      {/* subtle background accent */}
+      <div className="pointer-events-none absolute -right-32 top-20 h-72 w-72 rounded-full" />
+
+      {/* Header */}
       <Reveal>
-        <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
-          <div>
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div className="max-w-[760px]">
             <SectionLabel number="03">Selected work</SectionLabel>
-            <h2 className="display mt-7 max-w-[720px] text-5xl leading-[.92] tracking-[-.045em] md:text-8xl">
-              Work with <em>intent.</em>
+            <h2 className="display mt-6 text-5xl leading-[.9] tracking-[-.045em] md:text-8xl">
+              Work with{" "}
+              <em className="not-italic text-[hsl(var(--muted-foreground))]">
+                intent.
+              </em>
             </h2>
           </div>
-          <p className="max-w-[280px] text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
+          <p className="max-w-[260px] text-sm leading-relaxed text-[hsl(var(--muted-foreground))] md:pb-2">
             A quick edit of live-project thinking before the complete category
             archive.
           </p>
         </div>
       </Reveal>
+
+      {/* Filter / Archive bar */}
       <Reveal delay={1}>
-        <div className="mt-10 flex flex-wrap gap-2 border-y border-black/15 py-4">
-          <span className="mono mr-2 py-2 text-[11px] text-[hsl(var(--muted-foreground))]">
+        <div className="mt-12 flex flex-wrap items-center gap-2 border-y border-black/10 py-4">
+          <span className="mono mr-3 text-[11px] uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
             Browse archive
           </span>
           {[
@@ -479,45 +513,72 @@ function FeaturedWork() {
             <a
               key={href}
               href={href}
-              className="border border-black/20 px-3 py-2 text-[12px] transition-colors hover:-translate-y-0.5 hover:bg-[#171716] hover:!text-[#e9e7df]"
+              className="group relative overflow-hidden border border-black/15 px-3.5 py-2 text-[12px] transition-all duration-300 hover:border-transparent hover:!bg-[#171716] hover:!text-[#e9e7df]"
             >
-              {label}
+              <span className="relative z-10">{label}</span>
             </a>
           ))}
         </div>
       </Reveal>
-      <div className="mt-16 grid grid-cols-1 gap-x-7 gap-y-16 md:grid-cols-12 md:gap-y-24">
+
+      {/* Featured grid */}
+      <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-20 md:grid-cols-12 md:gap-y-28">
         {featured.map((item, i) => (
           <Reveal key={item.id} delay={(i % 3) + 1} className={item.className}>
             <a
-              href={`#${item.id === "30" ? "mobile" : item.id === "43" ? "catalog" : item.id === "38" || item.id === "44" ? "websites" : "work"}`}
-              className="work-card group block"
+              href={
+                item.id === "76"
+                  ? "#websites"
+                  : item.id === "77"
+                    ? "#mobile"
+                    : item.id === "78"
+                      ? "#cookiss"
+                      : "#posters"
+              }
+              className="work-card group relative block"
             >
+              {/* Image frame */}
               <div
-                className={`relative overflow-hidden p-3 md:p-5 ${item.frame}`}
+                className={`relative overflow-hidden ${item.frame} transition-shadow duration-500 group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.18)]`}
               >
                 <img
                   src={asset(item.id)}
                   alt={`${item.title} ${item.type} project`}
-                  className="aspect-[1.52] w-full object-contain transition-transform duration-700"
+                  className="w-full scale-100 object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
-                <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#171716] text-[#e9e7df] opacity-0 transition-opacity group-hover:opacity-100">
-                  <ArrowUpRight size={15} />
+
+                {/* Soft gradient overlay on hover */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                {/* Floating action button */}
+                <span className="absolute right-4 top-4 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-[#171716] text-[#e9e7df] opacity-0 shadow-lg transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100">
+                  <ArrowUpRight size={16} strokeWidth={1.75} />
+                </span>
+
+                {/* Project number badge */}
+                <span className="absolute bottom-4 left-4 mono text-[11px] text-black/40 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                  0{i + 1}
                 </span>
               </div>
-              <div className="work-meta mt-4 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="display text-3xl leading-none">
+
+              {/* Meta */}
+              <div className="work-meta mt-5 flex items-start justify-between gap-5">
+                <div className="min-w-0 flex-1">
+                  <h3 className="display text-[1.85rem] leading-none tracking-tight transition-colors duration-300 group-hover:text-[#171716] md:text-3xl">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-[hsl(var(--muted-foreground))]">
+                  <p className="mt-2.5 max-w-[340px] text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
                     {item.note}
                   </p>
                 </div>
-                <span className="mono pt-1 text-[11px] text-[hsl(var(--muted-foreground))]">
+
+                <span className="mono shrink-0 pt-1.5 text-[11px] uppercase tracking-wide text-[hsl(var(--muted-foreground))] transition-colors duration-300 group-hover:text-[#171716]">
                   {item.type}
                 </span>
               </div>
+
+              {/* Subtle underline that grows on hover */}
+              <div className="mt-4 h-px w-0 bg-[#171716] transition-all duration-500 group-hover:w-16" />
             </a>
           </Reveal>
         ))}
@@ -525,7 +586,6 @@ function FeaturedWork() {
     </section>
   );
 }
-
 const posterIds = [
   "poster-01.jpeg",
   "poster-02.jpeg",
@@ -555,6 +615,135 @@ const thumbnailIds = ["1-26", "1-27", "1-28", "1-29"];
 const mobileIds = ["1-30", "1-35", "1-31", "1-32", "1-33", "1-34"];
 const catalogIds = ["1-37", "1-40", "1-41"];
 
+const websiteProjects = [
+  {
+    id: "velore",
+    number: "01",
+    name: "VELORÉ",
+    category: "Elegant Women’s Fashion",
+    cover: "1-58",
+    description:
+      "A refined fashion e-commerce experience created for women’s fashion, combining an editorial visual style with a clean and intuitive shopping journey.",
+
+    short:
+      "Elegant layouts, confident typography, and a premium visual direction designed to make the products feel aspirational and effortless.",
+
+    screens: ["1-60", "1-61", "1-62", "1-63"],
+  },
+  {
+    id: "cookiss",
+    name: "COOKISS",
+    category: "Cookies & Bakery",
+    cover: "1-57",
+    description:
+      "A playful bakery website designed to make handcrafted cookies feel warm, delicious, and visually irresistible while keeping the experience simple to explore.",
+
+    short:
+      "A fun mix of expressive visuals, friendly typography, and product-focused layouts built around the personality of the brand.",
+
+    screens: ["1-67", "1-64", "1-66", "1-65"],
+  },
+  {
+    id: "ixa",
+    name: "IXA",
+    category: "Premium Skincare",
+    cover: "1-56",
+    description:
+      "A premium skincare experience built around simplicity, trust, and a calm visual language that lets the products and ingredients take center stage.",
+
+    short:
+      "Minimal layouts, soft visual hierarchy, and clean product storytelling create a modern and elevated skincare experience.",
+
+    screens: ["1-68", "1-69", "1-71", "1-70"],
+  },
+  {
+    id: "bella-rose",
+    name: "BELLA ROSÉ",
+    category: "Women’s Bags & Heels",
+    cover: "1-59",
+    description:
+      "A sophisticated fashion storefront focused on women’s bags and heels, bringing together luxury-inspired visuals with a polished shopping experience.",
+
+    short:
+      "A feminine and editorial direction using refined spacing, strong imagery, and elegant product presentation to create a premium feel.",
+
+    screens: ["1-72", "1-73", "1-74", "1-75"],
+  },
+];
+
+const cookissCampaign = {
+  id: "cookiss",
+  name: "COOKISS",
+  title: "Made With Love",
+  category: "Bakery Branding & Social Media Campaign",
+
+  description:
+    "A playful visual campaign created for COOKISS, translating the warmth of a bakery into a bold and recognizable social media identity. The direction combines rich red, creamy yellow, soft pistachio, expressive typography, food photography, and playful compositions.",
+
+  role: "Branding · Art Direction · Graphic Design · Social Media",
+
+  palette: [
+    {
+      name: "Bakery Red",
+      hex: "#9F272B",
+      className: "bg-[#9F272B]",
+    },
+    {
+      name: "Cream",
+      hex: "#FFF3B0",
+      className: "bg-[#FFF3B0]",
+    },
+    {
+      name: "Pistachio",
+      hex: "#D2D19A",
+      className: "bg-[#D2D19A]",
+    },
+    {
+      name: "Deep Brown",
+      hex: "#5C1719",
+      className: "bg-[#5C1719]",
+    },
+  ],
+
+  posts: [
+    {
+      id: "01",
+      title: "Cup Cake",
+      type: "Product Feature",
+      image: "cookiss-01",
+    },
+    {
+      id: "02",
+      title: "Bread Day",
+      type: "Campaign Promotion",
+      image: "cookiss-02",
+    },
+    {
+      id: "03",
+      title: "Coffee Free",
+      type: "Promotional Campaign",
+      image: "cookiss-03",
+    },
+    {
+      id: "04",
+      title: "Croissant",
+      type: "Product Feature",
+      image: "cookiss-04",
+    },
+    {
+      id: "05",
+      title: "Cinnamon",
+      type: "Product Feature",
+      image: "cookiss-05",
+    },
+    {
+      id: "06",
+      title: "Cherry Pie",
+      type: "Product Promotion",
+      image: "cookiss-06",
+    },
+  ],
+};
 
 function PosterShowcase() {
   return (
@@ -563,6 +752,8 @@ function PosterShowcase() {
       className="overflow-hidden bg-[#171716] px-5 py-28 text-[#e9e7df] md:px-10 md:py-40"
     >
       <div className="mx-auto max-w-[1440px]">
+        <BackToFeatured dark />
+
         {/* Header */}
         <Reveal>
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
@@ -590,7 +781,6 @@ function PosterShowcase() {
 
         {/* Cinematic Gallery */}
         <div className="mt-28 md:mt-36 space-y-28 md:space-y-40">
-
           {/* 01 — Monumental centered */}
           <Reveal delay={1}>
             <div className="group relative mx-auto max-w-[880px]">
@@ -807,140 +997,14 @@ function PosterShowcase() {
             </div>
           </div>
         </Reveal>
+
+        <div className="mt-8">
+          <BackToFeatured dark />
+        </div>
       </div>
     </section>
   );
 }
-
-const websiteProjects = [
-  {
-    id: "velore",
-    number: "01",
-    name: "VELORÉ",
-    category: "Elegant Women’s Fashion",
-    cover: "1-58",
-    description:
-      "A refined fashion e-commerce experience created for women’s fashion, combining an editorial visual style with a clean and intuitive shopping journey.",
-
-    short:
-      "Elegant layouts, confident typography, and a premium visual direction designed to make the products feel aspirational and effortless.",
-
-    screens: ["1-60", "1-61", "1-62", "1-63"],
-  },
-  {
-    id: "cookiss",
-    name: "COOKISS",
-    category: "Cookies & Bakery",
-    cover: "1-57",
-    description:
-      "A playful bakery website designed to make handcrafted cookies feel warm, delicious, and visually irresistible while keeping the experience simple to explore.",
-
-    short:
-      "A fun mix of expressive visuals, friendly typography, and product-focused layouts built around the personality of the brand.",
-
-    screens: ["1-67", "1-64", "1-66", "1-65"],
-  },
-  {
-    id: "ixa",
-    name: "IXA",
-    category: "Premium Skincare",
-    cover: "1-56",
-    description:
-      "A premium skincare experience built around simplicity, trust, and a calm visual language that lets the products and ingredients take center stage.",
-
-    short:
-      "Minimal layouts, soft visual hierarchy, and clean product storytelling create a modern and elevated skincare experience.",
-
-    screens: ["1-68", "1-69", "1-71", "1-70"],
-  },
-  {
-    id: "bella-rose",
-    name: "BELLA ROSÉ",
-    category: "Women’s Bags & Heels",
-    cover: "1-59",
-    description:
-      "A sophisticated fashion storefront focused on women’s bags and heels, bringing together luxury-inspired visuals with a polished shopping experience.",
-
-    short:
-      "A feminine and editorial direction using refined spacing, strong imagery, and elegant product presentation to create a premium feel.",
-
-    screens: ["1-72", "1-73", "1-74", "1-75"],
-  },
-];
-
-const cookissCampaign = {
-  id: "cookiss",
-  name: "COOKISS",
-  title: "Made With Love",
-  category: "Bakery Branding & Social Media Campaign",
-
-  description:
-    "A playful visual campaign created for COOKISS, translating the warmth of a bakery into a bold and recognizable social media identity. The direction combines rich red, creamy yellow, soft pistachio, expressive typography, food photography, and playful compositions.",
-
-  role: "Branding · Art Direction · Graphic Design · Social Media",
-
-  palette: [
-    {
-      name: "Bakery Red",
-      hex: "#9F272B",
-      className: "bg-[#9F272B]",
-    },
-    {
-      name: "Cream",
-      hex: "#FFF3B0",
-      className: "bg-[#FFF3B0]",
-    },
-    {
-      name: "Pistachio",
-      hex: "#D2D19A",
-      className: "bg-[#D2D19A]",
-    },
-    {
-      name: "Deep Brown",
-      hex: "#5C1719",
-      className: "bg-[#5C1719]",
-    },
-  ],
-
-  posts: [
-    {
-      id: "01",
-      title: "Cup Cake",
-      type: "Product Feature",
-      image: "cookiss-01",
-    },
-    {
-      id: "02",
-      title: "Bread Day",
-      type: "Campaign Promotion",
-      image: "cookiss-02",
-    },
-    {
-      id: "03",
-      title: "Coffee Free",
-      type: "Promotional Campaign",
-      image: "cookiss-03",
-    },
-    {
-      id: "04",
-      title: "Croissant",
-      type: "Product Feature",
-      image: "cookiss-04",
-    },
-    {
-      id: "05",
-      title: "Cinnamon",
-      type: "Product Feature",
-      image: "cookiss-05",
-    },
-    {
-      id: "06",
-      title: "Cherry Pie",
-      type: "Product Promotion",
-      image: "cookiss-06",
-    },
-  ],
-};
 
 function WebsitePreview({
   project,
@@ -1056,6 +1120,8 @@ function ArchiveGallery({
       className={`${dark ? "ink-panel" : ""} px-5 py-24 md:px-10 md:py-32`}
     >
       <div className="mx-auto max-w-[1440px]">
+        <BackToFeatured dark={dark} />
+
         <Reveal>
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
@@ -1107,6 +1173,10 @@ function ArchiveGallery({
             </Reveal>
           ))}
         </div>
+
+        <div className="mt-8">
+          <BackToFeatured dark={dark} />
+        </div>
       </div>
     </section>
   );
@@ -1116,6 +1186,8 @@ function MobileDesign() {
   return (
     <section id="mobile" className="bg-[#171716] px-5 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1440px]">
+        <BackToFeatured dark />
+
         {/* Section Header */}
         <Reveal>
           <div className="mb-20">
@@ -1477,6 +1549,10 @@ function MobileDesign() {
             </div>
           </div>
         </Reveal>
+
+        <div className="mt-8">
+          <BackToFeatured dark />
+        </div>
       </div>
     </section>
   );
@@ -1489,6 +1565,8 @@ function WebsiteDesign() {
       className="bg-[#d7d4cc] px-5 py-24 md:px-10 md:py-36"
     >
       <div className="mx-auto max-w-[1440px]">
+        <BackToFeatured />
+
         {/* =========================================================
             SECTION HEADING
         ========================================================= */}
@@ -1694,6 +1772,10 @@ function WebsiteDesign() {
             </article>
           ))}
         </div>
+
+        <div className="mt-8">
+          <BackToFeatured />
+        </div>
       </div>
     </section>
   );
@@ -1710,6 +1792,8 @@ function CookissCampaign() {
       className="overflow-hidden bg-[#ebe8e1] px-5 py-24 md:px-10 md:py-36"
     >
       <div className="mx-auto max-w-[1440px]">
+        <BackToFeatured />
+
         {/* =========================================================
             HEADER
         ========================================================= */}
@@ -2481,6 +2565,10 @@ function CookissCampaign() {
             </div>
           </div>
         </Reveal>
+      </div>
+
+      <div className="mx-auto mt-8 max-w-[1440px] px-5 md:px-10">
+        <BackToFeatured />
       </div>
     </section>
   );
