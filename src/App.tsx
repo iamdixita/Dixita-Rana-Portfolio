@@ -100,14 +100,14 @@ function BackToFeatured({ dark = false }: { dark?: boolean }) {
       className={`flex items-center justify-between border-t pt-4 ${dark ? "border-white/10" : "border-black/10"}`}
     >
       <span
-        className={`mono text-[10px] ${dark ? "text-white/35" : "text-[hsl(var(--muted-foreground))]"}`}
+        className={`mono text-[10px] ${dark ? "!text-white/35" : "!text-[hsl(var(--muted-foreground))]"}`}
       >
         Selected work
       </span>
       <a
         href="#work"
         aria-label="Back to featured work"
-        className={`mono group inline-flex items-center gap-2 text-[10px] transition-colors ${dark ? "text-white/55 hover:text-white" : "text-black/45 hover:text-black"}`}
+        className={`mono group inline-flex items-center gap-2 text-[10px] transition-colors ${dark ? "!text-white/55 hover:text-white" : "text-black/45 hover:text-black"}`}
       >
         <ChevronLeft
           size={13}
@@ -511,8 +511,8 @@ function FeaturedWork() {
             ["Websites", "#websites"],
             ["Mobile", "#mobile"],
             ["Thumbnails", "#thumbnails"],
-            ["Illustration", "#illustration"],
             ["Logos", "#logos"],
+            ["Illustration", "#illustration"],
             ["Catalog", "#catalog"],
           ].map(([label, href]) => (
             <a
@@ -616,7 +616,7 @@ const illustrationIds = [
 ];
 const taskManagementIds = ["1-51", "1-52", "1-53", "1-54", "1-55"];
 const logoIds = ["1-6", "1-7", "1-8", "1-9"];
-const thumbnailIds = ["1-26", "1-27", "1-28", "1-29"];
+const thumbnailIds = ["thumbnail-01.jpeg", "thumbnail-02.jpeg"];
 const mobileIds = ["1-30", "1-35", "1-31", "1-32", "1-33", "1-34"];
 const catalogIds = [
   "catalog-01.jpeg",
@@ -1000,18 +1000,6 @@ function PosterShowcase() {
           </Reveal>
         </div>
 
-        {/* Closing */}
-        <Reveal>
-          <div className="mt-32 border-t border-white/[0.08] pt-6 md:mt-44">
-            <div className="flex items-center justify-between">
-              <span className="mono text-[8px] uppercase tracking-[.18em] text-white/25">
-                Visual archive
-              </span>
-              <span className="mono text-[8px] text-white/20">06 pieces</span>
-            </div>
-          </div>
-        </Reveal>
-
         <div className="mt-8">
           <BackToFeatured dark />
         </div>
@@ -1210,7 +1198,8 @@ function Catalog({
                   dark ? "text-white/50" : "text-[hsl(var(--muted-foreground))]"
                 }`}
               >
-                Editorial catalog exploring product story, photography & layout system.
+                Editorial catalog exploring product story, photography & layout
+                system.
               </p>
             </div>
           </div>
@@ -1296,7 +1285,9 @@ function Catalog({
                 <ArrowLeft size={16} />
               </button>
               <button
-                onClick={() => scrollTo(Math.min(current + 1, items.length - 1))}
+                onClick={() =>
+                  scrollTo(Math.min(current + 1, items.length - 1))
+                }
                 className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
                   dark
                     ? "border-white/20 text-white hover:bg-white/10"
@@ -1328,7 +1319,8 @@ function Catalog({
                   dark ? "text-white/60" : "text-black/50"
                 }`}
               >
-                {String(current + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+                {String(current + 1).padStart(2, "0")} /{" "}
+                {String(items.length).padStart(2, "0")}
               </span>
             </div>
           </div>
@@ -1385,7 +1377,8 @@ function Catalog({
           {/* Bottom indicator */}
           <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-4">
             <span className="mono text-sm tracking-widest text-white/70">
-              {String(activeIndex + 1).padStart(2, "0")} — {String(items.length).padStart(2, "0")}
+              {String(activeIndex + 1).padStart(2, "0")} —{" "}
+              {String(items.length).padStart(2, "0")}
             </span>
 
             <div className="flex gap-2">
@@ -1756,22 +1749,6 @@ function MobileDesign() {
                   </Reveal>
                 ))}
               </div>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Closing Line */}
-        <Reveal delay={3}>
-          <div className="mt-28 border-t border-white/10 pt-5">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-              <span className="mono text-[10px] uppercase tracking-[.14em] text-white/25">
-                Mobile experiences
-              </span>
-
-              <p className="max-w-[500px] text-sm leading-relaxed text-white/35 md:text-right">
-                Designed to make everyday interactions feel simple, intentional,
-                and easy to navigate.
-              </p>
             </div>
           </div>
         </Reveal>
@@ -2800,6 +2777,139 @@ function CookissCampaign() {
   );
 }
 
+function ThumbnailShowcase() {
+  return (
+    <section
+      id="thumbnails"
+      className="overflow-hidden bg-[#d7d4cc] px-5 py-28 text-[#171716] md:px-10 md:py-40"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        <BackToFeatured />
+
+        {/* Header */}
+        <Reveal>
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div>
+              <div className="mono flex items-center gap-3 text-[9px] uppercase tracking-[.2em] text-black/40">
+                <span className="text-[#a2754a]">07</span>
+                Thumbnail design
+              </div>
+
+              <h2 className="display mt-6 max-w-[760px] text-5xl leading-[.9] tracking-[-.045em] md:text-8xl">
+                Designed to
+                <br />
+                <em className="font-normal text-black/40">earn the click.</em>
+              </h2>
+            </div>
+
+            <p className="max-w-[290px] text-sm leading-[1.8] text-[hsl(var(--muted-foreground))]">
+              Visual thumbnails created to capture attention quickly while
+              keeping the subject, hierarchy, and story clear.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* Thumbnail gallery */}
+        <div className="relative mt-20">
+          <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-8">
+            {/* Thumbnail 01 — Women Empowerment */}
+            <Reveal delay={1}>
+              <div className="group">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="mono text-[8px] uppercase tracking-[.2em] text-black/35">
+                    Thumbnail / 01
+                  </span>
+
+                  <span className="mono text-[8px] text-black/25">01 / 02</span>
+                </div>
+
+                <div className="relative overflow-hidden bg-[#ebe8e1] p-1 md:p-2">
+                  <div className="pointer-events-none absolute inset-0 z-20 border border-black/[0.08]" />
+
+                  <img
+                    src={`/assets/${thumbnailIds[0]}`}
+                    alt="Women empowerment and entrepreneurs thumbnail design"
+                    loading="lazy"
+                    className="block aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                  />
+
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-black/0 transition-all duration-500 group-hover:bg-black/[0.04]" />
+                </div>
+
+                <div className="mt-4 flex items-start justify-between border-t border-black/10 pt-3">
+                  <div>
+                    <h3 className="display text-2xl leading-none">
+                      Women Who Build
+                    </h3>
+
+                    <p className="mono mt-2 text-[8px] uppercase tracking-[.14em] text-black/40">
+                      Women empowerment · Entrepreneurship · Digital content
+                    </p>
+                  </div>
+
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1}
+                    className="text-black/30 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#a2754a]"
+                  />
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Thumbnail 02 — Manifestation */}
+            <Reveal delay={2}>
+              <div className="group">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="mono text-[8px] uppercase tracking-[.2em] text-black/35">
+                    Thumbnail / 02
+                  </span>
+
+                  <span className="mono text-[8px] text-black/25">02 / 02</span>
+                </div>
+
+                <div className="relative overflow-hidden bg-[#ebe8e1] p-1 md:p-2">
+                  <div className="pointer-events-none absolute inset-0 z-20 border border-black/[0.08]" />
+
+                  <img
+                    src={`/assets/${thumbnailIds[1]}`}
+                    alt="Power of manifestation thumbnail design"
+                    loading="lazy"
+                    className="block aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                  />
+
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-black/0 transition-all duration-500 group-hover:bg-black/[0.04]" />
+                </div>
+
+                <div className="mt-4 flex items-start justify-between border-t border-black/10 pt-3">
+                  <div>
+                    <h3 className="display text-2xl leading-none">
+                      The Power of Manifestation
+                    </h3>
+
+                    <p className="mono mt-2 text-[8px] uppercase tracking-[.14em] text-black/40">
+                      Personal growth · Mindset · Digital content
+                    </p>
+                  </div>
+
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1}
+                    className="text-black/30 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#a2754a]"
+                  />
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+
+        <div className="mt-8">
+          <BackToFeatured />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function About() {
   const tools = [
     "Figma",
@@ -3124,18 +3234,8 @@ function Home() {
       <PosterShowcase />
       <WebsiteDesign />
       <MobileDesign />
-      {/* <ArchiveGallery
-        id="thumbnails"
-        number="08"
-        title="Thumbnail design"
-        description={
-          <>
-            Small formats, strong <em>signals.</em>
-          </>
-        }
-        items={thumbnailIds}
-        wide
-      />
+      <ThumbnailShowcase />
+      {/* 
       <ArchiveGallery
         id="illustration"
         number="09"
@@ -3171,7 +3271,6 @@ function Home() {
           </>
         }
         items={catalogIds}
-        
       />
       <Contact />
     </main>
