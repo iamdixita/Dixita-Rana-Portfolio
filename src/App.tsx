@@ -615,7 +615,14 @@ const illustrationIds = [
   "1-50",
 ];
 const taskManagementIds = ["1-51", "1-52", "1-53", "1-54", "1-55"];
-const logoIds = ["1-6", "1-7", "1-8", "1-9"];
+const logoIds = [
+  "logo-01.jpeg",
+  "logo-02.jpeg",
+  "logo-03.jpeg",
+  "logo-04.jpeg",
+  "logo-05.jpeg",
+  "logo-06.jpeg",
+];
 const thumbnailIds = ["thumbnail-01.jpeg", "thumbnail-02.jpeg"];
 const mobileIds = ["1-30", "1-35", "1-31", "1-32", "1-33", "1-34"];
 const catalogIds = [
@@ -2910,6 +2917,90 @@ function ThumbnailShowcase() {
   );
 }
 
+function LogoShowcase() {
+  return (
+    <section
+      id="logos"
+      className="overflow-hidden bg-[#171716] px-5 py-28 text-[#e9e7df] md:px-10 md:py-40"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        <BackToFeatured />
+
+        <Reveal>
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div>
+              <div className="mono flex items-center gap-3 text-[9px] uppercase tracking-[.2em] text-black/40">
+                <span className="text-[#a2754a]">08</span>
+                Logo & identity
+              </div>
+
+              <h2 className="display mt-6 max-w-[800px] text-5xl leading-[.9] tracking-[-.045em] md:text-8xl">
+                Logos that
+                <br />
+                <em className="font-normal text-black/40">
+                  give ideas a face.
+                </em>
+              </h2>
+            </div>
+
+            <p className="max-w-[290px] text-sm leading-[1.8] text-[hsl(var(--muted-foreground))]">
+              A selection of identity explorations built around typography,
+              form, personality, and visual recognition.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mx-auto mt-24 max-w-[1050px]">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+            {logoIds.map((logo, i) => (
+              <Reveal key={logo} delay={(i % 3) + 1}>
+                <div className="group relative aspect-square overflow-hidden bg-[#22211f]">
+                  {/* Logo */}
+                  <div className="absolute inset-0 flex items-center justify-center p-5 md:p-8">
+                    <img
+                      src={`/assets/${logo}`}
+                      alt={`Logo design ${String(i + 1).padStart(2, "0")}`}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition-all duration-700 ease-out group-hover:scale-[1.07] group-hover:opacity-80"
+                    />
+                  </div>
+
+                  {/* Subtle hover background */}
+                  <div className="absolute inset-0 bg-white/[0.02] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                  {/* Number */}
+                  <div className="absolute left-4 top-4 z-20">
+                    <span className="mono text-[8px] tracking-[.18em] text-white/25 transition-colors duration-500 group-hover:text-[#a2754a]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  {/* Hover label */}
+                  <div className="absolute bottom-4 left-4 z-20 translate-y-2 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span className="mono text-[8px] uppercase tracking-[.18em] text-white/50">
+                      Logo / Identity
+                    </span>
+                  </div>
+
+                  {/* Animated corner */}
+                  <div className="absolute right-4 top-4 z-20 h-3 w-3 border-r border-t border-white/15 transition-all duration-500 group-hover:h-5 group-hover:w-5 group-hover:border-[#a2754a]" />
+
+                  {/* Bottom line */}
+                  <div className="absolute bottom-0 left-0 h-px w-0 bg-[#a2754a] transition-all duration-700 group-hover:w-full" />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <BackToFeatured />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function About() {
   const tools = [
     "Figma",
@@ -3235,32 +3326,7 @@ function Home() {
       <WebsiteDesign />
       <MobileDesign />
       <ThumbnailShowcase />
-      {/* 
-      <ArchiveGallery
-        id="illustration"
-        number="09"
-        title="Illustration"
-        description={
-          <>
-            Character, gesture, a little <em>play.</em>
-          </>
-        }
-        items={illustrationIds}
-        dark
-      />
-      <ArchiveGallery
-        id="logos"
-        number="10"
-        title="Logo design"
-        description={
-          <>
-            Marks with a point of <em>view.</em>
-          </>
-        }
-        items={logoIds}
-        dark
-        wide
-      /> */}
+      <LogoShowcase />
       <Catalog
         id="catalog"
         number="11"
