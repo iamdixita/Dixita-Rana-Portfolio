@@ -235,7 +235,7 @@ function Hero() {
         </span>
 
         <span className="mono hidden text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))] md:block">
-          Graphics · UI/UX · Web · AI
+          Graphic Design · UI/UX · Branding · Content
         </span>
       </div>
 
@@ -338,10 +338,16 @@ function Hero() {
           {/* MOBILE DESCRIPTION */}
 
           <Reveal delay={2} className="mt-16 md:hidden">
-            <p className="max-w-[500px] text-xl font-medium leading-[1.3]">
-              I create bold digital experiences, visual identities, and
-              thoughtful interfaces built to be remembered.
-            </p>
+            <div className="max-w-[500px]">
+              <p className="mb-4 text-[13px] font-medium uppercase tracking-[.15em] text-[#a2754a]">
+                Graphic & UI/UX Designer
+              </p>
+
+              <p className="text-xl font-medium leading-[1.3]">
+                I design brands, digital experiences, and visual content that
+                help businesses communicate, connect, and stand out.
+              </p>
+            </div>
           </Reveal>
         </div>
 
@@ -349,11 +355,17 @@ function Hero() {
 
         <Reveal delay={2} className="relative z-10 lg:pt-20">
           <div className="max-w-[400px]">
+            {/* TITLE */}
+
+            <p className="mono mb-5 !text-[20px] uppercase tracking-[.2em] font-bold text-[#a2754a]">
+              Graphic & UI/UX Designer
+            </p>
+
             {/* DESCRIPTION */}
 
             <p className="text-xl font-medium leading-[1.35] tracking-[-.02em] md:text-2xl">
-              I create bold digital experiences, visual identities, and
-              thoughtful interfaces built to be remembered.
+              I design brands, digital experiences, and visual content that help
+              businesses communicate, connect, and stand out.
             </p>
 
             {/* SMALL RULE */}
@@ -363,9 +375,9 @@ function Hero() {
             {/* SERVICES */}
 
             <p className="mono text-[10px] leading-[2] tracking-[.15em] text-[hsl(var(--muted-foreground))]">
-              UI/UX · BRANDING · WEB
+              GRAPHIC DESIGN · UI/UX · BRANDING
               <br />
-              GRAPHICS · AI · CREATIVE DIRECTION
+              CONTENT · VIDEO · VISUAL DESIGN
             </p>
 
             {/* CTA */}
@@ -390,16 +402,20 @@ function Hero() {
                 hover:text-[#a2754a]
               "
             >
-              EXPLORE WORK
+              EXPLORE MY WORK
               <ArrowUpRight size={15} strokeWidth={1.5} />
             </a>
           </div>
         </Reveal>
       </div>
-      <div className="mt-1 Ś0 flex items-center justify-between border-t border-black/15 pt-4">
+
+      {/* ───────────────── BOTTOM BAR ───────────────── */}
+
+      <div className="mt-1 flex items-center justify-between border-t border-black/15 pt-4">
         <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
-          Scroll to wander
+          Scroll to explore
         </span>
+
         <a
           href="#about"
           aria-label="Scroll to about"
@@ -407,6 +423,7 @@ function Hero() {
         >
           <ArrowDown size={15} />
         </a>
+
         <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
           01 / 12
         </span>
@@ -591,6 +608,7 @@ function FeaturedWork() {
     </section>
   );
 }
+
 const posterIds = [
   "poster-01.jpeg",
   "poster-02.jpeg",
@@ -3003,21 +3021,22 @@ function LogoShowcase() {
 
 function About() {
   const tools = [
-    "Figma",
     "Adobe Photoshop",
-    "Illustrator",
+    "Adobe Illustrator",
+    "Figma",
     "Canva",
-    "AI-assisted creative workflows",
+    "Capcut",
+    "AI-assisted workflows",
   ];
 
   const skills = [
-    "UI/UX design",
-    "Graphic design",
-    "Web design",
-    "Illustration",
+    "Graphic Design",
+    "UI/UX Design",
     "Branding",
-    "Social Media Creatives",
-    "Live project delivery",
+    "Web Design",
+    "Content Creation",
+    "Video Editing",
+    "Visual Design",
   ];
 
   return (
@@ -3028,10 +3047,12 @@ function About() {
           <SectionLabel number="02">About me</SectionLabel>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-14 md:grid-cols-[.85fr_1.15fr] md:gap-20">
-          {/* LEFT COLUMN */}
+        <div className="mt-14 grid grid-cols-1 gap-16 md:grid-cols-[.8fr_1.2fr] md:gap-20 lg:mt-20">
+          {/* =========================================================
+              LEFT COLUMN
+          ========================================================= */}
           <Reveal>
-            <div className="max-w-[420px]">
+            <div className="max-w-[430px]">
               {/* Photo */}
               <div className="relative">
                 <img
@@ -3041,49 +3062,51 @@ function About() {
                   className="w-full grayscale"
                 />
 
-                <div className="absolute -bottom-8 -right-6 bg-[#a2754a] px-4 py-5 text-[#f1eee7]">
-                  <span className="display text-4xl">Hi.</span>
-                  <span className="mono ml-3 text-[11px]">
+                {/* Hi Badge */}
+                <div className="absolute -bottom-8 -right-5 bg-[#a2754a] px-5 py-5 text-[#f1eee7] md:-right-7">
+                  <span className="display text-4xl leading-none">Hi.</span>
+
+                  <span className="mono ml-3 text-[10px] uppercase tracking-[.12em]">
                     Nice to meet you
                   </span>
                 </div>
               </div>
 
               {/* Education */}
-              <div className="mt-14 border-t border-black/15 pt-5">
-                <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
+              <div className="mt-16 border-t border-black/15 pt-5">
+                <span className="mono text-[10px] uppercase tracking-[.18em] text-[hsl(var(--muted-foreground))]">
                   Education
                 </span>
 
                 <div className="mt-4">
-                  <p className="text-lg font-semibold">
+                  <p className="text-lg font-semibold leading-tight">
                     Master in Computer Application
                   </p>
 
-                  <p className="mt-1 text-sm font-medium text-[hsl(var(--muted-foreground))]">
+                  <p className="mt-2 text-sm font-medium text-[hsl(var(--muted-foreground))]">
                     MCA · 2025 · 9 SGPA
                   </p>
                 </div>
               </div>
 
-              {/* Work Experience */}
-              <div className="mt-8 border-t border-black/15 pt-5">
-                <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
-                  Work Experience
+              {/* Experience */}
+              <div className="mt-10 border-t border-black/15 pt-5">
+                <span className="mono text-[10px] uppercase tracking-[.18em] text-[hsl(var(--muted-foreground))]">
+                  Experience
                 </span>
 
-                <div className="mt-5 space-y-6">
+                <div className="mt-6 space-y-7">
                   {/* Previous Role */}
                   <div className="border-l border-black/20 pl-4">
                     <div className="flex items-baseline justify-between gap-4">
                       <p className="text-lg font-semibold">Web Designer</p>
 
                       <span className="mono whitespace-nowrap text-[10px] text-[hsl(var(--muted-foreground))]">
-                        1 Year
+                        1 YEAR
                       </span>
                     </div>
 
-                    <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
+                    <p className="mt-2 text-sm leading-5 text-[hsl(var(--muted-foreground))]">
                       Web Design · UI Development
                     </p>
                   </div>
@@ -3096,14 +3119,14 @@ function About() {
                       </p>
 
                       <span className="mono whitespace-nowrap text-[10px] text-[#a2754a]">
-                        Present
+                        PRESENT
                       </span>
                     </div>
 
-                    <p className="mt-1 text-sm leading-5 text-[hsl(var(--muted-foreground))]">
-                      UI/UX · Website/App Design · Branding ·
+                    <p className="mt-2 text-sm leading-5 text-[hsl(var(--muted-foreground))]">
+                      UI/UX · Branding · Graphic Design
                       <br />
-                      Graphic Design · Social Creatives
+                      Web/App Design · Social Creatives
                     </p>
                   </div>
                 </div>
@@ -3111,73 +3134,98 @@ function About() {
             </div>
           </Reveal>
 
-          {/* RIGHT COLUMN */}
+          {/* =========================================================
+              RIGHT COLUMN
+          ========================================================= */}
           <Reveal delay={1}>
             <div>
               {/* Main Heading */}
-              <h2 className="display max-w-[800px] text-5xl leading-[.95] tracking-[-.045em] md:text-8xl">
-                Design that feels clear, useful, and <em>remembered.</em>
-              </h2>
+              <h4
+                className="
+                  display
+                  max-w-[900px]
+                  text-5xl
+                  leading-[1.05]
+                  tracking-[-.05em]
+                  md:text-6xl
+                  lg:text-6xl
+                "
+              >
+                I’m a designer who works across{" "}
+                <em className="text-[#a2754a]">
+                  graphic, digital, and visual design.
+                </em>
+              </h4>
 
               {/* About Text */}
-              <p className="mt-10 max-w-[600px] text-base font-medium leading-[1.65] text-[hsl(var(--muted-foreground))]">
-                I turn ideas into meaningful interfaces, compelling visuals, and
-                distinctive identities. Working across UI/UX, graphic design,
-                branding, social creatives, <br />
-                and creative strategy, I bring a multidisciplinary approach to
-                every project—combining design thinking, visual storytelling,
-                and strategic direction to <></>create work that is purposeful,
-                engaging, and built to leave an impression.
+              <p className="mt-10 max-w-[650px] text-base font-medium leading-[1.5] text-[hsl(var(--muted-foreground))] md:text-lg">
+                Hi, I’m Dixita Rana. I create visual identities, digital
+                experiences, graphics, content, and other design work for brands
+                and businesses.
               </p>
 
-              {/* Key Skills + Design Tools */}
-              <div className="mt-12 grid gap-8 border-t border-black/15 pt-5 sm:grid-cols-2">
-                {/* Key Skills */}
-                <div>
-                  <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
-                    Key Skills
-                  </span>
+              <p className="mt-5 max-w-[650px] text-base font-medium leading-[1.5] text-[hsl(var(--muted-foreground))] md:text-lg">
+                I enjoy turning ideas into work that feels intentional, useful,
+                and visually strong — whether it’s a brand identity, an
+                interface, a campaign, or everyday visual communication.
+              </p>
 
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="border border-black/20 px-3 py-2 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#171716] hover:text-[#e9e7df]"
-                      >
+              {/* Divider */}
+              <div className="my-12 h-px w-full bg-black/15" />
+
+              {/* What I Do */}
+              <div>
+                <span className="mono text-[10px] uppercase tracking-[.18em] text-[hsl(var(--muted-foreground))]">
+                  What I do
+                </span>
+
+                <div className="mt-6 grid grid-cols-1 border-t border-black/15 sm:grid-cols-2">
+                  {skills.map((skill, index) => (
+                    <div
+                      key={skill}
+                      className={`
+                        flex items-center gap-4
+                        border-b border-black/15
+                        py-4
+                        ${index % 2 === 0 ? "sm:border-r sm:pr-6" : "sm:pl-6"}
+                      `}
+                    >
+                      <span className="mono text-[9px] text-[#a2754a]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <span className="text-sm font-semibold uppercase tracking-[-.01em]">
                         {skill}
                       </span>
-                    ))}
-                  </div>
+                    </div>
+                  ))}
                 </div>
+              </div>
 
-                {/* Design Tools */}
-                <div>
-                  <span className="mono text-[11px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
-                    Design Tools
-                  </span>
+              {/* Tools */}
+              <div className="mt-12 border-t border-black/15 pt-5">
+                <span className="mono text-[10px] uppercase tracking-[.18em] text-[hsl(var(--muted-foreground))]">
+                  Tools
+                </span>
 
-                  <div className="mt-5 flex flex-wrap gap-2.5">
-                    {tools.map((tool, index) => {
-                      const colors = [
-                        "border-[#9ebdce] bg-[#dfeef3] text-[#416b7d]",
-                        "border-[#b8a8d8] bg-[#e9e2f3] text-[#66518b]",
-                        "border-[#d9a18b] bg-[#f3dfd6] text-[#9b4f32]",
-                        "border-[#d8b77d] bg-[#f2e7d2] text-[#8a642d]",
-                        "border-[#9fc4b1] bg-[#dfede4] text-[#47745b]",
-                      ];
-
-                      return (
-                        <span
-                          key={tool}
-                          className={`rounded-md border px-3.5 py-2 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm ${
-                            colors[index % colors.length]
-                          }`}
-                        >
-                          {tool}
-                        </span>
-                      );
-                    })}
-                  </div>
+                <div className="mt-5 flex flex-wrap gap-2.5">
+                  {tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="
+                        border border-black/20
+                        px-3.5 py-2
+                        text-sm font-medium
+                        transition-all
+                        duration-300
+                        hover:-translate-y-0.5
+                        hover:bg-[#171716]
+                        hover:text-[#e9e7df]
+                      "
+                    >
+                      {tool}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
