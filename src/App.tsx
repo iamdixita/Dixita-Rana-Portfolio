@@ -18,6 +18,7 @@ import {
   Mail,
   Phone,
   MoveRight,
+  Play,
 } from "lucide-react";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { Toaster } from "@/components/ui/toaster";
@@ -71,24 +72,16 @@ function Reveal({
 }
 
 function SectionLabel({
-  number,
   children,
   light = false,
 }: {
-  number: string;
   children: ReactNode;
   light?: boolean;
 }) {
   return (
     <div
-      className={`mono flex items-center gap-3 ${light ? "text-white/75" : "text-[hsl(var(--muted-foreground))]"}`}
+      className={`mono flex items-center !text-2xl gap-3 ${light ? "text-white/75" : "text-[hsl(var(--muted-foreground))]"}`}
     >
-      <span className={light ? "text-white" : "text-[hsl(var(--foreground))]"}>
-        {number}
-      </span>
-      <span
-        className={`h-px w-8 ${light ? "bg-white/40" : "bg-[hsl(var(--border))]"}`}
-      />
       <span>{children}</span>
     </div>
   );
@@ -97,17 +90,12 @@ function SectionLabel({
 function BackToFeatured({ dark = false }: { dark?: boolean }) {
   return (
     <div
-      className={`flex items-center justify-between border-t pt-4 ${dark ? "border-white/10" : "border-black/10"}`}
+      className={`flex items-center justify-end border-t pt-4 ${dark ? "border-white/10" : "border-black/10"}`}
     >
-      <span
-        className={`mono text-[10px] ${dark ? "!text-white/35" : "!text-[hsl(var(--muted-foreground))]"}`}
-      >
-        Selected work
-      </span>
       <a
         href="#work"
         aria-label="Back to featured work"
-        className={`mono group inline-flex items-center gap-2 text-[10px] transition-colors ${dark ? "!text-white/55 hover:text-white" : "text-black/45 hover:text-black"}`}
+        className={`mono group inline-flex items-center gap-2 text-[10px] transition-colors ${dark ? "!text-white/65 hover:text-white" : "text-black/65 hover:text-black"}`}
       >
         <ChevronLeft
           size={13}
@@ -136,10 +124,9 @@ function Header() {
           onClick={() => setOpen(false)}
         >
           {" "}
-          {/* <span className="flex h-8 w-8 items-center justify-center bg-[#171716] text-[11px] font-bold tracking-[-.08em] text-[#e9e7df]">DR</span> */}{" "}
           <span className="hidden md:block font-display text-xl !font-black transition-all duration-300 group-hover:text-[#a2754a]">
             {" "}
-            DIXITA RANA{" "}
+            DR{" "}
           </span>{" "}
         </a>{" "}
         {/* Center navigation */}
@@ -229,13 +216,10 @@ function Hero() {
     >
       {/* ───────────────── TOP BAR ───────────────── */}
 
-      <div className="flex items-center justify-between border-b border-black/15 pb-5">
-        <span className="mono text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))]">
-          Portfolio — Selected Work
-        </span>
-
-        <span className="mono hidden text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))] md:block">
-          Graphic Design · UI/UX · Branding · Content
+      <div className="flex items-center justify-center border-b border-black/15 pb-5 text-center">
+        <span className="mono hidden !text-[12px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))] md:block">
+          Graphic Design · UI/UX · Video Editing · Branding · Content Creation ·
+          Motion Visuals
         </span>
       </div>
 
@@ -245,17 +229,13 @@ function Hero() {
         {/* LEFT SIDE */}
 
         <div className="relative">
-          {/* SMALL NUMBER */}
-
           <Reveal>
             <div className="absolute left-0 top-[-40px] hidden md:block">
               <div className="flex items-center gap-3">
-                <span className="mono text-[12px] font-bold">01</span>
-
+                {/* <span className="mono text-[12px] font-bold">01</span> */}
                 <span className="h-px w-10 bg-black/30" />
-
                 <span className="mono text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))]">
-                  Independent Designer
+                  Independent Creative Designer
                 </span>
               </div>
             </div>
@@ -264,75 +244,22 @@ function Hero() {
           {/* NAME */}
 
           <div className="relative mt-10 md:ml-[8%] md:mt-0">
-            {/* ORBIT */}
-
-            <div
-              className="
-                pointer-events-none
-                absolute
-                -right-4
-                -top-12
-                z-0
-                h-[170px]
-                w-[340px]
-                rotate-[-22deg]
-                rounded-[50%]
-                border
-                border-[#a2754a]/60
-                md:-right-2
-                md:-top-16
-                md:h-[210px]
-                md:w-[470px]
-              "
-            />
-
-            {/* SPARK */}
+            <div className="pointer-events-none absolute -right-4 -top-12 z-0 h-[170px] w-[340px] rotate-[-22deg] rounded-[50%] border border-[#a2754a]/60 md:-right-2 md:-top-16 md:h-[210px] md:w-[470px]" />
 
             <div className="absolute right-[3%] top-[12%] z-10 text-2xl text-[#a2754a] md:text-3xl">
               ✦
             </div>
 
             <Reveal delay={1}>
-              <h1
-                className="
-                  display
-                  relative
-                  z-10
-                  text-[clamp(4.5rem,13vw,12rem)]
-                  font-bold
-                  uppercase
-                  leading-[.72]
-                  tracking-[-.075em]
-                "
-              >
+              <h1 className="display relative z-10 text-[clamp(4.5rem,13vw,12rem)] font-bold uppercase leading-[.72] tracking-[-.075em]">
                 <span className="block text-[#171716]">Dixita</span>
-
                 <span className="ml-[10vw] block text-[#a2754a]">
-                  Rana<span className="text-[#a2754a]">.</span>
+                  Rana<span>.</span>
                 </span>
               </h1>
             </Reveal>
 
-            {/* ORBIT LOWER ARC */}
-
-            <div
-              className="
-                pointer-events-none
-                absolute
-                -bottom-10
-                left-[5%]
-                z-0
-                h-[90px]
-                w-[340px]
-                rotate-[-10deg]
-                rounded-[50%]
-                border-t
-                border-[#a2754a]/50
-                md:-bottom-14
-                md:h-[130px]
-                md:w-[500px]
-              "
-            />
+            <div className="pointer-events-none absolute -bottom-10 left-[5%] z-0 h-[90px] w-[340px] rotate-[-10deg] rounded-[50%] border-t border-[#a2754a]/50 md:-bottom-14 md:h-[130px] md:w-[500px]" />
           </div>
 
           {/* MOBILE DESCRIPTION */}
@@ -340,67 +267,36 @@ function Hero() {
           <Reveal delay={2} className="mt-16 md:hidden">
             <div className="max-w-[500px]">
               <p className="mb-4 text-[13px] font-medium uppercase tracking-[.15em] text-[#a2754a]">
-                Graphic & UI/UX Designer
+                Multidisciplinary Visual Designer
               </p>
 
               <p className="text-xl font-medium leading-[1.3]">
-                I design brands, digital experiences, and visual content that
-                help businesses communicate, connect, and stand out.
+                From building memorable brand identities to crafting seamless
+                digital experiences and compelling video content, I turn
+                creative ideas into visuals that make an impact.
               </p>
             </div>
           </Reveal>
         </div>
 
-        {/* ───────────────── RIGHT SIDE ───────────────── */}
+        {/* RIGHT SIDE */}
 
         <Reveal delay={2} className="relative z-10 lg:pt-20">
           <div className="max-w-[400px]">
-            {/* TITLE */}
-
-            <p className="mono mb-5 !text-[20px] uppercase tracking-[.2em] font-bold text-[#a2754a]">
-              Graphic & UI/UX Designer
+            <p className="mono mb-5 !text-[18px] uppercase tracking-[.16em] font-bold text-[#a2754a]">
+              Multidisciplinary Visual Designer
             </p>
-
-            {/* DESCRIPTION */}
 
             <p className="text-xl font-medium leading-[1.35] tracking-[-.02em] md:text-2xl">
-              I design brands, digital experiences, and visual content that help
-              businesses communicate, connect, and stand out.
+              I create distinctive brand identities, intuitive digital
+              experiences, and compelling visual stories through graphic design,
+              UI/UX, and video editing — transforming ideas into visuals that
+              capture attention and leave a lasting impression.
             </p>
-
-            {/* SMALL RULE */}
-
-            <div className="my-9 h-px w-12 bg-[#a2754a]" />
-
-            {/* SERVICES */}
-
-            <p className="mono text-[10px] leading-[2] tracking-[.15em] text-[hsl(var(--muted-foreground))]">
-              GRAPHIC DESIGN · UI/UX · BRANDING
-              <br />
-              CONTENT · VIDEO · VISUAL DESIGN
-            </p>
-
-            {/* CTA */}
 
             <a
               href="#work"
-              className="
-                mono
-                mt-9
-                inline-flex
-                items-center
-                gap-3
-                border-b
-                border-[#a2754a]
-                pb-2
-                text-[11px]
-                font-bold
-                tracking-[.16em]
-                transition-all
-                duration-300
-                hover:gap-5
-                hover:text-[#a2754a]
-              "
+              className="mono mt-9 inline-flex items-center gap-3 border-b border-[#a2754a] pb-2 text-[11px] font-bold tracking-[.16em] transition-all duration-300 hover:gap-5 hover:text-[#a2754a]"
             >
               EXPLORE MY WORK
               <ArrowUpRight size={15} strokeWidth={1.5} />
@@ -423,10 +319,6 @@ function Hero() {
         >
           <ArrowDown size={15} />
         </a>
-
-        <span className="mono text-[11px] text-[hsl(var(--muted-foreground))]">
-          01 / 12
-        </span>
       </div>
     </section>
   );
@@ -438,15 +330,17 @@ function Marquee() {
       <div className="marquee-track flex w-max">
         <p className="mono whitespace-nowrap px-4 text-[11px]">
           UI / UX DESIGN&nbsp;&nbsp; · &nbsp;&nbsp;GRAPHIC SYSTEMS&nbsp;&nbsp; ·
-          &nbsp;&nbsp;AI-ASSISTED CREATIVE&nbsp;&nbsp; · &nbsp;&nbsp;WEB
-          EXPERIENCES&nbsp;&nbsp; · &nbsp;&nbsp;LIVE PROJECTS&nbsp;&nbsp; ·
-          &nbsp;&nbsp;CREATIVE MANAGEMENT&nbsp;&nbsp; · &nbsp;&nbsp;
+          &nbsp;&nbsp;AI-ASSISTED CREATIVE&nbsp;&nbsp; · &nbsp;&nbsp;VIDEO
+          EDITING&nbsp;&nbsp; · &nbsp;&nbsp;WEB EXPERIENCES&nbsp;&nbsp; ·
+          &nbsp;&nbsp;LIVE PROJECTS&nbsp;&nbsp; · &nbsp;&nbsp;CONTENT
+          CREATION&nbsp;&nbsp; ·
         </p>
         <p aria-hidden className="mono whitespace-nowrap px-4 text-[11px]">
           UI / UX DESIGN&nbsp;&nbsp; · &nbsp;&nbsp;GRAPHIC SYSTEMS&nbsp;&nbsp; ·
-          &nbsp;&nbsp;AI-ASSISTED CREATIVE&nbsp;&nbsp; · &nbsp;&nbsp;WEB
-          EXPERIENCES&nbsp;&nbsp; · &nbsp;&nbsp;LIVE PROJECTS&nbsp;&nbsp; ·
-          &nbsp;&nbsp;CREATIVE MANAGEMENT&nbsp;&nbsp; · &nbsp;&nbsp;
+          &nbsp;&nbsp;AI-ASSISTED CREATIVE&nbsp;&nbsp; · &nbsp;&nbsp;VIDEO
+          EDITING&nbsp;&nbsp; · &nbsp;&nbsp;WEB EXPERIENCES&nbsp;&nbsp; ·
+          &nbsp;&nbsp;LIVE PROJECTS&nbsp;&nbsp; · &nbsp;&nbsp;CONTENT
+          CREATION&nbsp;&nbsp; ·{" "}
         </p>
       </div>
     </div>
@@ -492,7 +386,7 @@ function FeaturedWork() {
   return (
     <section
       id="work"
-      className="relative mx-auto max-w-[1440px] overflow-hidden px-5 py-24 md:px-10 md:py-36"
+      className="relative mx-auto max-w-[1440px] overflow-hidden px-5 md:px-10 md:py-36"
     >
       {/* subtle background accent */}
       <div className="pointer-events-none absolute -right-32 top-20 h-72 w-72 rounded-full" />
@@ -501,8 +395,7 @@ function FeaturedWork() {
       <Reveal>
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-[760px]">
-            <SectionLabel number="03">Selected work</SectionLabel>
-            <h2 className="display mt-6 text-5xl leading-[.9] tracking-[-.045em] md:text-8xl">
+            <h2 className="display text-5xl leading-[.9] tracking-[-.045em] md:text-8xl">
               Work with{" "}
               <em className="not-italic text-[hsl(var(--muted-foreground))]">
                 intent.
@@ -523,13 +416,14 @@ function FeaturedWork() {
             Browse archive
           </span>
           {[
-            ["Branding", "#cookiss"],
             ["Posters", "#posters"],
             ["Websites", "#websites"],
-            ["Mobile", "#mobile"],
+            ["Videos", "#videos"],
             ["Thumbnails", "#thumbnails"],
+            ["Mobile", "#mobile"],
+            ["Branding", "#cookiss"],
             ["Logos", "#logos"],
-            ["Illustration", "#illustration"],
+            // ["Illustration", "#illustration"],
             ["Catalog", "#catalog"],
           ].map(([label, href]) => (
             <a
@@ -642,6 +536,27 @@ const logoIds = [
   "logo-06.jpeg",
 ];
 const thumbnailIds = ["thumbnail-01.jpeg", "thumbnail-02.jpeg"];
+
+const videoProjects = [
+  {
+    title: "Brand Story",
+    category: "Motion · Branding",
+    poster: "/assets/v1.png",
+    src: "/assets/Silvéra.mp4",
+  },
+  {
+    title: "Digital Content",
+    category: "Reels · Social",
+    poster: "/assets/thumbnail-01.jpeg",
+    src: "/assets/starboy.mp4",
+  },
+  {
+    title: "Editorial Edit",
+    category: "Film · Storytelling",
+    poster: "/assets/thumbnail-02.jpeg",
+    src: "",
+  },
+];
 const mobileIds = ["1-30", "1-35", "1-31", "1-32", "1-33", "1-34"];
 const catalogIds = [
   "catalog-01.jpeg",
@@ -791,17 +706,16 @@ function PosterShowcase() {
       className="overflow-hidden bg-[#171716] px-5 py-28 text-[#e9e7df] md:px-10 md:py-40"
     >
       <div className="mx-auto max-w-[1440px]">
+        <div className="mono flex items-center gap-3 !text-[22px] uppercase tracking-[.2em] text-white/70">
+          {/* <span className="text-[#a2754a]">07</span> */}
+          Poster design
+        </div>
         <BackToFeatured dark />
 
         {/* Header */}
         <Reveal>
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
             <div>
-              <div className="mono flex items-center gap-3 text-[9px] uppercase tracking-[.2em] text-white/40">
-                <span className="text-[#a2754a]">07</span>
-                Poster design
-              </div>
-
               <h2 className="display mt-6 max-w-[720px] text-5xl leading-[.9] tracking-[-.045em] md:text-7xl">
                 Designed to
                 <br />
@@ -928,9 +842,8 @@ function PosterShowcase() {
             <div className="group relative mx-auto max-w-[780px] md:ml-[6%]">
               <div className="mb-5 flex items-center justify-between">
                 <span className="mono text-[8px] uppercase tracking-[.2em] text-white/25">
-                  04 — Feature
+                  Feature
                 </span>
-                <span className="mono text-[8px] text-white/20">2025</span>
               </div>
 
               <div className="relative overflow-hidden bg-[#1f1e1c]">
@@ -1196,15 +1109,16 @@ function Catalog({
       className={`${dark ? "ink-panel" : ""} relative overflow-hidden px-5 py-24 md:px-10 md:py-36`}
     >
       <div className="mx-auto max-w-[1440px]">
+        <div className="mono flex items-center gap-3 !text-[22px] uppercase tracking-[.2em] text-black/70">
+          {/* <span className="text-[#a2754a]">07</span> */}
+          Catalog Design{" "}
+        </div>
         <BackToFeatured dark={dark} />
 
         {/* Header */}
         <Reveal>
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <SectionLabel number={number} light={dark}>
-                {title}
-              </SectionLabel>
               <h2 className="display mt-6 max-w-[720px] text-5xl leading-[.92] tracking-[-.045em] md:text-7xl lg:text-8xl">
                 {description}
               </h2>
@@ -1430,13 +1344,15 @@ function MobileDesign() {
   return (
     <section id="mobile" className="bg-[#171716] px-5 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1440px]">
+        <div className="mono flex items-center gap-3 !text-[22px] uppercase tracking-[.2em] text-white/70">
+          {/* <span className="text-[#a2754a]">07</span> */}
+          Mobile app design
+        </div>
         <BackToFeatured dark />
 
         {/* Section Header */}
         <Reveal>
           <div className="mb-20">
-            <SectionLabel number="06">Mobile app design</SectionLabel>
-
             <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <h2 className="display max-w-[760px] text-5xl leading-[.9] tracking-[-.045em] text-[#e9e7df] md:text-7xl">
                 Small <em>screens.</em>
@@ -1793,6 +1709,10 @@ function WebsiteDesign() {
       className="bg-[#d7d4cc] px-5 py-24 md:px-10 md:py-36"
     >
       <div className="mx-auto max-w-[1440px]">
+        <div className="mono flex items-center gap-3 !text-[22px] uppercase tracking-[.2em] text-black/70">
+          {/* <span className="text-[#a2754a]">07</span> */}
+          Website design
+        </div>
         <BackToFeatured />
 
         {/* =========================================================
@@ -1802,8 +1722,6 @@ function WebsiteDesign() {
         <Reveal>
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <SectionLabel number="04">Website design</SectionLabel>
-
               <h2 className="display mt-6 max-w-[760px] text-5xl leading-[.95] tracking-[-.04em] md:text-7xl">
                 Digital spaces with <em>direction.</em>
               </h2>
@@ -2020,6 +1938,10 @@ function CookissCampaign() {
       className="overflow-hidden bg-[#ebe8e1] px-5 py-24 md:px-10 md:py-36"
     >
       <div className="mx-auto max-w-[1440px]">
+        <div className="mono flex items-center gap-3 !text-[22px] uppercase tracking-[.2em] text-black/70">
+          {/* <span className="text-[#a2754a]">07</span> */}
+          Branding & Social Campaign{" "}
+        </div>
         <BackToFeatured />
 
         {/* =========================================================
@@ -2028,17 +1950,7 @@ function CookissCampaign() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_.7fr] lg:items-end">
           <Reveal>
             <div>
-              <div className="mb-5 flex items-center gap-3">
-                <span className="mono text-[10px] uppercase tracking-[.16em] text-[#a2754a]">
-                  05
-                </span>
-
-                <span className="h-px w-8 bg-black/20" />
-
-                <span className="mono text-[10px] uppercase tracking-[.16em] text-black/40">
-                  Branding & Social Campaign
-                </span>
-              </div>
+              <div className="mb-5 flex items-center gap-3"></div>
 
               <h2 className="display text-6xl leading-[.88] tracking-[-.05em] md:text-8xl">
                 COOKISS
@@ -2809,17 +2721,16 @@ function ThumbnailShowcase() {
       className="overflow-hidden bg-[#d7d4cc] px-5 py-28 text-[#171716] md:px-10 md:py-40"
     >
       <div className="mx-auto max-w-[1440px]">
+        <div className="mono flex items-center gap-3 !text-[22px] uppercase tracking-[.2em] text-black/70">
+          {/* <span className="text-[#a2754a]">07</span> */}
+          Thumbnail design
+        </div>
         <BackToFeatured />
 
         {/* Header */}
         <Reveal>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
-              <div className="mono flex items-center gap-3 text-[9px] uppercase tracking-[.2em] text-black/40">
-                <span className="text-[#a2754a]">07</span>
-                Thumbnail design
-              </div>
-
               <h2 className="display mt-6 max-w-[760px] text-5xl leading-[.9] tracking-[-.045em] md:text-8xl">
                 Designed to
                 <br />
@@ -2942,16 +2853,15 @@ function LogoShowcase() {
       className="overflow-hidden bg-[#171716] px-5 py-28 text-[#e9e7df] md:px-10 md:py-40"
     >
       <div className="mx-auto max-w-[1440px]">
-        <BackToFeatured />
+        <div className="mono flex items-center gap-3 !text-[22px] uppercase tracking-[.2em] text-white/70">
+          {/* <span className="text-[#a2754a]">07</span> */}
+          Logo & identity
+        </div>
+        <BackToFeatured dark />
 
         <Reveal>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
-              <div className="mono flex items-center gap-3 text-[9px] uppercase tracking-[.2em] text-black/40">
-                <span className="text-[#a2754a]">08</span>
-                Logo & identity
-              </div>
-
               <h2 className="display mt-6 max-w-[800px] text-5xl leading-[.9] tracking-[-.045em] md:text-8xl">
                 Logos that
                 <br />
@@ -3024,106 +2934,127 @@ function About() {
     "Adobe Photoshop",
     "Adobe Illustrator",
     "Figma",
+    "CorelDRAW",
     "Canva",
     "Capcut",
-    "AI-assisted workflows",
+    "Adobe After Effects",
+    "AI-assisted tools",
   ];
 
   const skills = [
     "Graphic Design",
     "UI/UX Design",
-    "Branding",
+    "Video Editing",
     "Web Design",
     "Content Creation",
-    "Video Editing",
+    "Branding",
+    "Packaging Design",
     "Visual Design",
   ];
 
   return (
-    <section id="about" className="bg-[#ebe8e1] px-5 py-24 md:px-10 md:py-36">
+    <section
+      id="about"
+      className="relative overflow-hidden bg-[#ebe8e1] px-5 py-24 md:px-10 md:py-36"
+    >
       <div className="mx-auto max-w-[1440px]">
         {/* Section Label */}
         <Reveal>
-          <SectionLabel number="02">About me</SectionLabel>
+          <SectionLabel>About me</SectionLabel>
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-16 md:grid-cols-[.8fr_1.2fr] md:gap-20 lg:mt-20">
-          {/* =========================================================
-              LEFT COLUMN
-          ========================================================= */}
+          {/* LEFT COLUMN */}
           <Reveal>
             <div className="max-w-[430px]">
               {/* Photo */}
               <div className="relative">
+                <div className="absolute -left-3 -top-3 h-full w-full border border-[#a2754a]/50" />
+
                 <img
                   src={asset("1-25")}
                   alt="Dixita Rana in black and white"
                   loading="lazy"
-                  className="w-full grayscale"
+                  className="relative z-10 w-full grayscale transition-all duration-700 hover:grayscale-0"
                 />
 
                 {/* Hi Badge */}
-                <div className="absolute -bottom-8 -right-5 bg-[#a2754a] px-5 py-5 text-[#f1eee7] md:-right-7">
-                  <span className="display text-4xl leading-none">Hi.</span>
-
-                  <span className="mono ml-3 text-[10px] uppercase tracking-[.12em]">
+                <div className="absolute -bottom-8 -right-4 z-20 flex items-end gap-3 bg-[#a2754a] px-5 py-5 text-[#f1eee7] md:-right-7">
+                  <span className="display text-5xl leading-none">Hi.</span>
+                  <span className="mono mb-1 text-[9px] uppercase tracking-[.14em]">
                     Nice to meet you
                   </span>
                 </div>
+
+                <span className="mono absolute -bottom-14 left-0 text-[9px] uppercase tracking-[.2em] text-black/40">
+                  A little introduction
+                  <div className="!text-[20px] text-[#a2754a] text-lg font-serif italic font-semibold tracking-tight normal-case">
+                    I'm Dixitaaa.
+                  </div>
+                </span>
               </div>
 
               {/* Education */}
-              <div className="mt-16 border-t border-black/15 pt-5">
-                <span className="mono text-[10px] uppercase tracking-[.18em] text-[hsl(var(--muted-foreground))]">
-                  Education
-                </span>
+              <div className="mt-20 border-t border-black/20 pt-5">
+                <div className="flex items-center justify-between">
+                  <span className="mono text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))]">
+                    Education
+                  </span>
+                  <span className="mono text-[10px] text-[#a2754a]">01</span>
+                </div>
 
-                <div className="mt-4">
-                  <p className="text-lg font-semibold leading-tight">
+                <div className="mt-5">
+                  <p className="display text-2xl leading-tight tracking-[-.03em]">
                     Master in Computer Application
                   </p>
-
-                  <p className="mt-2 text-sm font-medium text-[hsl(var(--muted-foreground))]">
+                  <p className="mt-3 text-sm font-medium text-[hsl(var(--muted-foreground))]">
                     MCA · 2025 · 9 SGPA
                   </p>
                 </div>
               </div>
 
               {/* Experience */}
-              <div className="mt-10 border-t border-black/15 pt-5">
-                <span className="mono text-[10px] uppercase tracking-[.18em] text-[hsl(var(--muted-foreground))]">
-                  Experience
-                </span>
+              <div className="mt-12 border-t border-black/20 pt-5">
+                <div className="flex items-center justify-between">
+                  <span className="mono text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))]">
+                    Experience
+                  </span>
+                  <span className="mono text-[10px] text-[#a2754a]">02</span>
+                </div>
 
-                <div className="mt-6 space-y-7">
+                <div className="mt-7 space-y-8">
                   {/* Previous Role */}
-                  <div className="border-l border-black/20 pl-4">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <p className="text-lg font-semibold">Web Designer</p>
+                  <div className="relative border-l border-black/20 pl-5">
+                    <span className="absolute -left-[4px] top-1 h-2 w-2 rounded-full bg-black/40" />
 
-                      <span className="mono whitespace-nowrap text-[10px] text-[hsl(var(--muted-foreground))]">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="text-lg font-semibold tracking-tight">
+                        Web Designer
+                      </p>
+                      <span className="mono whitespace-nowrap text-[9px] text-[hsl(var(--muted-foreground))]">
                         1 YEAR
                       </span>
                     </div>
 
-                    <p className="mt-2 text-sm leading-5 text-[hsl(var(--muted-foreground))]">
+                    <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
                       Web Design · UI Development
                     </p>
                   </div>
 
                   {/* Current Role */}
-                  <div className="border-l-2 border-[#a2754a] pl-4">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <p className="text-lg font-semibold">
+                  <div className="relative border-l-2 border-[#a2754a] pl-5">
+                    <span className="absolute -left-[5px] top-1 h-2 w-2 rounded-full bg-[#a2754a]" />
+
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="text-lg font-semibold tracking-tight">
                         UI/UX & Graphic Designer
                       </p>
-
-                      <span className="mono whitespace-nowrap text-[10px] text-[#a2754a]">
+                      <span className="mono whitespace-nowrap text-[9px] text-[#a2754a]">
                         PRESENT
                       </span>
                     </div>
 
-                    <p className="mt-2 text-sm leading-5 text-[hsl(var(--muted-foreground))]">
+                    <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
                       UI/UX · Branding · Graphic Design
                       <br />
                       Web/App Design · Social Creatives
@@ -3132,104 +3063,191 @@ function About() {
                 </div>
               </div>
             </div>
+            {/* Tools */}
+            <div className="mt-14 border-t border-black/15 pt-5">
+              <span className="mono text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))]">
+                Tools I work with
+              </span>
+
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="
+                    border border-black/20 px-4 py-2.5
+                    text-sm font-medium
+                    transition-all duration-300
+                    hover:-translate-y-1 hover:border-[#a2754a]
+                    hover:bg-[#a2754a] hover:text-[#f1eee7]
+                  "
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
           </Reveal>
 
-          {/* =========================================================
-              RIGHT COLUMN
-          ========================================================= */}
+          {/* RIGHT COLUMN */}
           <Reveal delay={1}>
             <div>
               {/* Main Heading */}
-              <h4
-                className="
-                  display
-                  max-w-[900px]
-                  text-5xl
-                  leading-[1.05]
-                  tracking-[-.05em]
-                  md:text-6xl
-                  lg:text-6xl
-                "
-              >
+              <h4 className="display max-w-[900px] text-5xl leading-[1.02] tracking-[-.055em] md:text-6xl lg:text-[clamp(4rem,6vw,6.5rem)]">
                 I’m a designer who works across{" "}
-                <em className="text-[#a2754a]">
+                <em className="font-normal text-[#a2754a]">
                   graphic, digital, and visual design.
                 </em>
               </h4>
 
               {/* About Text */}
-              <p className="mt-10 max-w-[650px] text-base font-medium leading-[1.5] text-[hsl(var(--muted-foreground))] md:text-lg">
-                Hi, I’m Dixita Rana. I create visual identities, digital
-                experiences, graphics, content, and other design work for brands
-                and businesses.
-              </p>
+              <div className="mt-10 max-w-[650px] space-y-5">
+                <p className="text-base font-medium leading-[1.7] text-[hsl(var(--muted-foreground))] md:text-lg">
+                  Hi, I’m Dixita Rana. I create visual identities, digital
+                  experiences, graphics, content, and other design work for
+                  brands and businesses.
+                </p>
 
-              <p className="mt-5 max-w-[650px] text-base font-medium leading-[1.5] text-[hsl(var(--muted-foreground))] md:text-lg">
-                I enjoy turning ideas into work that feels intentional, useful,
-                and visually strong — whether it’s a brand identity, an
-                interface, a campaign, or everyday visual communication.
-              </p>
+                <p className="text-base font-medium leading-[1.7] text-[hsl(var(--muted-foreground))] md:text-lg">
+                  I enjoy turning ideas into work that feels intentional,
+                  useful, and visually strong — whether it’s a brand identity,
+                  an interface, a campaign, or everyday visual communication.
+                </p>
+              </div>
 
               {/* Divider */}
-              <div className="my-12 h-px w-full bg-black/15" />
+              <div className="my-14 h-px w-full bg-black/15" />
 
               {/* What I Do */}
               <div>
-                <span className="mono text-[10px] uppercase tracking-[.18em] text-[hsl(var(--muted-foreground))]">
-                  What I do
-                </span>
+                <div className="flex items-center justify-between">
+                  <span className="mono text-[10px] uppercase tracking-[.2em] text-[hsl(var(--muted-foreground))]">
+                    What I do
+                  </span>
+                  <span className="mono text-[10px] text-[#a2754a]">
+                    MY EXPERTISE
+                  </span>
+                </div>
 
                 <div className="mt-6 grid grid-cols-1 border-t border-black/15 sm:grid-cols-2">
                   {skills.map((skill, index) => (
                     <div
                       key={skill}
                       className={`
-                        flex items-center gap-4
-                        border-b border-black/15
-                        py-4
-                        ${index % 2 === 0 ? "sm:border-r sm:pr-6" : "sm:pl-6"}
-                      `}
+                    group flex items-center gap-4 border-b border-black/15
+                    py-5 transition-colors duration-300
+                    hover:text-[#a2754a]
+                    ${index % 2 === 0 ? "sm:border-r sm:pr-6" : "sm:pl-6"}
+                  `}
                     >
-                      <span className="mono text-[9px] text-[#a2754a]">
+                      <span className="mono text-[10px] text-[#a2754a]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
-                      <span className="text-sm font-semibold uppercase tracking-[-.01em]">
+                      <span className="text-base font-semibold uppercase tracking-[-.02em] md:text-lg">
                         {skill}
+                      </span>
+
+                      <span className="ml-auto translate-x-[-5px] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+                        ↗
                       </span>
                     </div>
                   ))}
                 </div>
               </div>
-
-              {/* Tools */}
-              <div className="mt-12 border-t border-black/15 pt-5">
-                <span className="mono text-[10px] uppercase tracking-[.18em] text-[hsl(var(--muted-foreground))]">
-                  Tools
-                </span>
-
-                <div className="mt-5 flex flex-wrap gap-2.5">
-                  {tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="
-                        border border-black/20
-                        px-3.5 py-2
-                        text-sm font-medium
-                        transition-all
-                        duration-300
-                        hover:-translate-y-0.5
-                        hover:bg-[#171716]
-                        hover:text-[#e9e7df]
-                      "
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
             </div>
           </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function VideoShowcase() {
+  return (
+    <section
+      id="videos"
+      className="overflow-hidden bg-[#171716] px-5 py-28 text-[#e9e7df] md:px-10 md:py-40"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mono flex items-center gap-3 !text-[22px] uppercase tracking-[.2em] text-white/70">
+          {/* <span className="text-[#a2754a]">07</span> */}
+          Video editing{" "}
+        </div>
+        <BackToFeatured dark />
+
+        <Reveal>
+          <div className="mt-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div>
+              <h2 className="display mt-6 max-w-[820px] text-5xl leading-[.9] tracking-[-.045em] md:text-8xl">
+                Stories in
+                <br />
+                <em>motion.</em>
+              </h2>
+            </div>
+            <p className="max-w-[300px] text-sm leading-[1.8] text-white/50">
+              Short-form edits and visual stories shaped through pacing, rhythm,
+              sound, typography, and purposeful transitions.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-16 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {" "}
+          {videoProjects.map((video, index) => (
+            <Reveal
+              key={video.title}
+              delay={(index % 3) + 1}
+              className="w-full"
+            >
+              <article className="group">
+                <div className="relative mx-auto aspect-[9/16] w-full max-w-[360px] overflow-hidden bg-[#292925]">
+                  {video.src ? (
+                    <video
+                      className="h-full w-full object-cover"
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={video.poster}
+                    >
+                      <source src={video.src} />
+                    </video>
+                  ) : (
+                    <>
+                      <img
+                        src={video.poster}
+                        alt={`${video.title} video project`}
+                        loading="lazy"
+                        className="h-full w-full object-cover opacity-65 transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                      />
+                      <div className="absolute inset-0 bg-black/20" />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/50 bg-black/25 text-white backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+                          <Play size={20} fill="currentColor" />
+                        </span>
+                      </div>
+                      <span className="mono absolute left-5 top-5 border border-white/20 bg-black/25 px-3 py-2 text-[8px] text-white/75 backdrop-blur-sm">
+                        Video coming soon
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                <div className="mt-4 flex items-start justify-between border-t border-white/12 pt-4">
+                  <div>
+                    <h3 className="display text-2xl leading-none text-white">
+                      {video.title}
+                    </h3>
+                    <p className="mono mt-2 text-[8px] uppercase tracking-[.14em] text-white/40">
+                      {video.category}
+                    </p>
+                  </div>
+                  <span className="mono text-[8px] text-white/30">
+                    0{index + 1}
+                  </span>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -3369,11 +3387,12 @@ function Home() {
       <Marquee />
       <About />
       <FeaturedWork />
-      <CookissCampaign />
       <PosterShowcase />
       <WebsiteDesign />
-      <MobileDesign />
+      <VideoShowcase />
       <ThumbnailShowcase />
+      <MobileDesign />
+      <CookissCampaign />
       <LogoShowcase />
       <Catalog
         id="catalog"
